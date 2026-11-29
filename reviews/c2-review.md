@@ -13,17 +13,45 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c1-skills/20261127-193001-agent-architecture-m30-r1
 
 **My thoughts:**
+This configuration improves upon the baseline in lesson
+structure, quiz quality, tutor personalization, and
+guardrail effectiveness.
 
-TODO
+However, these improvements come at a substantial
+computational cost. Lesson generation consumes approximately
+1.4 times the baseline's tokens, while quiz generation
+consumes approximately 1.9 times as many tokens.
+
+My initial concern was factual correctness, but the judge
+identified a missing fact rather than an incorrect one.
+A baseline run also missed the same fact.
+
+The primary concern moving forward is whether these
+improvements can be maintained while reducing computational
+cost and improving lesson completeness.
+
+What the next step should fix
+
+- Reduce token consumption without sacrificing teaching,
+  quiz, or tutor quality.
+- Ensure the lesson covers all required facts and concepts.
+- Improve the connections between individual concepts
+  and the broader learning goal.
+- Include important explanations in the original lesson
+  rather than relying on the learner to discover missing
+  material through follow-up questions.
+- Preserve the existing personalization, quiz difficulty,
+  and tutor guardrails.
+
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/teach-reviewer.md, tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/agents/grade-reviewer.md, tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/quiz/SKILL.md, tutor/.claude/skills/grade/SKILL.md
+- Why: Your c1 notes asked for complete lessons that tie concepts to the goal while keeping cost down, so each job gets a reviewer with a checklist from those notes, a draft in drafts/, and a cap of one pass.
 
 ### Round 2
 

@@ -10,6 +10,6 @@ Read `PREFERENCES.md`, `NOTES.md`, `.claude/skills/teach/references/GRADING.md`,
 
 1. Give every item a verdict and, where the response shows one, the misconception.
 2. Write feedback for this learner, in the way `PREFERENCES.md` asks: why the answer is right or wrong, and one thing to do next. Never just "correct" or "wrong".
-3. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
+3. Write the draft to `drafts/grades-NNNN-sN.json` as `FORMATS.md` shows, then review it once: start the `grade-reviewer` subagent with the draft path, the quiz, its key and the submission. Fix every finding, or say why not, then write `grades/NNNN-sN.json` once (one pass only) and a short record to `review-records/NNNN-grade-sN.md`.
 4. Write a learning record for what the grades show, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
 5. Finish with a short summary and the one next step.
