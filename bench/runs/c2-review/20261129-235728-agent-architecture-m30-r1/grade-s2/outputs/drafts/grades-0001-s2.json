@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes it an agent. The model picks an action, it gets run, and the result comes back for the next decision. A longer prompt or a bigger model only changes what a single call can do. Next: say what ends that loop in your makerspace assistant, naming both a normal ending and a safety ending."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs only a request, the tool name check_calendar plus its arguments. It is like filling in an order ticket: the model writes it, and your program does the cooking. Hold on to this, because your reason on q4 contradicts it. Next: write the request you would expect for \"Is the 3D printer free on Friday?\""
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. You assumed more steps mean progress, but after 40 steps of the same edit and the same failing test, nothing new is pushing the model to act differently, and every extra call costs money. It is a game character walking into a wall: more frames do not get it through. The agent program needs a step limit that stops the loop and reports what happened (b). Next: write the loop in Python-style pseudocode with a max_steps limit and the report it returns when the limit is hit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is the right number, but your reason is wrong: the model does not run any tool itself. Each of the first three calls ends with a request; your program runs the tool and passes the result into the next call, and the fourth call writes the answer. This matters in your design, because the calendar access and booking code live in your program, not in the model. Next: for a run that requests two tools and then answers, list every step in order, label each one MODEL or PROGRAM, and count the model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both halves: the result goes into the model's next input (what), so it can decide what to do next (why). Your group-chat reply analogy works, as long as you remember that the model only sees what the program puts into that input; the next step could also be writing the final answer. Next: for check_calendar, write an example result and say what the model could do after reading it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name is one clue the model gets, but it is not the whole basis for the choice. The program gives the model each tool's description: its name, what it does and the parameters it takes, and the model matches the request against that. A name alone can mislead: with tools called check_calendar and check_training_record, \"check\" says little about exactly what each returns or needs. Next: write a description for check_training_record covering what it does, when to use it and its parameters."
+    }
+  ],
+  "summary": "3 correct (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3). You have the shape of the loop and how a result gets back to the model. Fix this first: the model only requests a tool and your program runs it; you picked that on q2, then said the opposite on q4. Also fix q3 (an agent needs a stopping condition such as a step limit) and q6 (the model chooses from the whole tool description, not just the name). Next step: trace \"Is the laser cutter free Friday, and am I trained on it?\" from start to finish, labeling every step MODEL or PROGRAM and marking where a step limit would be checked."
+}

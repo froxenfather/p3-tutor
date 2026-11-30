@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every Monday, a script downloads new machine-manual pages, sends them to a language model for a summary, sends that summary back to the model to be made into a checklist, and emails the checklist. The model only returns text, and the script does the same four steps on every run. Which description is correct?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called twice in a row"},
+        {"id": "b", "text": "An agent, because the program downloads files and sends an email"},
+        {"id": "c", "text": "A workflow, because the program's code decides which step comes next"},
+        {"id": "d", "text": "A workflow, because every model call follows a carefully written prompt"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is deciding whether any makerspace job needs an agent instead of a fixed workflow. Which job makes the strongest case for an agent?",
+      "options": [
+        {"id": "a", "text": "Diagnosing a printer fault, choosing each new check from earlier results"},
+        {"id": "b", "text": "Handling a booking, branching on training status and then calendar availability"},
+        {"id": "c", "text": "Answering a manual question by searching the named manual, then replying"},
+        {"id": "d", "text": "Processing a damage report by filling a form, then alerting staff"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A makerspace program asks a language model to label each student message as \"manual\" or \"booking\". The program's code reads the label and then runs the series of steps a programmer wrote for it. Is this system a workflow or an agent? Answer with one of those two words."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A troubleshooting assistant runs in a loop. In one run the model asked for the error log, saw an overheating code, and asked for a fan test. In another run the log showed a jam, and it asked for the filament sensor reading. After each result, the model returns either another tool request or a final answer. The program runs each requested tool and stops the loop after at most 8 model calls. Which description is correct?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the program is what actually runs each requested tool"},
+        {"id": "b", "text": "An agent, because the model chooses each next step as results arrive"},
+        {"id": "c", "text": "A workflow, because a limit of eight calls puts code in control"},
+        {"id": "d", "text": "An agent, because the model itself runs each tool that it chooses"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Two designs answer \"Is the laser cutter free tomorrow?\" In design A, code gets today's date and looks up the calendar, then calls the model once to write the reply. In design B, the model is called and requests a date tool; it is called again with the date and requests a calendar tool; it is called again with the calendar result and writes the reply. For 300 such questions, how many more model calls does design B make than design A?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Booking a machine always takes three steps: check the student's training record, check the calendar, then reserve the slot. No slot may ever be reserved without a passed training check. Would you build this as a fixed workflow, or as an agent whose prompt says \"Always check training first\"? Name your choice and, in one sentence, say why it is safer."
+    }
+  ]
+}

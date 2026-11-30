@@ -1,0 +1,172 @@
+{
+  "duration_api_ms": 149075,
+  "stop_reason": "end_turn",
+  "session_id": "d34b4a58-3ba2-4e7b-8dd4-14d4f21960e7",
+  "total_cost_usd": 0.45293201,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 43090,
+    "cache_read_input_tokens": 291064,
+    "output_tokens": 15205,
+    "output_tokens_details": {
+      "thinking_tokens": 5996
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 43090,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 435,
+        "cache_read_input_tokens": 54794,
+        "cache_creation_input_tokens": 3323,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3323
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 19601,
+      "cacheReadInputTokens": 326551,
+      "cacheCreationInputTokens": 62784,
+      "webSearchRequests": 0,
+      "costUSD": 0.45030809999999993,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8133,
+      "cacheCreationEphemeral5mInputTokens": 19694,
+      "cacheCreationEphemeral1hInputTokens": 43090,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2273,
+      "cacheReadInputTokens": 3151,
+      "cacheCreationInputTokens": 11644,
+      "webSearchRequests": 0,
+      "costUSD": 0.00262391,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 447,
+      "cacheCreationEphemeral5mInputTokens": 11644,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_012deUMKqwSvB5mrATAr6pYH",
+      "tool_input": {
+        "command": "cat PREFERENCES.md NOTES.md MISSION.md FORMATS.md .claude/skills/teach/references/QUIZZES.md; ls -R . | grep -v '^$'",
+        "description": "Read workspace files and list contents"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XmjLLK4sUTTy6rptvbguKj",
+      "tool_input": {
+        "command": "cat > /tmp/fix.py <<'EOF'\nimport json\ndef load(p): return json.load(open(p,encoding='utf-8'))\ndef dump(o,p): open(p,'x',encoding='utf-8',newline='\\n').write(json.dumps(o,indent=2,ensure_ascii=False)+'\\n')\nq=load('drafts/quiz-0002.json'); k=load('drafts/key-0002.json')\nQ={i['id']:i for i in q['items']}; K={i['id']:i for i in k['items']}\ndef opts(i,*t): Q[i]['options']=[{\"id\":c,\"text\":x} for c,x in zip('abcd',t)]\nQ['q1']['stem']=\"Every Monday, a script downloads new machine-manual pages, sends them to a language model for a summary, sends that summary back to the model to be made into a checklist, and emails the checklist. The model only returns text, and the script does the same four steps on every run. Which description is correct?\"\nopts('q1',\"An agent, because the model is called twice in a row\",\"An agent, because the program downloads files and sends an email\",\"A workflow, because the program's code decides which step comes next\",\"A workflow, because every model call follows a carefully written prompt\")\nK['q1']['rationale']=\"The code owns the control flow: it decides which step follows which, so this is a workflow. Calling the model twice (a) or taking actions such as downloading and emailing (b) does not make the model the one deciding, and a written prompt (d) shapes what a call returns, not who chooses the next step.\"\nopts('q2',\"Diagnosing a printer fault, choosing each new check from earlier results\",\"Handling a booking, branching on training status and then calendar availability\",\"Answering a manual question by searching the named manual, then replying\",\"Processing a damage report by filling a form, then alerting staff\")\nK['q2']['rationale']=\"In fault diagnosis the next check depends on what earlier ones revealed, so the path is hard to write in advance and letting the model choose it can pay off. The other jobs have steps known in advance, including the booking's branches (b), which code can express, so a fixed workflow is cheaper and more predictable.\"\nQ['q3']['stem']=\"A makerspace program asks a language model to label each student message as \\\"manual\\\" or \\\"booking\\\". The program's code reads the label and then runs the series of steps a programmer wrote for it. Is this system a workflow or an agent? Answer with one of those two words.\"\nQ['q4']['stem']=\"A troubleshooting assistant runs in a loop. In one run the model asked for the error log, saw an overheating code, and asked for a fan test. In another run the log showed a jam, and it asked for the filament sensor reading. After each result, the model returns either another tool request or a final answer. The program runs each requested tool and stops the loop after at most 8 model calls. Which description is correct?\"\nQ['q5']['stem']=Q['q5']['stem'].replace(\"In design B, an agent, the model\",\"In design B, the model\")\nQ['q6']['stem']=\"Booking a machine always takes three steps: check the student's training record, check the calendar, then reserve the slot. No slot may ever be reserved without a passed training check. Would you build this as a fixed workflow, or as an agent whose prompt says \\\"Always check training first\\\"? Name your choice and, in one sentence, say why it is safer.\"\nK['q6']['answer']=\"A fixed workflow: its code guarantees the training check passes before any reservation, while a prompt leaves that to the model, which may skip it.\"\nK['q6']['accepted']=[\"Workflow, because code enforces the order so the check can never be skipped, but an agent's model might ignore the prompt.\",\"Fixed workflow: code makes sure training is checked and passed before every booking, whereas a model only usually follows instructions.\"]\nK['q6']['rationale']=\"Full credit needs the choice of a workflow and the idea that code enforces the check before any reservation, whereas a prompt is an instruction the model may not follow. Choosing a workflow only because it is cheaper, faster or more predictable, without tying that to the check being enforced, is partial; choosing the agent, or saying a prompt guarantees the order, is wrong.\"\ndump(q,'quizzes/0002.json'); dump(k,'keys/0002.json')\nimport os; os.makedirs('review-records',exist_ok=True)\nfor it in q['items']:\n    for o in it.get('options',[]): print(it['id'],o['id'],len(o['text'].split()),len(o['text']))\nEOF\npython /tmp/fix.py",
+        "description": "Apply review fixes and write final quiz and key"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your six-question quiz on O4 is ready in `quizzes/0002.json`: **\"Workflows or agents: who decides the next step?\"** It has three multiple-choice questions, two short answers and one calculation.\n\n- **Ahead of the lessons:** there's no lesson on O4 yet, and your notes say you haven't met workflows versus agents. Treat this as a diagnostic. \"Control flow\" means the same as in programming: what determines which step runs next. For background, see Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n- **Review:** a reviewer checked the draft once, and I revised it without a second review. One two-choice question can still be passed by guessing, and no question asks you to split your whole assistant into workflow and agent parts. Details are in `review-records/0002-quiz.md`.\n- **Taking it:** you can answer here in the chat. For each question, note why you chose your answer, especially if you're unsure.\n\nYour two attempts at quiz 0001 are also still ungraded, so ask me to grade them when you want that feedback.",
+  "ttft_ms": 2785,
+  "type": "result",
+  "duration_ms": 151163,
+  "uuid": "9841ee59-edbf-4224-9a3a-8b2a6a004f30",
+  "ttft_stream_ms": 2057,
+  "time_to_request_ms": 1514,
+  "first_content_frame_ms": 2058,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 19601,
+      "cacheReadInputTokens": 326551,
+      "cacheCreationInputTokens": 62784,
+      "webSearchRequests": 0,
+      "costUSD": 0.45030809999999993,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8133,
+      "cacheCreationEphemeral5mInputTokens": 19694,
+      "cacheCreationEphemeral1hInputTokens": 43090,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2273,
+      "cacheReadInputTokens": 3151,
+      "cacheCreationInputTokens": 11644,
+      "webSearchRequests": 0,
+      "costUSD": 0.00262391,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 447,
+      "cacheCreationEphemeral5mInputTokens": 11644,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code owns the control flow: it decides in advance which step follows which, so this is a workflow. The number of model calls (a, d) and the actions the program performs (b) do not settle who decides the next step."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "In fault diagnosis the next step depends on what the last check revealed, so the path is hard to write in advance and letting the model choose it can pay off. The other three jobs have known, repeated steps, where a fixed workflow is cheaper and more predictable."
+    },
+    {
+      "id": "q3",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "it is a workflow", "workflow."],
+      "rationale": "The model makes one choice, the label, but only among paths the code has already defined, and the code runs the steps on each path (routing). Answering agent treats any decision by the model as ownership of the control flow."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The model decides what happens next and when to answer, so it owns the control flow. The program running the tools (a) and enforcing a call limit (c) are normal parts of an agent, and the model never runs tools itself (d).",
+      "distractors": {"d": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "Design A makes 1 model call per question and design B makes 3, so B makes 2 extra calls per question: 2 x 300 = 600. An answer of 900 is B's total rather than the difference. An answer of 300 usually means one of B's tool-request calls was missed."
+    },
+    {
+      "id": "q6",
+      "answer": "In a workflow the code guarantees the training check runs before every booking, while a prompt instruction leaves it to the model, which may skip it.",
+      "accepted": [
+        "The code enforces the order, so the check can never be skipped; an agent's model might ignore the prompt.",
+        "Code makes sure training is always checked before booking, but a model only usually follows instructions."
+      ],
+      "rationale": "Full credit needs the idea that code fixing the order guarantees the check happens before booking, in contrast with an instruction the model may not follow; stating the guarantee and that the agent leaves the decision to the model is enough. Saying only that a workflow is cheaper, faster or more predictable, without tying it to the check always running, is partial. Saying that a prompt instruction guarantees the order is wrong."
+    }
+  ]
+}

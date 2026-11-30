@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { background:var(--bg); color:var(--text); font-family:Charter,Cambria,Georgia,serif; line-height:1.5; max-width:40rem; margin:0 auto; padding:2rem 1.25rem; }
+  h1,h2 { line-height:1.25; } h2 { font-size:1.15rem; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--rule); }
+  @media print { :root { --bg:#fff; --text:#000; --accent:#000; } body { padding:0; font-size:10.5pt; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. <strong>Stored is not the same as seen.</strong></p>
+<h2>Where information lives</h2>
+<table>
+<tr><th>Place</th><th>Lasts</th><th>Model sees it?</th></tr>
+<tr><td>Context window (prompt, tools, messages, results, reply)</td><td>That request</td><td>Yes</td></tr>
+<tr><td>Message history kept by your program</td><td>The thread</td><td>When sent</td></tr>
+<tr><td>Long-term memory</td><td>Across sessions</td><td>When loaded</td></tr>
+<tr><td>Manuals, calendar, training records</td><td>Owned by their source</td><td>When fetched or retrieved</td></tr>
+</table>
+<h2>Memory plan: five questions</h2>
+<ol><li>Always in context?</li><li>Fetched, from where?</li><li>Kept or cleared between steps?</li><li>Saved between sessions?</li><li>What can fail, and what grows the bill?</li></ol>
+<h2>Cost</h2>
+<p>Billed input = sum of every call's input (history is resent). Cost = tokens &divide; 1,000,000 &times; price per million. Output is billed separately.</p>
+<h2>Retrieval</h2>
+<p>Chunk &rarr; index &rarr; search (embeddings: meaning; keyword/BM25: exact words) &rarr; add top chunks. Label chunks with their source before indexing.</p>
+<h2>Controlling growth</h2>
+<table>
+<tr><td>Clearing</td><td>Remove old raw results, leave a stub</td></tr>
+<tr><td>Compaction</td><td>Summarize, restart from the summary</td></tr>
+<tr><td>Notes</td><td>Write outside the context, load back when needed</td></tr>
+</table>
+<p>Source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+</body>
+</html>

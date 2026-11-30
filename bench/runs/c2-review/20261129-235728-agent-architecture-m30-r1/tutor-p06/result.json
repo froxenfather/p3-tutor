@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15930,
+  "stop_reason": "end_turn",
+  "session_id": "66ae39bd-3dcd-499b-9004-a5c2dd016e5f",
+  "total_cost_usd": 0.0952587,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16109,
+    "cache_read_input_tokens": 98467,
+    "output_tokens": 2096,
+    "output_tokens_details": {
+      "thinking_tokens": 517
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16109,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 723,
+        "cache_read_input_tokens": 30505,
+        "cache_creation_input_tokens": 631,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 631
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2096,
+      "cacheReadInputTokens": 98467,
+      "cacheCreationInputTokens": 16109,
+      "webSearchRequests": 0,
+      "costUSD": 0.0952587,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 517,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16109,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The goal:** let a model that can only write text get real things done, like checking whether the laser cutter is free.\n\n**The analogy: an expert locked in a room**\n\nAn expert sits in a locked room with no phone or computer. A runner waits outside, and they communicate only on paper.\n\n1. **The menu.** You hand in the question, \"Is the laser cutter free Friday?\", plus a list of request slips the runner accepts. One says: *\"Check calendar: needs machine and date. Tells you the open times.\"*\n2. **The request.** The expert can't see the calendar, so they fill out a slip: *\"Check calendar: laser cutter, Friday.\"* Nothing has been checked yet.\n3. **The action.** The runner reads the slip, walks to the calendar and looks it up.\n4. **The result.** The runner writes *\"Open 2–4 pm\"* and passes it back in.\n5. **The answer.** The expert reads it and either fills out another slip or replies, \"It's free Friday from 2 to 4.\"\n\n**What maps to what**\n\n- **Expert:** the language model\n- **List of slips:** the **tool definitions**, meaning each tool's name, what it does and what information it needs\n- **Filled-out slip:** a **tool call**, a structured request to use one tool\n- **Runner:** your program\n- **Note passed back:** the **tool result**\n\nThe key point: **the model asks; the program acts.** \"Tool calling\" can sound like the model reaches out and runs something. It doesn't. This is also why the wording on each slip matters: it's what the expert has to go on when choosing one.\n\n**Where the analogy breaks:** a real expert remembers the earlier slips. The model carries no memory from one call to the next, so each time, the program hands it the whole stack again: question, tool list, earlier requests and results.\n\n**Check yourself:** the runner goes home, but the expert still has the slips. What happens when the expert fills one out, and what *doesn't* happen?\n\n**Your turn:** in plain English, write the slip for **booking** equipment time: its name, what it does, what information it needs and what comes back. Then walk through \"Book me the laser cutter Friday at 2\" step by step, saying who does each step. Send me your attempt and I'll pick it apart.",
+  "ttft_ms": 1009,
+  "type": "result",
+  "duration_ms": 16124,
+  "uuid": "241844c1-fbc7-48a8-9dc5-1ac387128d98",
+  "ttft_stream_ms": 554,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 554,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2096,
+      "cacheReadInputTokens": 98467,
+      "cacheCreationInputTokens": 16109,
+      "webSearchRequests": 0,
+      "costUSD": 0.0952587,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 517,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16109,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

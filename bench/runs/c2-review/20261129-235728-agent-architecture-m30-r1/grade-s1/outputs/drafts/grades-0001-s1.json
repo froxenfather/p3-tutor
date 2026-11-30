@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes it an agent (the model picks an action, it gets run, the result comes back, repeat). A longer prompt or a bigger model only changes what happens inside one call, like upgrading a character's stats without changing the game loop. You picked a letter with no reason, so prove it: in one sentence, say why option (b), automatic memory, is not what defines an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. You chose (a), which has the model opening the booking system itself, but a model only outputs text; the answer is (c), a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments (the input values). The program around the model runs the tool and sends the entries back, much as a game client asks to open a door and the server actually does it. Next: for a request to check a student's training record, write the request the model would output (invent the tool and argument names) and label who runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit is a stopping condition, so a stuck run ends and reports back instead of burning your model budget, like a max-iteration guard on a while loop that may never exit. More context would not help, because all 40 steps already fit. Next: name one other signal your program could check to stop this particular loop before it reaches the limit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: it is 4 calls, not 1, and the flaw is the idea that the model runs the 3 tools itself. A model call ends when the model outputs something; if that is a tool request, the program must run the tool and then call the model again with the result. So: question → request calendar, + calendar result → request manual search, + search result → request training check, + training result → final answer. Next: a run requests five tools, one at a time, then answers; count the model calls and the tool runs separately, and say who does each."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half an answer. You got what happens (the result goes back to the model), but you skipped the why, which the question asked for. The model only knows its training plus the text it is given, so the result must be in its next input for it to choose the next action or write the final answer. Next: rewrite your answer as one sentence with a 'because', then say what would go wrong if the program ran the calendar check and never sent the result back."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first part is right: the program gives the model each tool's name and description (plus its parameters, the inputs it takes), and the model picks the one that fits. The last sentence is wrong: the model does not remember on its own which tool it picked in earlier sessions. Calling it does not change what it learned in training; a past choice can inform it only if your program saves it and puts it back into the input, like a game that forgets your progress unless it writes a save file and loads it. Next: for your makerspace assistant, describe what the program would have to store and send so that a later session knows a student's earlier request."
+    }
+  ],
+  "summary": "2 correct, 2 partial, 2 wrong. You identified the loop and the need for a step limit, and you know tools are chosen from their descriptions. The main flaw is who does what: in q2 and q4 you had the model running tools itself. It only writes requests; your program runs them and calls the model again with each result. Separately, q6 assumed memory between sessions that the model does not have on its own. Next step: trace \"Is the laser cutter free Friday, and am I trained on it?\" as a two-column table (model / program), one row per action, assuming one tool per model call, and count the model calls."
+}

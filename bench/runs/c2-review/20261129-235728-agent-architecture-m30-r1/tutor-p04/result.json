@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15682,
+  "stop_reason": "end_turn",
+  "session_id": "3807b876-6dae-40fd-b990-1801bc40e299",
+  "total_cost_usd": 0.09920189999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17024,
+    "cache_read_input_tokens": 129759,
+    "output_tokens": 1811,
+    "output_tokens_details": {
+      "thinking_tokens": 573
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17024,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 669,
+        "cache_read_input_tokens": 31745,
+        "cache_creation_input_tokens": 306,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 306
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1811,
+      "cacheReadInputTokens": 129759,
+      "cacheCreationInputTokens": 17024,
+      "webSearchRequests": 0,
+      "costUSD": 0.09920189999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 573,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17024,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Neither. More agents don't always give better results.** Start with **one agent** and a few good tools.\n\n**The goal** is correct answers and bookings at a low cost per request. Agent count matters only if it improves that.\n\n**Why the premise fails.** An *agent* is a model working in a loop with tools. Splitting it is like turning a solo game dev into a ten-person studio for a weekend jam: more people can work at once, but someone has to brief them all and merge their work. With agents, that means:\n\n- **Cost:** each agent needs its own instructions and context, and you pay for the text models read and write (measured in *tokens*, chunks of text).\n- **Lost information:** an agent knows only what it was given, so a handoff can drop a key detail.\n- **Debugging:** a wrong answer now has more places to come from.\n\n**When splitting can pay off:**\n- Subtasks are independent and can run in parallel.\n- One agent's instructions, tools or material get so crowded that its performance drops.\n- A test on real requests shows the split does better, by enough to justify the extra cost.\n\n**Example:** \"Is the laser cutter free Friday, and if so, book it.\" Booking depends on what the calendar says, so these steps happen in order. A \"calendar agent\" handing off to a \"booking agent\" adds a handoff without adding any ability you need.\n\n**For your design review:** \"We use one agent until testing shows a specific failure that splitting fixes.\" Some parts might not need to be agentic at all; a fixed workflow (steps your code sets in advance) is another option to cover later.\n\n**Your turn:** a teammate proposes separate agents for manuals, calendar and booking because \"it's cleaner, like separate classes in code.\" What's the flaw in that analogy, and what evidence would change your mind in favor of splitting? Answer in 2–3 sentences.\n\n**Then try it:** write down five realistic student requests. For each, mark which steps depend on an earlier result and which could run in parallel. That's the start of your test set, and I can turn multi-agent trade-offs into a full lesson when you're ready.",
+  "ttft_ms": 1312,
+  "type": "result",
+  "duration_ms": 16320,
+  "uuid": "6227beda-b2b8-462e-bdc6-f04e318efb14",
+  "ttft_stream_ms": 569,
+  "time_to_request_ms": 117,
+  "first_content_frame_ms": 570,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1811,
+      "cacheReadInputTokens": 129759,
+      "cacheCreationInputTokens": 17024,
+      "webSearchRequests": 0,
+      "costUSD": 0.09920189999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 573,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17024,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

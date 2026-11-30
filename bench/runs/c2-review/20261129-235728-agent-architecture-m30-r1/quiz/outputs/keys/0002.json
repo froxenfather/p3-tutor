@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code owns the control flow: it decides which step follows which, so this is a workflow. Calling the model twice (a) or taking actions such as downloading and emailing (b) does not make the model the one deciding, and a written prompt (d) shapes what a call returns, not who chooses the next step."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "In fault diagnosis the next check depends on what earlier ones revealed, so the path is hard to write in advance and letting the model choose it can pay off. The other jobs have steps known in advance, including the booking's branches (b), which code can express, so a fixed workflow is the cheaper and more predictable choice."
+    },
+    {
+      "id": "q3",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "it is a workflow", "workflow."],
+      "rationale": "The model makes one choice, the label, but only among paths the code has already defined, and the code runs the steps on each path (routing). Answering agent treats any decision by the model as ownership of the control flow."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The model decides what happens next and when to answer, so it owns the control flow. The program running the tools (a) and enforcing a call limit (c) are normal parts of an agent, and the model never runs tools itself (d).",
+      "distractors": {"d": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "Design A makes 1 model call per question and design B makes 3, so B makes 2 extra calls per question: 2 x 300 = 600. An answer of 900 is B's total rather than the difference. An answer of 300 usually means one of B's tool-request calls was missed."
+    },
+    {
+      "id": "q6",
+      "answer": "A fixed workflow: its code guarantees the training check passes before any reservation, while a prompt leaves that to the model, which may skip it.",
+      "accepted": [
+        "Workflow, because code enforces the order so the check can never be skipped, but an agent's model might ignore the prompt.",
+        "Fixed workflow: code makes sure training is checked and passed before every booking, whereas a model only usually follows instructions."
+      ],
+      "rationale": "Full credit needs the choice of a workflow and the idea that code enforces the check before any reservation; the contrast with a prompt, which the model may not follow, need not be spelled out. Choosing a workflow only because it is cheaper, faster or more predictable, without tying that to the check being enforced, is partial. Choosing the agent, or saying a prompt guarantees the order, is wrong."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- **Right:** the loop is what makes it an agent. The model picks an action, it gets run, and the result comes back for the next decision.\n- A longer prompt or a bigger model only changes what a single call can do.\n- **Next:** say what ends that loop in your makerspace assistant, naming both a normal ending and a safety ending."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- **Right:** the model outputs only a request: the tool name check_calendar plus its arguments.\n- It is like an order ticket: the model writes it, and your program does the cooking. Hold on to this, because your reason on q4 contradicts it.\n- **Next:** write the request you would expect for \"Is the 3D printer free on Friday?\""
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "- **Wrong.** Your choice assumes that more steps will eventually produce a fix.\n- **Flaw:** after 40 steps of the same edit and the same failing test, nothing shows progress, and every extra call costs money. It is a game character walking into a wall: more frames do not get it through.\n- **Correct idea (b):** the agent program needs a step limit that stops the loop and reports what happened.\n- **Next:** write the loop in Python-style pseudocode with a max_steps limit and the report it returns when the limit is hit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "- **Right:** 4 model calls.\n- **Wrong:** your reason. The model does not run any tool itself.\n- **What happens:** each of the first three calls ends with a request; your program runs the tool and passes the result into the next call; the fourth call writes the answer. So your calendar access and booking code are run by your program, not by the model.\n- **Next:** for a run that requests two tools and then answers, list every step in order, label each MODEL or PROGRAM, and count the model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- **Right, both halves:** the result goes into the model's next input (what), so it can figure out what to do next (why).\n- Your group-chat analogy works, as long as you remember that the model sees only what the program puts into that input. Its next move may also be the final answer.\n- **Next:** write an example result from check_calendar and say what the model could do after reading it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "- **Partly right:** the name is one clue the model gets.\n- **Missing:** the program gives the model each tool's description (name, what it does, parameters), and the model matches the request against all of it. A name alone can mislead.\n- **Example:** for \"How do I focus the laser cutter?\", the description \"finds how-to and safety instructions in machine manuals\" (search_manuals) fits; \"lists booked times for a machine on a date\" (check_calendar) does not, although it also involves a machine.\n- **Next:** write a description for check_training_record: what it does, when to use it and its parameters."
+    }
+  ],
+  "summary": "- **Score:** 3 correct (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3).\n- **You have:** the shape of the loop and how a result gets back to the model.\n- **Fix first:** the model only requests a tool; your program runs it. You picked that on q2, then said the opposite on q4.\n- **Also fix:** an agent needs a stopping condition such as a step limit (q3), and the model chooses from the whole tool description, not just the name (q6).\n- **Next step:** trace \"Is the laser cutter free Friday, and am I trained on it?\" from start to finish, labeling every step MODEL or PROGRAM and marking where the step limit is checked."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they need large-print instructions. On Thursday, in a new conversation, it has no idea. Your program stores nothing between conversations. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Choose a model whose window is much larger than before"},
+        {"id": "b", "text": "Save the preference, then load it into any later conversations"},
+        {"id": "c", "text": "Tell the model in its prompt to remember every student"},
+        {"id": "d", "text": "Wait for the model to learn it from repeated conversations"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes four model calls, and each call resends everything before it. The first call's input is 1,000 tokens. Before the second, third and fourth calls, the history grows by 500, 200 and 800 tokens respectively. How many input tokens are processed in total across all four calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your search returns a manual chunk that reads, \"Set the speed to 40% before starting.\" It is correct for one machine, but nothing in the chunk says which. Which change to the index most directly addresses this?",
+      "options": [
+        {"id": "a", "text": "Cut every chunk into much smaller pieces before indexing it"},
+        {"id": "b", "text": "Return twice as many chunks for every question students ask"},
+        {"id": "c", "text": "Attach the machine and section names to chunks before indexing"},
+        {"id": "d", "text": "Switch the answering model to one with a larger window"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long agent task has nearly filled the context window. The program has a model summarize the conversation so far, then continues in a fresh context that starts from that summary. What is this technique called?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The training office keeps the official record of who may use the lathe, and certifications can expire or be revoked. How should your assistant handle a student's lathe permission?",
+      "options": [
+        {"id": "a", "text": "Check the official record each time permission affects a decision"},
+        {"id": "b", "text": "Save the first answer in long-term memory and reuse it"},
+        {"id": "c", "text": "Ask the student to confirm it and store that reply"},
+        {"id": "d", "text": "Keep it in a compacted summary carried across every session"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Information carries across conversations only if the program writes it to storage and later puts it back into the context. A bigger window or an instruction to remember stores nothing, and ordinary conversations do not retrain the model.",
+      "distractors": {"c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 6700,
+      "tolerance": 0,
+      "rationale": "The call inputs are 1,000, 1,500, 1,700 and 2,500, which sum to 6,700. An answer of 2,500 counts only the last call."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The chunk lost its surrounding context; adding the machine and section to it before indexing restores that for both search and the answering model. Smaller chunks lose more context, and more chunks or a larger window do not say which machine this one is about."
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["context compaction", "compacting", "compacting the context", "conversation compaction", "compression", "context compression", "summarization", "context summarization"],
+      "rationale": "Summarizing a nearly full conversation and restarting from the summary is compaction. Naming note-taking or retrieval is a different technique."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The official record is the source of truth and can change, so it is looked up when it matters. A saved answer, a student's claim or a carried summary can all be stale or wrong."
+    }
+  ]
+}
