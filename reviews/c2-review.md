@@ -55,17 +55,18 @@ What the next step should fix
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/c2-review/20261129-235728-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+Total costs almost doubled again, its clear longer lessons are noth worth the cost. Looking to cut down teaching and improve the tutor.
+Lets write the lesson only ONCE and then make small edits?
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/agents/teach-reviewer.md, tutor/.claude/skills/tutor/SKILL.md
+- Why: Your thoughts said longer lessons are not worth the cost, so the lesson is written once and patched, and the reviewer has fewer checks, no web tools and a lower turn limit; the tutor also got length, level and invite rules.
 
 ## Major review
 
