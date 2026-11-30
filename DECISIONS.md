@@ -36,8 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
-
+Teach Loop. It doubled the cost and then went down to 1m tokens after i optimized it. Furthermore, the quiz coverage was much better with a 5/5 and I ultimately feel as if the tutor was significantly more responsive as well. Overall tokens doubled, but with teach alone the cost was only a million.
 ---
 
 ## 3. Step 3: whether splitting the teach job paid
