@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { max-width:42rem; margin:0 auto; padding:2rem 1.25rem; background:var(--bg); color:var(--text); font-family:Cambria,Georgia,serif; line-height:1.5; }
+  h1 { font-size:1.6rem; } h2 { font-size:1.15rem; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; vertical-align:top; padding:.4rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+  @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } body { font-size:10.5pt; padding:0; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+<table>
+  <tr><th>Where</th><th>Lasts</th><th>Use for</th><th>Watch out</th></tr>
+  <tr><td>Context</td><td>One model call</td><td>What the next step needs</td><td>Token limit, cost, context rot</td></tr>
+  <tr><td>Thread history</td><td>One conversation (stored by the program or service)</td><td>Messages and tool results</td><td>Grows on every step</td></tr>
+  <tr><td>Long-term memory / notes</td><td>Until changed or deleted</td><td>Lasting facts, preferences, progress</td><td>Must be saved <em>and</em> loaded; can go stale</td></tr>
+  <tr><td>Documents</td><td>Independent of chats</td><td>Manuals, retrieved on demand</td><td>Wrong or unlabelled chunks</td></tr>
+</table>
+<h2>Decide, in order</h2>
+<ol>
+  <li>Needed for the next step? If not, keep it out.</li>
+  <li>Changes often or has an owning system? Look it up fresh.</li>
+  <li>Large document? Retrieve relevant chunks.</li>
+  <li>Useful next visit and held nowhere else? Save a note.</li>
+  <li>History too long? Clear old tool results, or summarize decisions and open problems.</li>
+</ol>
+<h2>Retrieval (RAG)</h2>
+<p>Chunk and label &rarr; search by exact words, meaning or both &rarr; add the top matches to context.</p>
+<p>Sources: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://docs.langchain.com/oss/python/concepts/memory">memory overview</a>, <a href="https://anthropic.com/news/contextual-retrieval">contextual retrieval</a>.</p>
+</body>
+</html>

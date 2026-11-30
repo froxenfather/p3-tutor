@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Early in a chat, a student says they are cutting 3 mm acrylic. Two messages later, the makerspace assistant uses that fact. The assistant has no saved notes or search tools. How did the model get it?",
+      "options": [
+        {"id": "a", "text": "The model stored it inside its own weights"},
+        {"id": "b", "text": "The model kept a private memory between calls"},
+        {"id": "c", "text": "The earlier message was part of its input"},
+        {"id": "d", "text": "The model had learned it during original training"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's instructions and tool descriptions are 2,000 tokens and the question is 100 tokens. It makes 3 model calls. The first call receives the instructions, tool descriptions and question. Each later call receives everything the previous call received plus 500 new tokens of tool request and result. How many input tokens are processed in total across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last month a student told your assistant to always give measurements in metric. Today, in a new session, it answers in inches. The assistant is a program your team wrote around a language model. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The program did not save and reload that preference"},
+        {"id": "b", "text": "The model's context window was too small last month"},
+        {"id": "c", "text": "The model was not yet retrained on that chat"},
+        {"id": "d", "text": "The model's memory of it faded over several weeks"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about one setting described somewhere in a 300-page machine manual. Without sending the whole manual, what should the program do so the model can answer from it? Answer in one sentence."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long troubleshooting chat is close to filling the context window. The student still needs the conclusions reached so far, and your model cannot be changed. What should the program do?",
+      "options": [
+        {"id": "a", "text": "Switch on a rule telling the model to remember"},
+        {"id": "b", "text": "Summarize findings and open problems, then continue from that"},
+        {"id": "c", "text": "Delete the oldest messages, whatever they might happen to contain"},
+        {"id": "d", "text": "Keep appending messages, since the model will skip old ones"}
+      ]
+    }
+  ]
+}

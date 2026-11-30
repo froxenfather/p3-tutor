@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; } }
+    body { max-width:40rem; margin:0 auto; padding:2rem 1rem; background:var(--bg); color:var(--text); font-family:Charter,Cambria,Georgia,serif; line-height:1.5; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { text-align:left; vertical-align:top; padding:0.4rem; border-bottom:1px solid var(--rule); }
+    @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <table>
+    <tr><th>Idea</th><th>Meaning</th><th>Watch out for</th></tr>
+    <tr><td>Context window</td><td>Limited token space for input and the reply</td><td>Overflow, cost, weaker recall</td></tr>
+    <tr><td>Short-term memory</td><td>History and state of one thread</td><td>Grows with every step</td></tr>
+    <tr><td>Long-term memory</td><td>Saved across sessions; loaded when useful</td><td>Stale or wrong entries</td></tr>
+    <tr><td>Notes</td><td>Written outside the window, read back later</td><td>Must be written and loaded</td></tr>
+    <tr><td>Retrieval</td><td>Search, then add only relevant material</td><td>Wrong or missed section</td></tr>
+    <tr><td>Compaction</td><td>Summarize history and continue from it</td><td>Lost details</td></tr>
+  </table>
+  <h2>Where does a fact go?</h2>
+  <ul>
+    <li>Needed on every step: keep it in context.</li>
+    <li>Useful later and not held elsewhere: save it.</li>
+    <li>Changes often or has an authoritative source: fetch it fresh.</li>
+    <li>Large reference material: retrieve the relevant part.</li>
+  </ul>
+  <p>Total input for a request = the sum of the input of <strong>every</strong> model call.</p>
+  <p><a href="../lessons/0001-context-and-memory.html">Back to the lesson</a></p>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 207974,
+  "stop_reason": "end_turn",
+  "session_id": "dc0cb890-3efb-483f-bacf-ab0dff7c57da",
+  "total_cost_usd": 0.64034588,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 74738,
+    "cache_read_input_tokens": 380830,
+    "output_tokens": 23422,
+    "output_tokens_details": {
+      "thinking_tokens": 6489
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 74738,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 665,
+        "cache_read_input_tokens": 88433,
+        "cache_creation_input_tokens": 1332,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1332
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 23422,
+      "cacheReadInputTokens": 380830,
+      "cacheCreationInputTokens": 74738,
+      "webSearchRequests": 0,
+      "costUSD": 0.571287,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6489,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 74738,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 68388,
+      "outputTokens": 11245,
+      "cacheReadInputTokens": 14783,
+      "cacheCreationInputTokens": 51598,
+      "webSearchRequests": 5,
+      "costUSD": 0.06905888,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3252,
+      "cacheCreationEphemeral5mInputTokens": 51598,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 31,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your 10-minute lesson on context and memory (O3) is ready: **`lessons/0001-context-and-memory.html`**. Open it in a browser.\n\n**It covers:**\n- what fills the context window, and why a bigger window doesn't fix cost or recall problems\n- what carries over between the steps of your agent loop, with a worked token count, and compaction\n- what carries over between sessions: saved notes, and retrieving sections from the machine manuals\n\nIt ends with two tasks to do on your own: comparing the token cost of two designs, and writing a memory plan for the makerspace assistant. Type your attempt before you reveal either answer. The token numbers in them are made up for practice, so don't quote them at your design review.\n\nI also made a one-page cheat sheet (`cheatsheets/context-and-memory.html`) and a five-question quiz (**quiz 0002**) for when you want to test what stuck. Ask me about anything in the lesson that's unclear or that you disagree with.\n\nYour two attempts at quiz 0001 are still ungraded. Do you want me to grade them next?\n\n**Main sources:**\n- [Effective context engineering for AI agents](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents) (read this one next)\n- [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)\n- [Working with the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)\n- [Glossary](https://platform.claude.com/docs/en/about-claude/glossary)\n- [LangChain memory overview](https://docs.langchain.com/oss/python/concepts/memory)\n- [Retrieval-augmented generation paper](https://arxiv.org/abs/2005.11401)",
+  "ttft_ms": 1248,
+  "type": "result",
+  "duration_ms": 178085,
+  "uuid": "93e2411a-6ce9-4a56-9227-8d0e8b954754",
+  "ttft_stream_ms": 793,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 793,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 23422,
+      "cacheReadInputTokens": 380830,
+      "cacheCreationInputTokens": 74738,
+      "webSearchRequests": 0,
+      "costUSD": 0.571287,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6489,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 74738,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 68388,
+      "outputTokens": 11245,
+      "cacheReadInputTokens": 14783,
+      "cacheCreationInputTokens": 51598,
+      "webSearchRequests": 5,
+      "costUSD": 0.06905888,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3252,
+      "cacheCreationEphemeral5mInputTokens": 51598,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

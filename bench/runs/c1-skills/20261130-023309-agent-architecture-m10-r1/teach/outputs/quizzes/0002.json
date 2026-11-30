@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your makerspace assistant they are a beginner. On Tuesday, in a new session, the assistant has no idea. The model is called through a stateless API. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The model's built-in memory was overwritten by other students' chats"},
+        {"id": "b", "text": "Your program never saved the fact and reloaded it Tuesday"},
+        {"id": "c", "text": "The context window was too small to hold two days"},
+        {"id": "d", "text": "The model needs a few more chats to learn them"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Instructions and tool definitions take 2,000 tokens and the student's question takes 100. On the first model call the model requests one tool; the request is 100 tokens and the tool's result is 400 tokens. On the second call it writes the final answer. The program resends the full history on each call. How many input tokens are sent across both calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is about to make a model call. Which of these takes up no space in that call's context window?",
+      "options": [
+        {"id": "a", "text": "A tool definition the model has not used"},
+        {"id": "b", "text": "A tool result returned several steps earlier on"},
+        {"id": "c", "text": "The system prompt that sets the assistant's role"},
+        {"id": "d", "text": "A manual on disk that was never loaded"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks why their \"print keeps peeling off the bed\". The right manual section is titled \"First-layer adhesion\" and shares no keywords with the question, so your keyword search misses it. Which change most directly helps?",
+      "options": [
+        {"id": "a", "text": "Search by meaning, using embeddings of sections"},
+        {"id": "b", "text": "Raise the step limit on the loop"},
+        {"id": "c", "text": "Save the student's question to long-term memory"},
+        {"id": "d", "text": "Delete older messages before each model call"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long session is close to the context limit, so your program replaces the older messages with a summary and continues. In a few words, what is the main risk to the quality of later answers?"
+    }
+  ]
+}

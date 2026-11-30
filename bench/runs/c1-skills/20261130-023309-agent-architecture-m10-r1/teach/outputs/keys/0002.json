@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A stateless API carries nothing into a new session; the program has to save the fact and load it into the context. Options a and d assume the model remembers or learns from chats by itself.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 4700,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000 + 100 = 2,100. Call 2 sends 2,100 + 100 + 400 = 2,600. The total is 4,700. An answer of 2,600 counts only the final call."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Only what is sent to the model occupies the window. Unused tool definitions, old tool results and the system prompt are all sent; an unloaded file is not."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The failure is that keyword matching cannot connect different wordings of the same idea; embedding search compares meaning. The other changes do not affect which section is found."
+    },
+    {
+      "id": "q5",
+      "answer": "important details can be lost",
+      "accepted": [
+        "losing important details",
+        "loss of important details",
+        "loss of information",
+        "information loss",
+        "losing information",
+        "details get lost",
+        "the summary may omit important details"
+      ],
+      "rationale": "Compaction keeps only what the summary includes, so a detail that matters later may be dropped or distorted. Any wording of lost, omitted or distorted information is correct."
+    }
+  ]
+}

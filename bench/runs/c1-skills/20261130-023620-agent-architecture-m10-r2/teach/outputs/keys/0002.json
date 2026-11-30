@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Model calls are stateless; within a conversation the earlier message is available because it is supplied again as input. Choosing a or b assumes the model remembers on its own (M3).",
+      "distractors": {"a": "M3", "b": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 7800,
+      "tolerance": 0,
+      "rationale": "The calls receive 2,100, 2,600 and 3,100 tokens, 7,800 in total. An answer of 3,100 counts only the last call and misses that history is processed again on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Nothing carries over to a new session unless the program stores it and puts it back into the context. Options c and d assume the model itself learns or remembers from chats (M3); b treats window size as long-term memory (M7).",
+      "distractors": {"b": "M7", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "Search the manual for the relevant passages and add only those to the model's context.",
+      "accepted": [
+        "Retrieve the relevant chunks of the manual and put them in the model's input.",
+        "Use retrieval to find the relevant section and include it in the context.",
+        "Give the model a tool to search the manual, and return only the matching passages to it."
+      ],
+      "rationale": "Full credit needs both finding the relevant part and putting it into the model's input; naming only 'search' or 'RAG' is partial. Summarizing or sending the whole manual, or retraining the model on it, is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Compaction keeps the conclusions and unresolved problems while freeing space. Blind deletion can lose them, appending runs into the limit, and an instruction to remember adds no capacity or memory (M3).",
+      "distractors": {"a": "M3"}
+    }
+  ]
+}
