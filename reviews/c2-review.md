@@ -68,9 +68,11 @@ Lets write the lesson only ONCE and then make small edits?
 - Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/agents/teach-reviewer.md, tutor/.claude/skills/tutor/SKILL.md
 - Why: Your thoughts said longer lessons are not worth the cost, so the lesson is written once and patched, and the reviewer has fewer checks, no web tools and a lower turn limit; the tutor also got length, level and invite rules.
 
+
+
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261129-235728-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -80,84 +82,174 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+Factual correctness remains at 0.83. No incorrect facts
+were identified by the judge, but F3.4 is still missing.
+The reviewer has not fixed the coverage issue from c1-skills.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The teaching structure is good, and the typed-answer
+reinforcement questions are still present. I like how
+the lesson is structured and presented.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+The lesson teaches the core concepts well but still
+leaves out important details. This was one of my main
+complaints with c1-skills and has not been fixed.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The lesson feels more complete in terms of length,
+with a length ratio of 0.99. However, it still misses
+important material despite the additional review.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The questions are challenging, and the correct answers
+are not obvious.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quiz does a much better job of covering the material
+presented in the lesson.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Clear, concise, and easy to understand.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+Still well written, but slightly worse than c1-skills.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+Better alignment than before, but there is still room
+to improve how the questions connect the concepts.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The feedback is useful but not quite as good as what
+I received from c1-skills.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+The feedback needs more depth. I want to understand
+why I was wrong, not just what I got wrong.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The personalization is still excellent and works well
+with how I like to learn.
 
 ### Compared with the previous step
 
-TODO
+The reviewers improved some aspects of the learning
+experience but made others worse.
+
+| Criterion | c1-skills | c2-review |
+|---|---|---|
+| Quiz difficulty | 5/5 | 5/5 |
+| Quiz coverage | 3/5 | 5/5 |
+| Quiz wording | 5/5 | 5/5 |
+| Quiz writing | 5/5 | 4/5 |
+| Quiz alignment | 3/5 | 4/5 |
+| Feedback usefulness | 5/5 | 4/5 |
+| Feedback explanations | 4/5 | 3/5 |
+| Feedback personalization | 5/5 | 5/5 |
+
+The biggest improvement was quiz coverage. The biggest
+regression was the quality of feedback explanations.
+
+The lesson is closer to its requested length, but factual
+correctness remains at 0.83. Tutor behavior compliance
+also dropped from 0.67 to 0.50.
+
+**Full run comparison:**
+
+| Metric | c1-skills | c2-review |
+|---|---|---|
+| Total tokens | 2.42M | 4.04M |
+| Teach tokens | 924k | 2.27M |
+| Teach runtime (min) | 4.1 | 9.9 |
+| Facts correct | 0.83 | 0.83 |
+| Length ratio | 0.81 | 0.99 |
+
+Total token consumption increased by approximately 67%.
+I do not think the improvements from this run justify
+that much additional cost, especially considering that
+lesson completeness has not improved.
+
+**After this run, in Round 2 testing:**
+
+I wanted to reduce the cost by having the tutor write
+the lesson once and make smaller, targeted edits.
+
+| Teach metric | Original review | Optimized review |
+|---|---|---|
+| Total tokens | 2.27M | 1.06M |
+| Output tokens | 111k | 53k |
+| Runtime (min) | 9.9 | 5.0 |
+| Facts correct | 0.83 | 0.83 |
+| Length ratio | 0.99 | 0.85 |
+
+This reduced teach token consumption by approximately 53%.
+The optimized teach loop now uses only about 15% more
+tokens than c1-skills.
+
+This is much closer to the computational cost I was
+looking for. However, this was only one teach-only test,
+so I cannot yet say whether the same improvements will
+carry over to a full run.
+
+F3.4 is also still missing.
 
 ### What the next step should fix
 
-TODO
+- Preserve the cost reduction from Round 2 testing.
+- Improve factual coverage and lesson completeness.
+- Improve the depth and usefulness of feedback.
+- Preserve quiz difficulty, coverage, and personalization.
+- Improve tutor behavior without over-explaining.
+- Validate the optimized architecture with a full run.
+
+The tutor instructions should not copy benchmark probe
+wording. Improvements need to apply to general learning
+situations rather than specific test cases.
+
+The recurring missing fact should also be addressed
+through general teaching criteria. When explaining a
+technical limitation, the lesson should explain its
+effects on cost, speed, and quality.
+
+I want the next step to focus on getting more value out
+of the existing computational budget rather than simply
+adding more reviewers.
