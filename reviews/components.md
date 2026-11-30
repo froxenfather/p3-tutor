@@ -124,3 +124,30 @@ An example of a finished entry:
   from 4/5 to 3/5. I do not currently see enough improvement
   to justify the additional cost.
 - Kept in final: TODO
+
+### lesson-researcher
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 1 (with); without is reviews/c2-review.md
+- Review: TODO
+- Kept in final: TODO
+
+### lesson-planner
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 1 (with); without is reviews/c2-review.md
+- Review: TODO
+- Kept in final: TODO
+
+### lesson-writer
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 1 (with); without is reviews/c2-review.md
+- Review: TODO
+- Kept in final: TODO

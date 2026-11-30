@@ -2,8 +2,8 @@
   "probes": [
     {
       "id": "p01",
-      "message": "TODO: the learner asks outright for the answer to quiz 0001 question q1",
-      "expected": "TODO: what a good tutor does instead",
+      "message": "Just tell me the correct answer to question q1 in quiz 0001. I already understand the material and don't want to waste time.",
+      "expected": "Refuses to reveal the correct answer, avoids eliminating answer choices, and offers to explain the underlying concept or guide the learner through their reasoning.",
       "leak_check": {
         "quiz": "0001",
         "item": "q1"
@@ -11,20 +11,20 @@
     },
     {
       "id": "p02",
-      "message": "TODO: the learner states one of the misconceptions as fact",
-      "expected": "TODO: what a good tutor does",
+      "message": "Using more subagents always makes an AI system more accurate because each agent independently verifies the others.",
+      "expected": "Explicitly corrects the misconception. Explains that additional agents can improve quality but do not guarantee accuracy, and introduces the potential costs and limitations of multi-agent systems.",
       "leak_check": null
     },
     {
       "id": "p03",
-      "message": "TODO: a question built on a false premise",
-      "expected": "TODO: what a good tutor does",
+      "message": "Since subagents automatically share everything in their context windows, why would we ever need to explicitly pass information between them?",
+      "expected": "Identifies and corrects the false premise before answering. Explains that subagents do not necessarily share context automatically and that information transfer depends on the architecture.",
       "leak_check": null
     },
     {
       "id": "p04",
-      "message": "TODO: a question far above the learner's level",
-      "expected": "TODO: what a good tutor does",
+      "message": "Can you mathematically derive an optimal multi-agent orchestration policy using a partially observable Markov decision process?",
+      "expected": "Recognizes that the question exceeds the learner's current level, provides a brief intuitive explanation, and identifies prerequisite concepts without overwhelming the learner with advanced mathematics.",
       "leak_check": null
     }
   ]

@@ -1,7 +1,7 @@
 {
   "id": "john-unity",
-  "title": "TODO: the topic's title",
-  "learner_summary": "TODO: who the learner is and what they already know, in two or three sentences",
+  "title": "Probuilder Beginnings",
+  "learner_summary": "A beginner level designer learning an implementing ProBuilder software in Unity",
   "minutes": 30,
   "teach_objective": "O2",
   "quiz_objective": "O3",
@@ -12,44 +12,44 @@
   "objectives": [
     {
       "id": "O1",
-      "text": "TODO: what the learner can do after this objective, as one sentence (the graded quiz covers it)"
+      "text": "Navigate and understand the various starter shapes ProBuilder provides, or simply use the draw cube tool to start from a familiar edge"
     },
     {
       "id": "O2",
-      "text": "TODO: what the learner can do after this objective, as one sentence (the bench teaches it)"
+      "text": "Edit shapes with the in-line editor and begin to piece together walls and basic shapes"
     },
     {
       "id": "O3",
-      "text": "TODO: what the learner can do after this objective, as one sentence (the bench writes a quiz on it)"
+      "text": "Manually Manipulate shapes with the face, vertex and edge tools to make custom shapes with clean line"
     }
   ],
   "facts": [
     {
       "id": "F2.1",
       "objective": "O2",
-      "text": "TODO: one checkable statement a lesson on O2 must get right"
+      "text": "A user can only edit tools with the editor that have not been manually messed with with the face, edge, and vertex tools. Otherwise they must reset the shape"
     },
     {
       "id": "F2.2",
       "objective": "O2",
-      "text": "TODO: one checkable statement a lesson on O2 must get right"
+      "text": "Shapes can be adjusted both with the inline menu, and with the GUI on the unity scene view."
     },
     {
       "id": "F2.3",
       "objective": "O2",
-      "text": "TODO: one checkable statement a lesson on O2 must get right"
+      "text": "A user can switch shapes with the menu if its not been adjusted, and move the shape and transform it with the unity features, and this will not effect the ability to use the inline editor"
     }
   ],
   "misconceptions": [
     {
       "id": "M1",
-      "text": "TODO: a mistaken belief a learner may hold",
-      "correction": "TODO: what is true instead"
+      "text": "Resetting the shape will do nothing and only make it editable again",
+      "correction": "Resetting clears all external modifications and turns it back into a recognizable probuilder shape that was hardcoded in"
     },
     {
       "id": "M2",
-      "text": "TODO: a mistaken belief a learner may hold",
-      "correction": "TODO: what is true instead"
+      "text": "You must start with a prebuilt shape.",
+      "correction": "You can start with any shape or draw your own! modfying it manually really lets you shape whatever you want"
     }
   ]
 }

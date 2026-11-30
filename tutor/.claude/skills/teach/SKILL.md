@@ -111,10 +111,9 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 
 1. **Pin down the lesson:** the objective and its id, the requested length in minutes, where the learner starts, and the one tangible win they will walk away with.
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
-   Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson once** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+2. **Research:** start the `lesson-researcher` subagent with the objective, the minutes and the learner's goal. It writes `drafts/research.md`. Add its sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
+3. **Plan:** start the `lesson-planner` subagent. It writes `drafts/plan.md`.
+4. **Write the lesson once:** start the `lesson-writer` subagent with the path `lessons/NNNN-<slug>.html`. Run these three one after another, passing file paths along. Do not write the lesson yourself or read the whole lesson; open only passages the reviewer flags.
    **Review it once:** start the `teach-reviewer` subagent with that path, the objective, the requested minutes and the learner's goal. Fix findings by editing only the flagged passages; never rewrite the whole file. Then write a record of at most five lines to `review-records/NNNN-lesson.md` (one pass, no second review).
    Add no new topics, examples or sections beyond what a finding requires.
 5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.

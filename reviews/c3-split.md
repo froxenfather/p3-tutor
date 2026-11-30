@@ -12,31 +12,47 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c2-review/20261129-235728-agent-architecture-m30-r1
 
 **My thoughts:**
+The reviewers improved quiz coverage and alignment with the
+learning goal, but feedback quality declined and factual
+completeness remained unchanged at 0.83. Total token consumption
+increased by 67%, which I do not think was justified by the
+improvements.
 
-TODO
+After optimizing the teach loop to write the lesson once and
+make targeted edits, teach tokens dropped from 2.27M to 1.06M
+without sacrificing factual correctness. This is only about
+15% more than c1-skills, which is a much more reasonable cost.
+However, this was only tested in a single teach-only run.
+
+Moving forward, I want to preserve these cost reductions while
+improving lesson completeness, feedback depth, and tutor
+behavior. Rather than adding more reviewers, I want to get
+more value out of the existing architecture. Any changes
+should generalize across learning topics rather than target
+specific benchmark failures.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-researcher.md, tutor/.claude/agents/lesson-planner.md, tutor/.claude/agents/lesson-writer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: Your c2 notes asked for more complete lessons at the same efficiency, so the teach job is split into research, planning and writing with short handoffs.
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261130-034351-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+Pissed the facts correct is stuck at .83. The new token cost is basically useless as well with the length ratio being the only okay thing here. And still missing F3.4.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/agents/lesson-researcher.md, tutor/.claude/agents/lesson-planner.md, tutor/.claude/agents/lesson-writer.md, tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/tutor/SKILL.md
+- Why: Your thoughts said the added token cost bought little beyond length, so handoffs are shorter, the researcher and writer read less, and the teach skill no longer rereads the lesson.
 
 ## Major review
 

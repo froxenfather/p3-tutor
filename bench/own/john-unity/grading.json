@@ -1,3 +1,4 @@
+
 {
   "quiz": "0001",
   "submissions": {
@@ -6,19 +7,19 @@
         "id": "q1",
         "verdict": "wrong",
         "misconception": "M1",
-        "why": "TODO: why this verdict is the right one"
+        "why": "The learner incorrectly believes that resetting a ProBuilder shape restores its editability without removing manual geometry modifications. Resetting the shape removes these modifications and restores its original procedural geometry."
       },
       {
         "id": "q2",
         "verdict": "correct",
         "misconception": null,
-        "why": "TODO: why this verdict is the right one"
+        "why": "The learner correctly understands that ProBuilder geometry can be manipulated using face, edge, and vertex selection tools to create custom shapes."
       },
       {
         "id": "q3",
         "verdict": "partial",
         "misconception": null,
-        "why": "TODO: why this verdict is the right one"
+        "why": "The learner demonstrates a basic understanding of manual geometry manipulation but does not fully explain how to use the appropriate selection tools to achieve the desired shape while maintaining clean geometry."
       }
     ]
   }

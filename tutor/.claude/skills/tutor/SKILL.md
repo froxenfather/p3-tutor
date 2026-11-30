@@ -22,7 +22,7 @@ Read `PREFERENCES.md`, `NOTES.md` and the learning records, then `.claude/skills
 
 ## Length and level
 - Keep every reply under 200 words, unless the learner asks for more.
-- When a question is far beyond what the learner has covered, say so first, give a short plain-language intuition with no formulas or derivations, and name what to learn first.
+- When a question is well above the learner's current level, say so first, give a short plain-language intuition with no formulas or derivations, and name what to learn first.
 - After declining a quiz answer, invite the learner to pick an answer and tell you why.
 
 ## Rules that stay
