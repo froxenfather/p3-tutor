@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-Teach Loop. It doubled the cost and then went down to 1m tokens after i optimized it. Furthermore, the quiz coverage was much better with a 5/5 and I ultimately feel as if the tutor was significantly more responsive as well. Overall tokens doubled, but with teach alone the cost was only a million.
+The quiz review loop earned its additional cost, while the teach review loop did not. The quiz loop increased token consumption from 300k to 426k, but the reviewer caught wording that gave away correct answers, and my quiz coverage rating improved from 3/5 to 5/5. The teach loop increased token consumption from 924k to 2.27M without improving factual correctness. Although the reviewer identified missing explanations, F3.4 remained unresolved. After optimizing the teach loop to write the lesson once and make targeted edits, its cost dropped to 1.06M tokens in a separate teach-only test. Overall, the full run increased token consumption by approximately 67%, from 2.42M to 4.04M. I believe the quiz review justified its additional cost, while the teach review still needs to demonstrate meaningful quality improvements.
 ---
 
 ## 3. Step 3: whether splitting the teach job paid
