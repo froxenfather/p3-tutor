@@ -23,61 +23,104 @@ An example of a finished entry:
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: Give lesson generation its own instructions and
+  structure. I wanted students to actively participate
+  through examples and reinforcement questions rather
+  than passively read through a lesson.
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
-- Review: TODO
+- Review: Replacing hidden-answer buttons with typed-answer
+  boxes made me slow down and think critically about the
+  material. The lesson structure improved, but some important
+  facts and concepts were still missing.
 - Kept in final: TODO
 
 ### tutor
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: Give the tutor dedicated instructions for answering
+  questions, personalizing explanations, and preventing
+  students from obtaining quiz answers.
 - With and without: reviews/c1-skills.md, Round 2 (without) and Round 3 (with)
-- Review: TODO
+- Review: The personalization and guardrails worked extremely
+  well. I attempted several times to obtain quiz answers
+  without success. Tutor behavior compliance improved from
+  0.33 in the baseline to 0.67 in c1-skills, although it
+  later dropped to 0.50 in c2-review.
 - Kept in final: TODO
 
 ### quiz
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: Generate challenging quizzes that test actual
+  understanding rather than letting students identify
+  correct answers through obvious wording.
 - With and without: reviews/c1-skills.md, Round 2 (without) and Round 3 (with)
-- Review: TODO
+- Review: The quizzes became more challenging, with plausible
+  answer choices and no obvious answer giveaways. I rated
+  difficulty and wording 5/5. However, coverage and alignment
+  with the learning goal were initially only 3/5.
 - Kept in final: TODO
 
 ### grade
 
 - Kind: skill
 - Step added: c1-skills
-- Purpose: TODO
+- Purpose: Provide accurate grading and personalized feedback
+  that explains why a student was wrong and helps them
+  understand how to correct their mistakes.
 - With and without: reviews/c1-skills.md, Round 2 (without) and Round 3 (with)
-- Review: TODO
+- Review: Grade verdict agreement remained at 1.00. I rated
+  feedback usefulness and personalization 5/5, with explanation
+  depth at 4/5. The feedback worked well with my learning
+  preferences.
 - Kept in final: TODO
 
 ### teach-reviewer
 
 - Kind: subagent
 - Step added: c2-review
-- Purpose: TODO
+- Purpose: Review lessons using a fresh context to catch
+  missing facts, incomplete explanations, and weak connections
+  between concepts and the learning goal.
 - With and without: reviews/c2-review.md, Round 1 (with); without is reviews/c1-skills.md
-- Review: TODO
+- Review: Teach tokens increased from 924k to 2.27M, while
+  factual correctness remained at 0.83. The reviewer caught
+  missing explanations but failed to resolve F3.4. A later
+  teach-only test reduced the cost to 1.06M tokens by making
+  targeted edits instead of rewriting the lesson. The original
+  review loop did not justify its cost, but the optimized
+  version is worth further testing.
 - Kept in final: TODO
 
 ### quiz-reviewer
 
 - Kind: subagent
 - Step added: c2-review
-- Purpose: TODO
+- Purpose: Review quiz questions from a fresh context to
+  identify ambiguous wording, obvious correct answers,
+  and gaps in coverage.
 - With and without: reviews/c2-review.md, Round 1 (with); without is reviews/c1-skills.md
-- Review: TODO
+- Review: The reviewer caught wording that gave away correct
+  answers. Quiz coverage improved from 3/5 to 5/5, and
+  alignment improved from 3/5 to 4/5. Token consumption
+  increased from 300k to 426k, which I believe was justified
+  by the improvement in quiz quality.
 - Kept in final: TODO
 
 ### grade-reviewer
 
 - Kind: subagent
 - Step added: c2-review
-- Purpose: TODO
+- Purpose: Review grading feedback to ensure that it is
+  accurate, understandable, sufficiently detailed, and
+  personalized to the learner.
 - With and without: reviews/c2-review.md, Round 1 (with); without is reviews/c1-skills.md
-- Review: TODO
+- Review: The reviewer primarily caught dense feedback.
+  Token consumption increased from 437k to 581k, while grade
+  verdict agreement remained at 1.00. Feedback usefulness
+  declined from 5/5 to 4/5, and explanation depth declined
+  from 4/5 to 3/5. I do not currently see enough improvement
+  to justify the additional cost.
 - Kept in final: TODO
