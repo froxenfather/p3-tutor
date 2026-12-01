@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow the developer's code owns the control flow: steps and order are fixed in advance. In an agent the model owns it. Picking a means describing an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "What separates the two is who picks the next step. Here the code fixes all three steps, so it is a workflow even though a model and a tool are involved. Using a model or a tool does not make a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "the model",
+      "accepted": ["model", "it is the model", "the language model", "the llm", "llm"],
+      "rationale": "In an agent the model owns the control flow, so it chooses when to stop by writing a final answer rather than a tool request. A step limit in the code is only a safety net."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When the steps are known and identical every time, a fixed workflow is more predictable and cheaper, since no model call is spent deciding what to do next. Options b and c credit an agent with flexibility or safety this task does not need; option d is false, because workflows and agents can both use tools."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "An agent pays off when the number and kind of steps cannot be listed in advance, as in diagnosing a failed print. The other three parts are fixed, known steps and suit code."
+    },
+    {
+      "id": "q6",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "Workflow: $0.02 per request, so $20 / $0.02 = 1000 requests. Agent: $0.05 per request, so $20 / $0.05 = 400 requests. The difference is 600."
+    }
+  ]
+}

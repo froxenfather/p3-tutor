@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Control flow means which step runs next. In a workflow, as opposed to an agent, who decides that?",
+      "options": [
+        {"id": "a", "text": "The model, which picks each next step from the results so far"},
+        {"id": "b", "text": "The developer's code, which fixes the steps and order in advance"},
+        {"id": "c", "text": "The user, who tells the system which step to run at each turn"},
+        {"id": "d", "text": "The tools, each of which names the tool that should run after it"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant's program always does the same three things for every question: it runs search_manuals on the question, gives the pages to the model, and prints the model's answer. The model writes the answer text. Which description is correct?",
+      "options": [
+        {"id": "a", "text": "An agent, because a language model is involved in producing the answer"},
+        {"id": "b", "text": "An agent, because the program uses a tool to fetch pages from the manuals"},
+        {"id": "c", "text": "A workflow, because the code fixes every step and the model only writes text"},
+        {"id": "d", "text": "A workflow, because a model that writes only one answer is never an agent"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In an agent loop, the run ends when the model writes a final answer instead of requesting a tool. In one word or phrase, who decides how many steps that run takes: the model or the developer's code?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request in your assistant needs the same four steps in the same order: check the calendar, check the student's training record, create the booking, send a confirmation. Your model budget is small. Which design is the better choice for this part?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps are known in advance and it costs less"},
+        {"id": "b", "text": "An agent, because it can adapt the steps if a booking request is unusual"},
+        {"id": "c", "text": "An agent, because a model that reasons at every step makes bookings safer"},
+        {"id": "d", "text": "A fixed workflow, because workflows can call tools and agents cannot"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which part of the makerspace assistant benefits most from being an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Sending the same confirmation message after every successful booking"},
+        {"id": "b", "text": "Checking a student's training record before a booking is created"},
+        {"id": "c", "text": "Converting a requested date into the calendar system's format"},
+        {"id": "d", "text": "Diagnosing a failed print, where the needed lookups are unknown upfront"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor gives a model budget of $20. Every model call costs a flat $0.01. A fixed workflow makes exactly 2 model calls per request; an agent averages 5 model calls per request. How many more requests can the budget cover with the workflow than with the agent?",
+      "unit": "requests"
+    }
+  ]
+}

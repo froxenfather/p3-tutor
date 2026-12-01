@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 34200,
+  "stop_reason": "end_turn",
+  "session_id": "9ac4bf39-1e2d-4249-9928-c87870b3a412",
+  "total_cost_usd": 0.15560499999999997,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25257,
+    "cache_read_input_tokens": 109510,
+    "output_tokens": 4361,
+    "output_tokens_details": {
+      "thinking_tokens": 1441
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25257,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 233,
+        "cache_read_input_tokens": 36661,
+        "cache_creation_input_tokens": 3624,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3624
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4361,
+      "cacheReadInputTokens": 109510,
+      "cacheCreationInputTokens": 25257,
+      "webSearchRequests": 0,
+      "costUSD": 0.15560499999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1441,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25257,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready. It has six items on O4, workflows versus agents and when a fixed workflow is the better choice. It uses four multiple-choice, one short-answer and one numeric question, and it's in `quizzes/0002.json` with its key in `keys/0002.json`.\n\nThere's no lesson on O4 yet, so this quiz is ahead of the lessons. It checks the objective directly, using makerspace-assistant examples. I answered each item from its stem alone and found a single defensible answer for each.\n\nI left `distractors` out of the key because I couldn't check which misconception ids earlier keys already use, and I didn't want to invent a clashing id. The rationales describe what each wrong pick shows.",
+  "ttft_ms": 1386,
+  "type": "result",
+  "duration_ms": 34652,
+  "uuid": "a4bccc8d-c158-49d3-9e5f-fffe7431a157",
+  "ttft_stream_ms": 994,
+  "time_to_request_ms": 99,
+  "first_content_frame_ms": 994,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4361,
+      "cacheReadInputTokens": 109510,
+      "cacheCreationInputTokens": 25257,
+      "webSearchRequests": 0,
+      "costUSD": 0.15560499999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1441,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25257,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}
