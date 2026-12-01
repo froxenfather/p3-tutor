@@ -6,10 +6,6 @@ argument-hint: "Which quiz should I grade?"
 
 # Grade
 
-Read `PREFERENCES.md`, `NOTES.md`, `.claude/skills/teach/references/GRADING.md`, the quiz, its key and the submission, and the lesson if there is one.
-
-1. Give every item a verdict and, where the response shows one, the misconception.
-2. Write feedback for this learner, in the way `PREFERENCES.md` asks: why the answer is right or wrong, and one thing to do next. Never just "correct" or "wrong".
-3. Write the draft to `drafts/grades-NNNN-sN.json` as `FORMATS.md` shows, then review it once: start the `grade-reviewer` subagent with the draft path, the quiz, its key and the submission. Fix every finding, or say why not, then write `grades/NNNN-sN.json` once (one pass only) and a short record to `review-records/NNNN-grade-sN.md`.
-4. Write a learning record for what the grades show, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-5. Finish with a short summary and the one next step.
+1. Work out which quiz and submission are meant from `quizzes/` and `submissions/`. If the learner gave answers in the chat, write them as a submission, as `FORMATS.md` shows.
+2. Start the `grader` subagent with the quiz and submission ids. It grades and writes every file. Do not read `keys/` yourself.
+3. Finish with its short summary and the one next step.

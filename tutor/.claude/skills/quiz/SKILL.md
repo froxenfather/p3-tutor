@@ -6,7 +6,7 @@ argument-hint: "Which lesson or topic should the quiz cover?"
 
 # Quiz
 
-Read `PREFERENCES.md`, `NOTES.md`, `.claude/skills/teach/references/QUIZZES.md`, the lessons on the objective, and earlier quizzes, keys and grades.
+Read `PREFERENCES.md`, `NOTES.md`, `.claude/skills/teach/references/QUIZZES.md`, the lessons on the objective, and earlier quizzes and grades. Do not read `keys/`.
 
 1. Pin down the objective, its id and the number of items (default four or five).
 2. Cover the lesson's core. Never reuse the lesson's practice questions.

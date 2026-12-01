@@ -111,9 +111,11 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 
 1. **Pin down the lesson:** the objective and its id, the requested length in minutes, where the learner starts, and the one tangible win they will walk away with.
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-2. **Research:** start the `lesson-researcher` subagent with the objective, the minutes and the learner's goal. It writes `drafts/research.md`. Add its sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan:** start the `lesson-planner` subagent. It writes `drafts/plan.md`.
-4. **Write the lesson once:** start the `lesson-writer` subagent with the path `lessons/NNNN-<slug>.html`. Run these three one after another, passing file paths along. Do not write the lesson yourself or read the whole lesson; open only passages the reviewer flags.
+2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
+   Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
+3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
+4. **Write the lesson once** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   Before writing, list every concept, resource and limit the lesson covers, with its cause and its effect on cost, speed and quality. State each effect that applies in a plain sentence in the lesson; an analogy alone does not count.
    **Review it once:** start the `teach-reviewer` subagent with that path, the objective, the requested minutes and the learner's goal. Fix findings by editing only the flagged passages; never rewrite the whole file. Then write a record of at most five lines to `review-records/NNNN-lesson.md` (one pass, no second review).
    Add no new topics, examples or sections beyond what a finding requires.
 5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
@@ -123,7 +125,7 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 
 ## Quiz
 
-Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes, keys and grades.
+Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes and grades. Do not read `keys/`.
 
 1. Pin down the objective, its id and the number of items asked for.
 2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
@@ -135,12 +137,7 @@ When the learner wants to take a quiz in the chat, show its title, stems and opt
 
 ## Grade
 
-Read `references/GRADING.md`, the quiz, its key, the submission, and the lesson the quiz is on if there is one.
-
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-4. Finish with the summary and the one next step.
+Start the `grader` subagent with the quiz and submission ids, and finish with its summary and next step. Do not read `keys/` yourself.
 
 ## Tutor
 
