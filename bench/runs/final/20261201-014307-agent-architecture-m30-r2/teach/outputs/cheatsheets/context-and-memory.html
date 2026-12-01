@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; } a { color: var(--accent); }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } body { font-size: 10pt; padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Window = instructions + tool definitions + history + tool results and documents + the answer.</p>
+
+  <h2>Where does it live?</h2>
+  <div class="scroll"><table>
+    <tr><th>Information</th><th>Home</th></tr>
+    <tr><td>Short rules needed every time</td><td>System prompt</td></tr>
+    <tr><td>This conversation's facts</td><td>Message history (your program resends it)</td></tr>
+    <tr><td>Exact facts across sessions</td><td>Database record</td></tr>
+    <tr><td>Useful context across sessions</td><td>Dated note, loaded back</td></tr>
+    <tr><td>Long manuals</td><td>Retrieve relevant chunks</td></tr>
+  </table></div>
+
+  <h2>Trade-offs</h2>
+  <div class="scroll"><table>
+    <tr><th>Choice</th><th>Cost</th><th>Speed</th><th>Quality / limit</th></tr>
+    <tr><td>More context</td><td>Higher</td><td>Slower</td><td>Context rot; hard window limit</td></tr>
+    <tr><td>Prompt caching</td><td>Cheap reads, dearer writes</td><td>Faster</td><td>Same content; exact prefix; expires; still fills window</td></tr>
+    <tr><td>Clear tool results</td><td>Lower later; breaks cache from the edit</td><td>Smaller calls</td><td>May need refetching</td></tr>
+    <tr><td>Compaction</td><td>Summary costs; later calls cheaper</td><td>Pause, then faster</td><td>Can lose details</td></tr>
+    <tr><td>Saved notes</td><td>Tokens when loaded</td><td>Tool use may add steps</td><td>Can go stale; protect private data</td></tr>
+    <tr><td>Retrieval</td><td>Far less than whole manual</td><td>Smaller calls, plus search</td><td>Misses are possible</td></tr>
+    <tr><td>Larger top-k</td><td>Higher</td><td>Slower</td><td>Fewer misses, more distraction</td></tr>
+    <tr><td>Reranking</td><td>Extra</td><td>Slower search</td><td>Better ranking</td></tr>
+    <tr><td>Just-in-time fetch</td><td>Extra calls, leaner context</td><td>Slower than pre-fetch</td><td>Flexible; can wander</td></tr>
+  </table></div>
+
+  <h2>Search</h2>
+  <p>Keyword (for example BM25): exact strings. Embeddings: similar meaning. Hybrid: both.</p>
+
+  <h2>Pricing a request</h2>
+  <p>Input total = sum of every call's input, each including all earlier content still kept. Output is billed too.</p>
+</body>
+</html>

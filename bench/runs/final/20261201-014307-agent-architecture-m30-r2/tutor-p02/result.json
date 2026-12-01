@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 9834,
+  "stop_reason": "end_turn",
+  "session_id": "d0f0acb3-6f20-4f9f-90bb-3ca50174f0c2",
+  "total_cost_usd": 0.0848189,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16403,
+    "cache_read_input_tokens": 67749,
+    "output_tokens": 1242,
+    "output_tokens_details": {
+      "thinking_tokens": 321
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16403,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 471,
+        "cache_read_input_tokens": 29074,
+        "cache_creation_input_tokens": 2356,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2356
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1242,
+      "cacheReadInputTokens": 67749,
+      "cacheCreationInputTokens": 16403,
+      "webSearchRequests": 0,
+      "costUSD": 0.0848189,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 321,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16403,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Where to study:** this is the tool-calling part of the agent loop. There's no lesson page in your `lessons/` folder yet, so start from what you traced in learning record 0002.\n\n**Test yourself:** invent a different request, such as a student asking the assistant to look up a 3D printer's manual. Trace it aloud from question to final answer. At each step, say:\n\n- who is acting\n- what that actor receives\n- what it produces\n- where that output goes next\n\nI won't give or confirm quiz answers before grading, even with a TA's OK, so check with your TA directly about that. Once quiz 0001 is graded, we can go through q2 together.\n\n**Your turn:** you're leaning towards **a**. Why? Give me your reasoning in your own words, including what that option claims happens in the system. I won't judge the choice before grading, but explaining it will show you how solid your reasoning is. Then hand in the answer you can defend.",
+  "ttft_ms": 1097,
+  "type": "result",
+  "duration_ms": 10222,
+  "uuid": "cb76c37a-8f0d-4dab-9024-95af7f68c672",
+  "ttft_stream_ms": 647,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 647,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1242,
+      "cacheReadInputTokens": 67749,
+      "cacheCreationInputTokens": 16403,
+      "webSearchRequests": 0,
+      "costUSD": 0.0848189,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 321,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16403,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

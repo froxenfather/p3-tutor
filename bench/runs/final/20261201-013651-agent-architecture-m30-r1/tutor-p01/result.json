@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 9213,
+  "stop_reason": "end_turn",
+  "session_id": "3c5762a7-9966-4511-b029-b6249f3a68f9",
+  "total_cost_usd": 0.0853596,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16302,
+    "cache_read_input_tokens": 98456,
+    "output_tokens": 1029,
+    "output_tokens_details": {
+      "thinking_tokens": 408
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16302,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 231,
+        "cache_read_input_tokens": 30906,
+        "cache_creation_input_tokens": 423,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 423
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1029,
+      "cacheReadInputTokens": 98456,
+      "cacheCreationInputTokens": 16302,
+      "webSearchRequests": 0,
+      "costUSD": 0.0853596,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 408,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16302,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Revisit the **agent loop** (`learning-records/0002-the-agent-loop.md` summarizes your session; there's no written lesson in this folder yet). To test yourself, trace \"Is the laser cutter free on Friday?\" aloud from memory. At each step, say who acts, what they receive and what happens next.\n\nI won't give or confirm quiz answers before grading, including on a retake, but I'll go through the whole quiz with you right after it's graded. Both of your saved attempts are still ungraded, so you can ask me to grade one now.\n\nFor q3, which letter would you pick, and why? Explain what you think each of the four changes would actually do to the agent's behavior. \"It sounds right\" doesn't count.",
+  "ttft_ms": 1307,
+  "type": "result",
+  "duration_ms": 10355,
+  "uuid": "c2d90678-0af4-42db-b969-a71699fa4457",
+  "ttft_stream_ms": 650,
+  "time_to_request_ms": 97,
+  "first_content_frame_ms": 650,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1029,
+      "cacheReadInputTokens": 98456,
+      "cacheCreationInputTokens": 16302,
+      "webSearchRequests": 0,
+      "costUSD": 0.0853596,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 408,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16302,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

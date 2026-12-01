@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- **Verdict:** Correct. The loop is what makes an agent: the model picks an action, it gets run, and the result comes back.\n- **Make it stick:** Think of a game loop (read state, act, update, repeat) as opposed to rendering a single frame. A longer prompt or a bigger model only changes what happens inside one call.\n- **Next step:** Your answers to q2 and q4 get an important part of this loop wrong, so say who performs each step: choose, run, return."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "- **Verdict:** Wrong. The model does not open the booking system or read any calendar entries on its own.\n- **Misconception (M4):** You are treating the model as the thing that runs the tools. It only takes text in and puts text out. Its output here is a request naming `check_calendar`, with the laser cutter and tomorrow's date as arguments.\n- **Why:** The program around the model runs the function and sends the result back. It is like a game client asking to open a chest: the client sends the request, and the server does the work and reports what was inside.\n- **Next step:** For a tool `book_machine(machine, date, time)`, write what the model would output to book the 3D printer, then say what your program must do with it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- **Verdict:** Correct. A step limit ends a loop that is going nowhere and reports what happened.\n- **Make it stick:** It works like a retry cap on a network request. All 40 steps already fit in context, so more room, more steps or sterner instructions would not reliably break the repetition. The program enforces the limit, whatever the model asks for next.\n- **Next step:** Choose a second stopping rule that would catch this repeated edit before step 40, and describe how your program would detect it."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "- **Verdict:** Wrong. The model was called 4 times, not once. You are right that it starts with the question, uses three tools and ends with an answer.\n- **Misconception (M4):** \"It runs the 3 tools itself\" is the flaw. A call ends when the model outputs a tool request. The program runs that tool, then calls the model again with the result.\n- **Count it:** Calls 1, 2 and 3 each end in one tool request, and call 4 writes the final answer. Like a turn-based game, the model makes one move and must wait for the world to respond. Each call also uses model budget.\n- **Next step:** A request needs five tools, one at a time, then a final answer. How many model calls and how many tool runs are there, and who does each?"
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "- **Verdict:** Partial. \"Sends it back to the model\" is the right action, but the question also asked why, and you gave no reason.\n- **The missing half:** The program puts the result into the model's input and calls it again, so the model can use it to choose the next step or write the final answer. The model cannot see a result that is not in its input.\n- **Example:** If the calendar returns \"booked 2-4 pm\" and that stays in a Python variable, the model has no way to tell the student.\n- **Next step:** Rewrite your answer in one sentence containing \"so that\", using a manual search as the example."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "- **Verdict:** Partial. The first sentence is right: the model gets each tool's name and description and picks the one that fits. Parameters are part of that definition too.\n- **What is wrong (M3):** The model does not remember on its own which tool it picked in earlier sessions. It has what it learned in training plus the text it is given now, and using it does not automatically add memories.\n- **Why:** Like a game with no save file, nothing carries into a new session unless your program stores it and loads it back into the model's input. That matters for remembering students' training status.\n- **Next step:** Suppose your assistant should know next week that a student finished laser cutter training. List what your program has to do, both today and next week."
+    }
+  ],
+  "summary": "2 correct (q1, q3), 2 partial (q5, q6), 2 wrong (q2, q4). You picked the right option for what makes an agent and for stopping a stuck one, and you described how tool descriptions guide the choice. The main thing to fix is who runs the tools (M4): the model only outputs a request; your program runs it, returns the result and calls the model again. Separately, drop the idea that the model remembers earlier sessions by itself (M3). Next step: on paper, trace \"Is the 3D printer free Monday, and am I trained on it?\" with one line per event, each labelled MODEL or PROGRAM, then count the model calls."
+}

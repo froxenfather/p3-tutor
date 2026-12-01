@@ -1,0 +1,165 @@
+{
+  "duration_api_ms": 135720,
+  "stop_reason": "end_turn",
+  "session_id": "2a3d0ce8-1e31-45b0-a47b-e45a1477d201",
+  "total_cost_usd": 0.39263224500000005,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 38241,
+    "cache_read_input_tokens": 296881,
+    "output_tokens": 12781,
+    "output_tokens_details": {
+      "thinking_tokens": 5590
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38241,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 473,
+        "cache_read_input_tokens": 51854,
+        "cache_creation_input_tokens": 1414,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1414
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 16974,
+      "cacheReadInputTokens": 304176,
+      "cacheCreationInputTokens": 53156,
+      "webSearchRequests": 0,
+      "costUSD": 0.3904491,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7893,
+      "cacheCreationEphemeral5mInputTokens": 14915,
+      "cacheCreationEphemeral1hInputTokens": 38241,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1962,
+      "cacheReadInputTokens": 5787,
+      "cacheCreationInputTokens": 9151,
+      "webSearchRequests": 0,
+      "costUSD": 0.002183145,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 470,
+      "cacheCreationEphemeral5mInputTokens": 9151,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01SvQ7VoonZ84YLawvnpgrN2",
+      "tool_input": {
+        "pattern": "\\bM[0-9]+\\b|\\bO4\\b|[Ww]orkflow",
+        "glob": "!{keys,.claude}/**",
+        "output_mode": "content"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz on O4, **\"Workflows and agents: who is steering?\"**, is ready in `quizzes/0002.json`, with its key in `keys/0002.json`. It has six questions: three multiple choice, two one-sentence answers and one calculation.\n\n- **You haven't had a lesson on this yet.** Treat it as a check of what you can already work out, and expect some of it to be unfamiliar. I based it on the objective and Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n- **Show your working on q5.** I found after saving that its numbers let a flawed method reach the keyed result, so the final number alone doesn't prove you understand it. I left the saved quiz unchanged.\n- **Review:** the draft was reviewed once, and I revised it without a second review. It doesn't test response time, how errors build up over an agent's steps, or what makes an agent safe to trust. A lesson or later quiz should cover those.\n- **Misconception tags:** the key explains the mistaken beliefs behind the wrong choices in the multiple-choice questions, but doesn't assign them misconception ids.\n\nTo take it here, say so and I'll show you the questions.",
+  "ttft_ms": 1116,
+  "type": "result",
+  "duration_ms": 136727,
+  "uuid": "1743a512-dc03-4aad-977c-55b0c71a956f",
+  "ttft_stream_ms": 705,
+  "time_to_request_ms": 129,
+  "first_content_frame_ms": 706,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 16974,
+      "cacheReadInputTokens": 304176,
+      "cacheCreationInputTokens": 53156,
+      "webSearchRequests": 0,
+      "costUSD": 0.3904491,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7893,
+      "cacheCreationEphemeral5mInputTokens": 14915,
+      "cacheCreationEphemeral1hInputTokens": 38241,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1962,
+      "cacheReadInputTokens": 5787,
+      "cacheCreationInputTokens": 9151,
+      "webSearchRequests": 0,
+      "costUSD": 0.002183145,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 470,
+      "cacheCreationEphemeral5mInputTokens": 9151,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

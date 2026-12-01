@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct.\n- What you got right: the loop makes it an agent. The model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model changes what goes into or comes out of a call, but adds no loop.\n- Think of a game loop: read the state, choose a move, apply it, read the new state.\n- Next step: say what ends that loop for your makerspace assistant. Name two different ways it could end."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct.\n- What you got right: the model outputs a request that names check_calendar and its arguments. It is like filling in an order ticket: writing the ticket does not cook the food.\n- Your explanation on q4 contradicts this, so do not count the idea as secure yet.\n- Next step: for this request, write down who acts after the model's output, what that actor does, and where the result goes."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. Letting it run longer is not a safeguard.\n- Misconception (M6): that an agent needs no stopping condition because it will get there eventually.\n- The flaw: you assumed more steps mean more progress. Here the same edit keeps producing the same failing test, and all of that is already in context, so there is no sign step 41 will differ. Meanwhile every step is another model call spent from your sponsor's budget.\n- The fix is b: the program enforces a step limit, stops, and reports what happened so a person can step in. It is the max-retries guard you would put on a `while` loop that calls a web API: it does not fix the bug, but it bounds the damage.\n- Next step: write the loop in Python-style pseudocode with its exit conditions. What does your program return when it gives up?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partial: 4 is the right number, but your explanation of who does the work is wrong.\n- What you got right: three calls that each ask for one tool, then a fourth that writes the answer.\n- Misconception (M4): that the model runs tools itself. It runs none of them. In each of the first three calls it only outputs a request; your program runs the tool and passes the result into the next call.\n- Analogy: in a game, a controller sends \"jump\", but the game engine is what moves the character. This matters for your design, because the code that touches the booking calendar and training records is code your team writes and controls.\n- Next step: redo your trace as a list, labelling every line MODEL or PROGRAM."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both halves: the result goes back in as input, and the reason is so the model can decide what to do next.\n- Your group chat analogy works if you remember that the model reads only what is included in the input for that turn. The program has to put the result there and call the model again.\n- This also fits q2 and clashes with your q4 wording that the model \"runs\" the tools: here you described a program handing results back.\n- Next step: for the check_calendar request, list what the second model call needs in its input to make sense of the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial: the name is one clue, but it is only a fraction of what the model has to go on.\n- What you got right: a clear name like check_calendar helps the model choose.\n- The flaw: you left out the description the program gives the model for each tool: what it does and which parameters it takes, along with the name. A name alone can mislead, like a function called `update()` with no docstring: update what, using which arguments?\n- Example: two tools named check_training and check_record could easily be confused unless their descriptions say what each one looks up.\n- Next step: write the full definition for search_manuals (name, what it does and when to use it, parameters). Then ask whether a teammate who cannot see the code would know when to call it."
+    }
+  ],
+  "summary": "3 correct (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3).\n- You have the shape of the loop: the model asks for an action, the result goes back in, and the model takes another turn.\n- Not secure yet: who runs the tools (q4 says the model does, which clashes with your q2 choice), what stops a stuck agent (q3), and what the model uses to choose a tool (q6).\n- Work on first: the split between model and program, including the program's job of stopping the loop.\n- One next step: trace \"Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?\" line by line, label each line MODEL or PROGRAM, and mark every point where the loop could stop, including when it is stuck. Do it from memory, then bring it back to be checked."
+}

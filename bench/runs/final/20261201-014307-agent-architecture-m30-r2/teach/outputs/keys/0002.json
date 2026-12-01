@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A new conversation starts without the earlier history, so the program must save the preference outside the context window and load it back. A bigger window, caching or an instruction to remember stores nothing across sessions."
+    },
+    {
+      "id": "q2",
+      "answer": 5300,
+      "tolerance": 0,
+      "rationale": "The three calls take 1,100, then 1,600, then 2,600 input tokens, for 5,300. An answer of 2,600 counts only the last call and misses that history is sent and billed again."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Keyword search matches the exact string, which embedding search can miss; running both is hybrid search. The other options do not change how the manual is searched."
+    },
+    {
+      "id": "q4",
+      "answer": "Cached tokens still occupy the context window; caching only lowers the cost and processing time of reusing an identical prefix.",
+      "accepted": [
+        "It still takes up the window; caching only makes it cheaper and faster",
+        "Cached text still counts toward the context window; caching changes price and speed, not size"
+      ],
+      "rationale": "A full answer says the manual still counts toward the window and names the change in cost (speed is a welcome addition). Naming only one of the two parts is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "The summary replaced the history and left out that detail; prevent it by telling compaction to keep such values, or by saving them in a note or record outside the history.",
+      "accepted": [
+        "The summary dropped the detail; save it to a note and load it back",
+        "Compaction summarizes and can lose details; require the summary to keep exact values"
+      ],
+      "rationale": "Compaction replaces history with a summary, which can lose subtle details. Any workable safeguard counts: summary rules, a saved note or state field, or keeping those messages verbatim."
+    }
+  ]
+}

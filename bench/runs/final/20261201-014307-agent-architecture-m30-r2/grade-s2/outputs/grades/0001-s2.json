@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct.\n- What you got right: an agent is defined by the loop (pick an action, run it, feed the result back), not by prompt length, model size or memory. A bigger model is a stronger character stat; the agent is the game loop around it.\n- Next step: name the two different ways that loop can end, then compare them with your answer to q3."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct.\n- What you got right: the model outputs a request (tool name plus arguments), like JSON saying which function to call. It does not touch the booking system or execute any code.\n- Hold on to this: your reason in q4 says the opposite.\n- Next step: write that request for the laser cutter question as a Python dict, then say which part of your system reads it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. Leaving it running will not reliably fix the bug.\n- The flaw (M6, believing an agent needs no stopping condition): you are assuming more steps mean more progress. This agent is making the same edit and getting the same failure, so it is like a game bot walking into a wall; another 400 frames do not open a door, and every step spends your sponsor's budget.\n- The fix: the program needs a step limit that ends the loop and reports what happened, so a person can step in. A bigger context window or a \"try harder\" prompt does not force a stop; the 40 steps already fit.\n- Next step: write a Python agent loop that cannot run forever. What should it hand back to your team when it gives up?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number 4 is right. Your reason is wrong.\n- The flaw (M4, believing the model runs tools itself): the model cannot run even one tool per call. It only writes a request; your program runs the function between model calls, then calls the model again with the result.\n- Why the count is 4: three calls each end in a tool request, and one more ends in the final answer. Think of a player issuing a command and the game engine executing it.\n- Next step: list every step of this run in order and label each one \"model\" or \"program\"."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you gave both what happens (the result becomes input to the next model call) and why (so the model can decide what to do next).\n- The group chat analogy works as long as you remember that the program posts the reply, and the model sees only what is put into its input. Deciding what to do next can also mean writing the final answer.\n- Next step: predict what the model would do if your program ran check_calendar but left the result out of the next call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name is one clue the model gets, but it is not enough.\n- What is missing: the program gives the model each tool's description (what it does) and parameters along with the name, and the model chooses using all of that.\n- Why it matters: with only names, `check_record(id)` could mean training, booking or repair history, much like an item called \"Orb\" with no tooltip. A clear description says which one it is and what to pass in.\n- Next step: write the name, description and parameters for your check_training_record tool so a teammate who never saw the code would know when to use it."
+    }
+  ],
+  "summary": "3 correct, 2 partial, 1 wrong.\n- Solid here: what makes a system an agent, what the model outputs to use a tool, and why the result goes back to it.\n- Fix first: who does what. The model only requests; the program runs the tools (your q4 reason, M4). The program also has to be able to stop the loop (q3, M6).\n- Also tighten: what the model reads when it chooses a tool (q6).\n- Next step: write the agent loop in about 15 lines of Python-style pseudocode with a fake model function. Label each line \"model\" or \"program\" and show every way the loop can end."
+}

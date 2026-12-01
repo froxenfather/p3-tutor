@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they prefer PLA filament. On Friday they start a new conversation, and the assistant has no idea. Your program stores nothing between conversations. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Use a model with a larger context window"},
+        {"id": "b", "text": "Turn on prompt caching for every single request"},
+        {"id": "c", "text": "Save the preference and load it next session"},
+        {"id": "d", "text": "Tell the model in its prompt to remember"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your instructions and tool definitions take 1,000 tokens and the student's question takes 100. The model requests a tool (the request is 100 tokens and the result is 400), then requests another (the request is 100 tokens and the result is 900), then writes its final answer. Each call's input includes everything that came before it, and nothing is trimmed. How many input tokens are sent in total, summed over all model calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks, \"What is part LT-2207?\" One manual passage contains that exact code. Your embedding search keeps returning general passages about replacement parts instead. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Add keyword search alongside the embedding search"},
+        {"id": "b", "text": "Compact the chat history before every search"},
+        {"id": "c", "text": "Cache the manuals so that searches match"},
+        {"id": "d", "text": "Save the student's question as a note"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says: \"Prompt caching will stop our long manual from taking up space in the context window.\" In one or two sentences, say what is wrong with this and what caching does change."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "After your program compacts a long conversation, the assistant no longer knows the exact material thickness the student gave earlier. In one or two sentences, explain why this can happen and name one way to prevent it."
+    }
+  ]
+}

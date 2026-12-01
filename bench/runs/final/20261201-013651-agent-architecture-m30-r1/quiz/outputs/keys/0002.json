@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In c the model decides what happens next and when to stop, so it owns the control flow. In a, b and d code fixes the steps, even when there are tool calls, a loop or a model-written input; picking one of them suggests mistaking those features for agency."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "it is a workflow"],
+      "rationale": "The team's code defines both paths and the if statement picks between them; the model only supplies a label. An answer of agent suggests that any model influence on which steps run is mistaken for model ownership of the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "A fixed workflow, because the steps are known in advance, so code can run them predictably.",
+      "accepted": [
+        "Fixed workflow, because the steps never change and it is more predictable",
+        "A workflow, since the steps are known in advance",
+        "A workflow, because it costs less in model calls"
+      ],
+      "rationale": "A correct answer chooses a workflow and gives any one valid reason: the steps are known in advance, it is more predictable or reliable, it costs less or is faster, or it is easier to test. A choice with no reason is incomplete; choosing an agent suggests believing an agent is the better design whenever it can do the job."
+    },
+    {
+      "id": "q4",
+      "answer": 450,
+      "tolerance": 0,
+      "rationale": "W makes 2 calls per request and A makes 4 + 1 = 5, so A makes 3 extra calls on each of 150 requests: 450. An answer of 750 is A's total, 300 is W's total, and 3 is the difference for a single request."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Only b has code check the rule before any booking can happen, so no model decision can skip or override it. The prompt and tool instruction in a and c make compliance likely but not guaranteed, and d finds a violation only after the booking is made."
+    },
+    {
+      "id": "q6",
+      "answer": "An agent, because the next check depends on each result and the many paths cannot all be written in advance.",
+      "accepted": [
+        "Agent, because the steps cannot be known in advance",
+        "An agent, since what to check next depends on what earlier checks find"
+      ],
+      "rationale": "A correct answer chooses an agent and gives the reason that the sequence of checks cannot all be written in advance, so the next step has to be chosen from each result. Agent with no reason, or only because agents are smarter, is incomplete; choosing a workflow overlooks that its paths must be written ahead of time."
+    }
+  ]
+}

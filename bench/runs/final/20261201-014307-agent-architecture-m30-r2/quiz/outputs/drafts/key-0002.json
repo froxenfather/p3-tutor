@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only here does the model own the control flow: it chooses the next step and when to stop. In the others, code fixes the order, the loop or the tool calls, however many times the model is used."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "This is routing: the model chooses among branches, but code defines the branches and what happens in each. Picking a label is not directing the process, and the number of model calls does not decide the question."
+    },
+    {
+      "id": "q3",
+      "answer": "The steps cannot be predicted in advance",
+      "accepted": ["they cannot be predicted in advance", "the steps are not known in advance", "the steps can't be known ahead of time", "unpredictable steps", "the steps depend on what is found along the way"],
+      "rationale": "An agent is worth it when which steps, or how many, cannot be fixed in code because they depend on the input or on intermediate results. An answer based only on difficulty, importance or length misses this: a long task with known steps still suits a workflow."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The reminder steps are the same every time and known in advance, so code can own them. In the other three the next step depends on what is found or on an open-ended request."
+    },
+    {
+      "id": "q5",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "The agent makes 3 + 1 = 4 calls per question and the workflow 1, so 3 extra calls times 200 is 600. An answer of 800 is the agent's total, not the difference."
+    },
+    {
+      "id": "q6",
+      "answer": "Design B, because the code enforces the check, while in A the model could skip it",
+      "accepted": ["B, because the code always enforces the check before booking", "B, because the model cannot skip the check"],
+      "rationale": "In B the program owns the control flow, so no booking call happens without a passing check. In A the order rests on the model following instructions, which makes it likely but not guaranteed, and the booking tool does not stop it. Naming B without the reason is partial."
+    }
+  ]
+}

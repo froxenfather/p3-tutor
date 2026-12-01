@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who is steering?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A workflow follows paths written in code; in an agent, the model directs its own steps. Which of these four designs is an agent?",
+      "options": [
+        {"id": "a", "text": "Code calls the model three times in order: summarize, translate, then format"},
+        {"id": "b", "text": "Code loops, asking the model to redraft until a check passes, three times maximum"},
+        {"id": "c", "text": "The model picks each next tool from earlier results and decides when finished"},
+        {"id": "d", "text": "Code runs the calendar and manual tools, then the model words the reply"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your program asks the model to label each student question as \"manual\" or \"booking\". The code then runs the fixed series of steps written for that label. Which description is correct, with the right reason?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which series of steps runs"},
+        {"id": "b", "text": "A workflow, because code defines every path that the label can select"},
+        {"id": "c", "text": "An agent, because the program handles different questions in different ways"},
+        {"id": "d", "text": "A workflow, because the model is only called once for each question"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence: what must be true about the steps of a task for an agent to be a better choice than a fixed workflow?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team can build one of these makerspace features as a fixed workflow. For which one is that the best choice?",
+      "options": [
+        {"id": "a", "text": "Diagnosing a failed 3D print, where each finding determines the next check"},
+        {"id": "b", "text": "Helping with any project idea, using whichever manuals and tools turn out relevant"},
+        {"id": "c", "text": "Chasing an unfamiliar laser cutter fault through manuals until a cause emerges"},
+        {"id": "d", "text": "Sending nightly reminders: read tomorrow's bookings, draft each message, send it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Every question of one type needs the same three lookups. In an agent design, the model is called once to request each lookup, one at a time, and once more to write the answer. In a workflow design, code runs the three lookups itself and then calls the model once to write the answer. Over 200 such questions, how many more model calls does the agent design make than the workflow design?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A machine must never be booked for an untrained student. Design A is an agent whose instructions say to check training before using the booking tool, which books any request it receives. Design B is code that always checks training and calls the booking tool only if the check passes. Which design guarantees the rule, and why? Answer in one sentence."
+    }
+  ]
+}

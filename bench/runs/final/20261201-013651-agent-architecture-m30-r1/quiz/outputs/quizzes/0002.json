@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Here are four designs for a makerspace helper. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "Code calls three tools in a set order, then the model writes a reply"},
+        {"id": "b", "text": "Code loops over all open bookings, calling the model on each one in turn"},
+        {"id": "c", "text": "The model reads each result and picks the next tool until it is finished"},
+        {"id": "d", "text": "The model writes a search query, and then code runs two more preset steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program asks a model to label each student message as \"manual\" or \"booking\". An if statement then runs one of two sequences of steps the team wrote, chosen by that label. Is this system a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every equipment return at the makerspace is handled the same way: a model reads the student's free-text return note, the stock list is updated, and a confirmation is sent. An agent with tools for these steps could also do the job. Would you build it as a fixed workflow or an agent? Name your choice and one reason, in one sentence."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "An assistant gets 150 booking requests a day, and each needs the same four tool calls. In design W, the model is called once to pull the details out of a request, code runs the four tools, and the model is called once more to write the reply. In design A, an agent, each model call requests exactly one tool, and one further call writes the reply. With no retries, how many more model calls per day does design A make than design W?",
+      "unit": "model calls per day"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's rule is that the assistant must never book a machine for a student who has not completed its training course. The course data is accurate. Which design enforces the rule most reliably?",
+      "options": [
+        {"id": "a", "text": "An agent whose system prompt states the training rule firmly and then repeats it"},
+        {"id": "b", "text": "Code that looks up the student's completed courses and books only on a pass"},
+        {"id": "c", "text": "An agent that has a training-check tool and is told to use it before booking"},
+        {"id": "d", "text": "Code that reviews the student's courses after each booking and reports any violation"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student writes, \"My laser cuts stopped going through the plywood and I don't know why.\" Experienced staff start with a test cut on acrylic. If it works, they examine the plywood; if it fails, they inspect the lens, and a clean lens sends them on to other checks. There are dozens of possible causes, and new ones keep turning up. Would you handle such requests with a fixed workflow or an agent, and why? Answer in one sentence."
+    }
+  ]
+}

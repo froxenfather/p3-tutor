@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Here are four designs for a makerspace helper. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "Code calls three tools in a set order, then the model writes a reply"},
+        {"id": "b", "text": "Code loops over all open bookings, calling the model on each one in turn"},
+        {"id": "c", "text": "The model reads each result and picks the next tool until it is finished"},
+        {"id": "d", "text": "A model writes a draft, and then the code has it revise exactly two times"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program asks a model to label each student message as \"manual\" or \"booking\". An if statement then runs one of two fixed sequences of steps, chosen by that label. Is this system a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace job is the best fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Diagnosing why a student's prints keep failing, one new clue at a time"},
+        {"id": "b", "text": "Planning an unusual student project whose needs only emerge during a chat"},
+        {"id": "c", "text": "Tracing a strange machine fault through whichever sources turn out to matter"},
+        {"id": "d", "text": "Logging each returned tool by reading its form, updating stock, then confirming"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "An assistant gets 150 booking requests a day, and each needs the same three tool calls. In design W, the model is called once to pull the details out of a request, code runs the three tools, and the model is called once more to write the reply. In design A, an agent, each model call requests exactly one tool, and one further call writes the reply. With no retries, how many more model calls per day does design A make than design W?",
+      "unit": "model calls per day"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's rule is that the assistant must never book a machine for a student whose training record does not show training on it. The records are accurate. Which design enforces the rule most reliably?",
+      "options": [
+        {"id": "a", "text": "An agent whose system prompt states the training rule firmly and then repeats it"},
+        {"id": "b", "text": "Code that checks the training record and calls the booking tool only on a pass"},
+        {"id": "c", "text": "An agent that has a training-check tool and is told to use it before booking"},
+        {"id": "d", "text": "A second model call that reviews every booking reply and flags any rule breaks"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student writes, \"My laser cuts stopped going through the plywood and I don't know why.\" There are many possible causes, what is worth checking depends on what earlier checks turn up, and your team cannot list all the paths ahead of time. Would you handle this with a fixed workflow or an agent, and why? Answer in one sentence."
+    }
+  ]
+}

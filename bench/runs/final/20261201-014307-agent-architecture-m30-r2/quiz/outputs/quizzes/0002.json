@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who is steering?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. Which one is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "The model summarizes, translates, then formats, in an order the code sets"},
+        {"id": "b", "text": "The model redrafts until a check in the code passes, three tries maximum"},
+        {"id": "c", "text": "The model picks each tool for the code to run, and decides when finished"},
+        {"id": "d", "text": "The model words a reply after the code runs the calendar and manual tools"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your program asks the model to label each student question as \"manual\" or \"booking\". The code then runs the steps written for that label. Which description is correct, with the right reason?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which series of steps runs"},
+        {"id": "b", "text": "A workflow, because code defines every path that the label can select"},
+        {"id": "c", "text": "An agent, because the program handles different questions in different ways"},
+        {"id": "d", "text": "A workflow, because the model is only called once for each question"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "What about a task's steps makes a fixed workflow unable to handle it well, so that an agent is worth its extra cost? Answer in one sentence."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For which of these makerspace features would a fixed workflow give up no needed flexibility, while keeping cost and behaviour predictable?",
+      "options": [
+        {"id": "a", "text": "Working out why a student's 3D print failed, starting from their description"},
+        {"id": "b", "text": "Planning how to build whatever project a student describes in a message"},
+        {"id": "c", "text": "Handling any request, from comparing materials to untangling several clashing bookings"},
+        {"id": "d", "text": "Emailing each student who has a booking tomorrow their time and machine"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "In a week the assistant gets 150 booking questions and 50 fault reports. An all-agent design uses 4 model calls per booking question and 6 per fault report. A split design handles each booking question with a workflow that uses 1 model call, and keeps the 6-call agent for fault reports. Students pick the question type with a button, so sorting needs no model call. How many fewer model calls per week does the split design make?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "An untrained student must never get a machine booked, and the booking tool does no training check of its own. In design A, the model chooses which tools to call, and its instructions say to check training before booking. In design B, the program runs the training check itself and uses the result to decide whether to call the booking tool. Which design guarantees the rule, and why? Answer in one sentence."
+    }
+  ]
+}

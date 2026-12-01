@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct.\n- What makes an agent is the structure: the model picks an action, it is run, and the result comes back for the next pick. A longer prompt or a bigger model only changes what goes into or happens within a call.\n- Picking an option does not show you can apply it. Next step: in your makerspace assistant, name one request a single model call could handle and one that needs the loop, and say why."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The model does not open the booking system or anything else.\n- The flaw: you treated the model as the thing that does the action (misconception M4, the model runs tools itself). It only takes text in and puts text out.\n- At this point it outputs a request: the tool's name, check_calendar, plus the arguments (the laser cutter, tomorrow's date). Your program reads that request, runs the function, and sends the result back.\n- Analogy: in a game, the controller sends \"jump\"; the game engine is what moves the character.\n- Next step: for a tool search_manuals(query), write what the model outputs and then, separately, what your Python program does."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct.\n- A step limit is a stopping condition enforced by the program: it ends a loop that is going nowhere and reports back to a person. It also caps spending, which matters on your budget.\n- It does not fix the bug; it only contains the failure.\n- Next step: write the Python loop header and exit branch that would enforce a 10-step limit, including what gets reported when it is hit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the model was called 4 times, not once.\n- The flaw: \"it runs the 3 tools itself\" (M4). The model cannot run anything. Each call ends when it outputs one tool request or the final answer; the program then runs the tool and must call the model again with the result.\n- So here: three calls that each end in a request, plus one that writes the answer. Like a turn-based game, the model makes one move, then waits to be handed the new state.\n- Next step: a run requests two tools, one at a time, then answers. List every model call and every program action in order, then count the calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half an answer. \"Sends it back to the model\" is the right action, but the question also asked why, and you gave no reason.\n- The model only knows its training plus the text it is given, so a result it never receives does not exist for it. The program adds the result to the model's input and calls it again so it can choose the next step or write the final answer.\n- Example: a calendar result saying \"booked 2-4 pm\" changes nothing until the model is called with that text.\n- Next step: rewrite your answer as one sentence with \"because\" or \"so that\", without looking at this one."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "First sentence right, second sentence wrong.\n- Right: the program sends the model each tool's name and description, and the model picks the one that fits. A tool's parameters are part of that definition too.\n- Wrong: it does not remember on its own which tool it picked in earlier sessions (M3, automatic memory). The model knows only its training plus the text in its current input; using it does not save anything into it. A game with no save file starts fresh every launch.\n- For past choices to matter, your program has to store them and put them into a later input.\n- Next step: describe what your program would need to save, and when it would send it, for the assistant to recall a student's training status next week."
+    }
+  ],
+  "summary": "2 correct (q1, q3), 2 partial (q5, q6), 2 wrong (q2, q4). You can pick out the loop and the need to stop it, but your answers to q2 and q4 have the model doing the work itself. Fix this first: the model only outputs text (a tool request or an answer); your program runs the tool, returns the result, and calls the model again. Second, nothing carries over between sessions unless your program saves it and sends it back in. Next step: take \"Is the 3D printer free Monday, and what does its manual say about PLA?\" and write the trace as two columns, Model outputs and Program does, one tool per model call, then count the model calls."
+}

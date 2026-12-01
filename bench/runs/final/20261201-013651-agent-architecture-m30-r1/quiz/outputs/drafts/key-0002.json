@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In c the model decides what happens next and when to stop, so it owns the control flow. In a, b and d code fixes the steps, however many tool or model calls they involve; picking one suggests that using tools, looping or calling a model repeatedly is mistaken for being an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "it is a workflow"],
+      "rationale": "The code defines both paths and the if statement picks between them; the model only supplies a label. An answer of agent suggests that any model influence on which steps run is mistaken for model ownership of the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Its steps are known in advance and are the same every time, so code can fix them, which is cheaper and more predictable. In the other jobs the next step depends on what is discovered along the way."
+    },
+    {
+      "id": "q4",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "W makes 2 calls per request and A makes 3 + 1 = 4, so A makes 2 extra calls on each of 150 requests: 300. An answer of 600 is A's total, 150 omits one of the extra calls, and 2 is the difference for a single request."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Only b puts the check in code, so no model decision can skip or override it. Prompts and tool instructions in a and c make compliance likely but not guaranteed, and d only flags a problem in the reply without preventing the booking."
+    },
+    {
+      "id": "q6",
+      "answer": "An agent, because the next step depends on earlier findings and the paths cannot be fixed in code in advance.",
+      "accepted": [
+        "Agent, because the steps cannot be known in advance",
+        "An agent, since what to check next depends on what earlier checks find"
+      ],
+      "rationale": "A correct answer chooses an agent and gives the reason that the sequence of steps cannot be predefined, so the model must choose each next check from the results. Agent with no reason, or only because agents are smarter, is incomplete; choosing a workflow misses that its paths must be written ahead of time."
+    }
+  ]
+}

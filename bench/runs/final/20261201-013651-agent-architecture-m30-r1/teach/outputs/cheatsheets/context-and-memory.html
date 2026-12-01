@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem; background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.45; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem; border-bottom: 1px solid var(--rule); }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; --rule: #ccc; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. The model sees only its context window. Your program resends history each call; you pay for the sum of all calls.</p>
+  <h2>Keeping context small</h2>
+  <table>
+    <tr><th>Technique</th><th>Gain</th><th>Price or risk</th></tr>
+    <tr><td>Trim tool results</td><td>Cheaper, faster, less clutter</td><td>Lost detail, re-search; breaks cached prefix</td></tr>
+    <tr><td>Compaction</td><td>Room to continue</td><td>Summary call; may drop critical facts</td></tr>
+    <tr><td>Prompt caching</td><td>Cheaper, quicker repeated prefix</td><td>Write premium; expires; still fills window</td></tr>
+  </table>
+  <h2>Where information goes</h2>
+  <table>
+    <tr><th>Information</th><th>Place</th></tr>
+    <tr><td>Current conversation</td><td>Message list (short-term memory)</td></tr>
+    <tr><td>Counters, IDs, API keys</td><td>Program variables, not shown unless needed</td></tr>
+    <tr><td>Training status</td><td>Authoritative record, exact lookup, enforced in code</td></tr>
+    <tr><td>Calendar availability</td><td>Live tool call</td></tr>
+    <tr><td>Preferences, projects</td><td>Long-term notes, loaded when relevant</td></tr>
+    <tr><td>Manuals</td><td>Whole if small and worth the cost; otherwise search</td></tr>
+  </table>
+  <h2>Retrieval</h2>
+  <p>Chunk, index, retrieve top K, add to context. Keyword search for exact codes; embeddings for meaning; hybrid for both. Larger K: fewer misses, more tokens and distraction. Upgrades: contextual retrieval, reranking. Just-in-time search is leaner but slower.</p>
+</body>
+</html>

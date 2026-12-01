@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student told the assistant they only work with plywood. On Friday, in a new session, the assistant shows no sign of knowing this. The program sends only the system prompt, tool definitions and Friday's messages. What is the right fix?",
+      "options": [
+        {"id": "a", "text": "Switch to a model that has a much larger context window"},
+        {"id": "b", "text": "Save the fact outside the chat and load it on Friday"},
+        {"id": "c", "text": "Ask the model on Monday to remember the fact for later"},
+        {"id": "d", "text": "Turn on prompt caching so Monday's chat stays with the model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes 3 model calls for one request. The first call has 3,000 input tokens. Each later call resends everything in the call before it plus 1,500 new tokens. With no caching or trimming, how many input tokens are processed in total across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Every request starts with a line giving the current time to the second, followed by 8,000 tokens of instructions that never change. Prompt caching, set to cache everything through the instructions, never gets a hit. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Move the time line to after the cached instructions"},
+        {"id": "b", "text": "Repeat the time line again after the cached instructions"},
+        {"id": "c", "text": "Pay for the longer cache lifetime on the same request"},
+        {"id": "d", "text": "Choose a model with a larger window for the request"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long agent run is close to filling its context window, so the program summarizes the conversation so far and continues from that summary. What is the one-word name for this technique?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your manual search returns the 3 best chunks, and tests show the needed passage is often ranked 6th to 8th. You raise the number returned to 10, changing nothing else. What should you expect?",
+      "options": [
+        {"id": "a", "text": "Fewer misses, with lower token cost for each question"},
+        {"id": "b", "text": "The same misses, with higher token cost for each question"},
+        {"id": "c", "text": "Fewer misses, with higher token cost for each question"},
+        {"id": "d", "text": "The same misses, with lower token cost for each question"}
+      ]
+    }
+  ]
+}

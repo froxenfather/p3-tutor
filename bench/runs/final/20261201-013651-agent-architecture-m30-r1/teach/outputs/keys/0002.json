@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Nothing carries into a new session unless it was stored outside the context and loaded back in. A larger window, a request to remember, or caching does not add Monday's fact to Friday's input."
+    },
+    {
+      "id": "q2",
+      "answer": 13500,
+      "tolerance": 0,
+      "rationale": "3,000 + 4,500 + 6,000 = 13,500. An answer of 6,000 counts only the final call; the resent history is processed on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Caching matches an identical prefix, so changing text before the cached point breaks it. Putting the changing line after the stable instructions keeps the prefix identical."
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compact"],
+      "rationale": "Compaction summarizes a conversation near the limit and continues from the summary."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Passages ranked 6th to 8th now fall inside the top 10, so there are fewer misses, while the extra chunks add input tokens."
+    }
+  ]
+}

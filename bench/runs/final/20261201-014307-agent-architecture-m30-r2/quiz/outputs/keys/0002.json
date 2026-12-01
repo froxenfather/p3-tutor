@@ -1,0 +1,54 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model own the control flow: it chooses the next step and when to stop. Choosing a shows the belief that several model calls make an agent, b that any loop makes an agent, and d that using tools makes an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "This is routing: the model chooses among branches, but code defines the branches and what happens in each. Choosing a shows the belief that any model decision makes an agent, c that varied behaviour makes an agent, and d that the number of model calls defines a workflow."
+    },
+    {
+      "id": "q3",
+      "answer": "The steps cannot be predicted in advance",
+      "accepted": [
+        "they cannot be predicted in advance",
+        "The steps can't be predicted in advance.",
+        "The steps are not known in advance.",
+        "The steps can't be known ahead of time.",
+        "The steps are unpredictable.",
+        "unpredictable steps",
+        "The number and order of steps cannot be hardcoded.",
+        "The steps depend on what is found along the way.",
+        "Which step comes next depends on intermediate results."
+      ],
+      "rationale": "An agent is worth its cost when which steps, or how many, cannot be fixed in code because they depend on the input or on intermediate results. Difficulty, importance or length alone misses this: a long task with known steps still suits a workflow."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The reminder's steps are the same every time and known in advance, so code can own them. In a, b and c the next step depends on what is found or on an open-ended request; choosing one shows the belief that a fixed workflow suits such work, for c perhaps because one request sounds like a small job."
+    },
+    {
+      "id": "q5",
+      "answer": 450,
+      "tolerance": 0,
+      "rationale": "All-agent: 150 x 4 + 50 x 6 = 900. Split: 150 x 1 + 50 x 6 = 450. The difference is 450; 900 or 450 reached as the split total should be read from the working, and 600 usually means the booking workflow's own call was not counted."
+    },
+    {
+      "id": "q6",
+      "answer": "Design B, because the code enforces the check, while in A the model could skip it",
+      "accepted": [
+        "B, because the code enforces the check.",
+        "B, because the code always runs the check before booking.",
+        "B, because the model cannot skip the check.",
+        "B, because the program controls whether the booking tool is called.",
+        "Design B, because the booking tool is only called if the check passes."
+      ],
+      "rationale": "In B the program owns the control flow, so a correctly written check gates every booking. In A the order rests on the model following instructions, which is likely but not guaranteed, and the booking tool does not stop it. Naming B without a correct reason is partial."
+    }
+  ]
+}
