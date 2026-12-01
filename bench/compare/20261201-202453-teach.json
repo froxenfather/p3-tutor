@@ -1,0 +1,48 @@
+{
+  "session": "20261201-202453-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-01T20:24:53Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261124-205423-agent-architecture-m30-r1",
+        "20261201-013651-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261124-210018-agent-architecture-m30-r2",
+        "20261201-014307-agent-architecture-m30-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "Forces me to actually interat",
+      "could_tell": true,
+      "picked_at": "2026-12-01T20:25:22Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "Better context. and answers are cleaner",
+      "could_tell": true,
+      "picked_at": "2026-12-01T20:25:39Z"
+    }
+  ],
+  "complete": true
+}

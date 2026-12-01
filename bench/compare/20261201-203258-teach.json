@@ -1,0 +1,48 @@
+{
+  "session": "20261201-203258-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c1-skills",
+    "final"
+  ],
+  "created_at": "2026-12-01T20:32:58Z",
+  "minutes": 60,
+  "quick": false,
+  "teach_only": true,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261201-021503-agent-architecture-m60-r1",
+        "20261201-071746-agent-architecture-m60-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261201-063446-agent-architecture-m60-r1",
+        "20261201-072424-agent-architecture-m60-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "more descriptions and diagrams",
+      "could_tell": true,
+      "picked_at": "2026-12-01T20:33:21Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "more diagrams and descriptions",
+      "could_tell": false,
+      "picked_at": "2026-12-01T20:33:37Z"
+    }
+  ],
+  "complete": true
+}
