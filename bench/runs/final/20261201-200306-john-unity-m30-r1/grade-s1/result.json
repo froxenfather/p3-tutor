@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 27029,
+  "stop_reason": "end_turn",
+  "session_id": "1fe07def-2bb4-44b3-ae0b-80d6c29fd5d5",
+  "total_cost_usd": 0.14046830000000002,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 10763,
+    "cache_read_input_tokens": 38096,
+    "output_tokens": 572,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10763,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 375,
+        "cache_read_input_tokens": 23068,
+        "cache_creation_input_tokens": 2723,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2723
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3865,
+      "cacheReadInputTokens": 68273,
+      "cacheCreationInputTokens": 31529,
+      "webSearchRequests": 0,
+      "costUSD": 0.14046830000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 200,
+      "cacheCreationEphemeral5mInputTokens": 20766,
+      "cacheCreationEphemeral1hInputTokens": 10763,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0001 is graded: 1 correct, 1 partial and 1 wrong.\n\n- **q1 (wrong):** You picked (a), that resetting keeps manual edits. Resetting rebuilds the shape from its procedural parameters, so the extruded face is lost.\n- **q2 (correct):** There are 3 selection modes: Vertex, Edge and Face.\n- **q3 (partial):** Your plan works: lower the top vertices, then extrude a face for the platform. You didn't say which face to extrude, in which direction, or how it joins the slope. You also gave no checks for a clean, connected mesh, such as holes, duplicate vertices or overlapping faces.\n\n**Next step:** In Unity, build the ramp and platform from a ProBuilder cube yourself. Write each step with the selection mode you used, and finish with the integrity checks you ran. Then make a procedural stair, extrude one face by hand, and reset it to see what happens.\n\nThe grader wrote `grades/0001-s1.json` and `learning-records/0002-manual-edit-basics-and-reset.md`, and updated `NOTES.md`.",
+  "ttft_ms": 1643,
+  "type": "result",
+  "duration_ms": 27437,
+  "uuid": "6a48ad3f-0d38-4a43-8077-c1e0f622b32b",
+  "ttft_stream_ms": 771,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 771,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3865,
+      "cacheReadInputTokens": 68273,
+      "cacheCreationInputTokens": 31529,
+      "webSearchRequests": 0,
+      "costUSD": 0.14046830000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 200,
+      "cacheCreationEphemeral5mInputTokens": 20766,
+      "cacheCreationEphemeral1hInputTokens": 10763,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

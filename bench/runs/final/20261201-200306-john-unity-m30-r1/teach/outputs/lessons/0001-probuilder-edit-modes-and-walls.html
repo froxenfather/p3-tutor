@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Editing shapes by hand in ProBuilder: from a cube to a wall with a doorway</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a;
+        --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); } .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); } .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); } .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; } figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); } .check p { margin: 0.25rem 0; }
+    .check textarea { width: 100%; font: inherit; font-size: 0.95rem; color: inherit; background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; }
+    .check [data-reveal] { font: inherit; font-size: 0.95rem; padding: 0.4rem 0.9rem; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+    .check [data-reveal]:disabled { opacity: 0.45; cursor: not-allowed; }
+    .check .solution { margin-top: 0.75rem; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; } .feedback:empty { margin: 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; } main { max-width: none; padding: 0; } nav.toc { display: none; }
+      .box, .check, figure, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Editing shapes by hand in ProBuilder: from a cube to a wall with a doorway</h1>
+    <p class="lead">By the end of this lesson you can switch between Vertex, Edge and Face modes, reshape a shape with extrude and inset, cut a doorway into a wall, and join two wall pieces into one level piece.</p>
+    <div class="meta">
+      <span>Objective O2: edit shapes with the in-line editor and begin piecing together walls</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You want to build Unity levels faster and cooler than with stock primitive blocks. The procedural menu gave you starting shapes; hand editing is what turns a plain block into a room with a doorway, a ledge or a bevelled corner, without leaving Unity.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#modes">The goal and the three modes</a></li>
+      <li><a href="#extrude">Extrude and inset</a></li>
+      <li><a href="#doorway">A doorway: delete a face</a></li>
+      <li><a href="#select">Selecting efficiently</a></li>
+      <li><a href="#join">Piecing walls together</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>From last time: you built a shape from the procedural menu, such as a staircase. In your own words, what could you change there that you cannot change on an ordinary Unity cube?</p>
+      <textarea data-response rows="3" placeholder="Type your answer first"></textarea>
+      <button type="button" data-reveal disabled>Check my answer</button>
+      <div class="solution" hidden><p>You could change the shape's own parameters (for example step count, width or height) and the mesh rebuilt itself. A stock cube has fixed geometry. Today's tools go one level deeper: instead of changing parameters, you change the mesh itself, its points, lines and surfaces. Note the trade-off from last time: once you hand-edit a procedural shape, resetting its parameters throws the manual edits away, because the shape is rebuilt from its parameters and your edits are not part of them.</p></div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <h2>The goal and the three modes <span class="section-time">6 min</span></h2>
+    <p><strong>Goal:</strong> turn a plain block into level geometry. A wall with a doorway is the classic first piece, and everything else (ledges, windows, pillars) uses the same few moves.</p>
+    <p>A ProBuilder shape is a <dfn>mesh</dfn>: a set of points joined into surfaces. You edit it at three levels (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/modes.html">ProBuilder: edit modes</a>):</p>
+    <ul>
+      <li><dfn>Vertex</dfn> (plural vertices): a single corner point. Dragging one bends the shape locally.</li>
+      <li><dfn>Edge</dfn>: a line between two vertices. Moving it moves both ends.</li>
+      <li><dfn>Face</dfn>: a flat surface bounded by edges. A cube has six.</li>
+    </ul>
+    <p>Think of it like a game engine's own hierarchy: a vertex is a variable, an edge is a function call that links two of them, and a face is the whole module. Pick the smallest level that does the job, because the mode decides which tools are available (an Extrude Faces action works in Face mode, Extrude Edges in Edge mode).</p>
+    <p>How to get in, per the docs: in the <strong>Tools</strong> overlay set the Tool Context to ProBuilder, then choose Vertex, Edge or Face in the <strong>Tool Settings</strong> overlay. Press <code>G</code> to cycle through the ProBuilder edit modes, and <code>Escape</code> to return to the normal GameObject context. For other shortcuts, search "ProBuilder" in Edit &gt; Shortcuts; they can differ between setups, so check yours.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A square wall panel shown three times, with a vertex, an edge and a face highlighted</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="170" height="110"/>
+          <rect x="235" y="30" width="170" height="110"/>
+          <rect x="450" y="30" width="170" height="110"/>
+        </g>
+        <circle cx="190" cy="30" r="9" fill="var(--accent)"/>
+        <line x1="235" y1="140" x2="405" y2="140" stroke="var(--accent)" stroke-width="6"/>
+        <rect x="450" y="30" width="170" height="110" fill="var(--accent)" opacity="0.35"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="105" y="175">Vertex mode</text>
+          <text x="320" y="175">Edge mode</text>
+          <text x="535" y="175">Face mode</text>
+          <text x="105" y="205">a point</text>
+          <text x="320" y="205">a line</text>
+          <text x="535" y="205">a surface</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The same panel, three ways to grab it. Whatever is highlighted is what your move, rotate and scale tools will act on.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to treat Face mode as "the real editor" and ignore the other two, because faces are what you see. But a face is only its edges, and an edge is only its vertices. Moving a single edge up on a cube's top face tilts that surface, a result you cannot get by moving whole faces. If a shape will not bend the way you want, drop down a level.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You want the top of a flat wall to slope, higher on the left end than the right. Which selection gives you that most directly?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Moving the whole top face lifts both ends equally, so the top stays level.">Raise the whole top face upward</button></li>
+        <li><button type="button" data-correct="false" data-why="Object mode moves or scales the entire shape, not individual parts of its surface.">Scale the whole object in Object mode</button></li>
+        <li><button type="button" data-correct="true" data-why="Selecting only the left top edge (or its two vertices) and raising it moves one end, which creates the slope.">Raise only the left top edge</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="extrude">
+    <h2>Extrude and inset <span class="section-time">6 min</span></h2>
+    <p><dfn>Extrude</dfn> pulls a selected face out of a shape and creates new side faces to join it back to the original (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/Face_Extrude.html">Extrude Faces</a>). It is your "add volume" tool: it is how a flat floor grows a wall, or a block grows a tower. In Edge mode, <a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/Edge_Extrude.html">Extrude Edges</a> pushes a new edge out from each selected edge instead.</p>
+    <ul>
+      <li>Select a face in Face mode, then use <code>Ctrl/Cmd+E</code> (or Tools &gt; ProBuilder &gt; Geometry &gt; Extrude).</li>
+      <li>The Distance setting defaults to 0.5 units; the Extrude By option (face normals, vertex normals, individual faces) controls the direction.</li>
+      <li>Alternative: hold <code>Shift</code> while moving, rotating or scaling a selection, and ProBuilder extrudes as you drag. Docs example: Shift plus Scale on a face makes an <dfn>inset</dfn>, a smaller copy of the face sitting inside the original, with a rim of new faces around it.</li>
+    </ul>
+    <p>Game analogy: extrude is like copy-pasting a ring of platform tiles upward, with the sides filled in automatically.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Side view of a block: original, after extruding its top face, and after insetting its top face</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="30" y="110" width="140" height="50"/>
+          <rect x="250" y="110" width="140" height="50"/>
+          <rect x="285" y="60" width="70" height="50" style="stroke: var(--accent)"/>
+          <rect x="470" y="110" width="140" height="50"/>
+          <rect x="505" y="100" width="70" height="10" style="stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="100" y="190">Start</text>
+          <text x="320" y="190">Extrude the top</text>
+          <text x="540" y="190">Inset the top</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Extrude moves a face outward and fills in the walls. Inset shrinks a face within its own plane, leaving a rim you can then extrude or delete.</figcaption>
+    </figure>
+
+    <aside class="note">The 6.0 docs build a tower this way: start from a cube, inset the top face, then extrude upward (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/workflow-edit-tasks.html">Common editing tasks</a>).</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You have a flat square floor tile and want a low ledge rising from only its middle, leaving a flat border around it. What is the right order?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Extruding first lifts the whole top, so there is no flat border left; the inset must come first.">Extrude the top face, then inset it</button></li>
+        <li><button type="button" data-correct="false" data-why="Vertex mode would need you to move every corner by hand and keeps no clean rim.">Drag all four top vertices inward</button></li>
+        <li><button type="button" data-correct="true" data-why="Inset first creates the smaller face with a border; extruding that inner face raises only the middle.">Inset the top face, then extrude</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="doorway">
+    <h2>A doorway: delete a face <span class="section-time">6 min</span></h2>
+    <p>A wall is a flattened box, so you already have the shape. To cut an opening, you need a hole in the mesh, and in ProBuilder a hole is simply a <em>missing face</em>. Selecting a face and pressing <code>Backspace</code> deletes it (per the docs recipe for holes in walls). That is the whole trick; the work is preparing a face the size and position of the doorway.</p>
+    <p>The docs give two routes (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/workflow-edit-tasks.html">Common editing tasks</a>):</p>
+    <ul>
+      <li><strong>Even rectangular wall:</strong> select both big wall faces (front and back), Shift+Scale to inset them, then scale to set the opening's size. Delete the two inset faces with Backspace.</li>
+      <li><strong>Uneven or irregular wall:</strong> use <dfn>Insert Edge Loop</dfn> to add edges across the face, adjust them to outline the door, select the enclosed face and delete it. Repeat on the opposite side if needed.</li>
+    </ul>
+    <p>First, one term you need: <dfn>Weld Vertices</dfn> (Vertex mode) merges selected vertices that sit within a set distance of each other into one shared point (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/ref_actions.html">Action reference</a>). That distance is a setting: if a weld seems to do nothing, the vertices are probably farther apart than the distance, so raise it a little or move them closer first. Also useful: <dfn>Bridge Edges</dfn> (Edge mode) builds a new face between two selected edges, which is another way to span a gap.</p>
+    <p>Because you deleted a front and back face, you see through the hole but the sides of the doorway are not closed yet. A deleted face is simply not drawn, and a face is normally drawn from one side only, so the missing sides show the hollow inside of the wall. The docs close it by selecting the edges on one side of the hole, using Shift+Translate to pull them across until they meet the other side, then using Weld Vertices (Vertex mode) to merge the vertices that meet.</p>
+    <p>Why you care: an open hole means players see through the geometry's inside edge, and the wall has no thickness at the doorway. Closing it gives you a solid doorframe.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Four steps for a doorway: a wall face, an inset rectangle, the rectangle deleted, and the hole sides closed</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="30" width="130" height="100"/>
+          <rect x="170" y="30" width="130" height="100"/>
+          <rect x="195" y="60" width="80" height="70" style="stroke: var(--accent)"/>
+          <rect x="330" y="30" width="130" height="100"/>
+          <rect x="490" y="30" width="130" height="100"/>
+        </g>
+        <rect x="355" y="60" width="80" height="70" fill="var(--code-bg)" stroke="var(--warn)" stroke-dasharray="6 4"/>
+        <rect x="515" y="60" width="80" height="70" fill="var(--accent)" opacity="0.3"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="75" y="165">1 Wall</text>
+          <text x="235" y="165">2 Inset</text>
+          <text x="395" y="165">3 Delete</text>
+          <text x="555" y="165">4 Close</text>
+          <text x="75" y="198">face</text>
+          <text x="235" y="198">the door shape</text>
+          <text x="395" y="198">hole appears</text>
+          <text x="555" y="198">and weld</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Doorway recipe. Step 3 is the moment the mesh becomes open; step 4 gives the opening depth.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to think a door hole is "carved out" like a boolean cut in a 3D modeller, removing material. ProBuilder does not subtract volume here. You remove surfaces and then rebuild the missing sides. That is why a deleted face can leave the opening see-through at its edges until you close it.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>After you delete the inset face on the front of a thick wall, you can see through to the back, but the edges inside the hole look hollow. What does that tell you?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Deleting a face removes it permanently; the object itself is intact and still editable.">The shape is corrupted and must be rebuilt</button></li>
+        <li><button type="button" data-correct="false" data-why="Inset and delete are separate actions and the inset worked; the hollow look is not a failed inset.">The inset step silently failed on that face</button></li>
+        <li><button type="button" data-correct="true" data-why="Only the front face was deleted. The hole's side walls do not exist yet, so you must close the opening.">The sides of the opening still need closing</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="select">
+    <h2>Selecting efficiently <span class="section-time">4 min</span></h2>
+    <p>Every edit above starts with a selection, and slow selecting is where most time is lost. The goal: grab exactly the vertices, edges or faces you mean, in as few clicks as possible. The action reference lists selection helpers that work like "select all matching" in a code editor (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/ref_actions.html">Action reference</a>):</p>
+    <ul>
+      <li><dfn>Select Edge Loop</dfn> and <dfn>Select Edge Ring</dfn> (Edge mode): pick a whole connected run of edges around a shape in one action, instead of clicking each one. Use them to raise or bevel an entire rim at once.</li>
+      <li><dfn>Select Face Loop</dfn> and <dfn>Select Face Ring</dfn> (Face mode): the same idea for a band of faces, such as every face around a pillar.</li>
+      <li><dfn>Grow Selection</dfn> and <dfn>Shrink Selection</dfn>: expand or contract what you have selected by one step of neighbouring elements.</li>
+      <li>In Face mode, double-clicking a face selects all faces on the mesh (per the <a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/workflow-edit-tasks.html">editing tasks page</a>), which is how you select both big wall faces for the doorway recipe.</li>
+    </ul>
+    <p>Exact click and key combinations for loop and ring selection vary by version, so open Edit &gt; Shortcuts and search "ProBuilder" instead of trusting a memorised key.</p>
+    <p>A habit that saves frustration: after every selection, glance at the Scene view and confirm what is highlighted before you press anything. Extruding or deleting the wrong selection is the most common mistake in this kind of editing, and Ctrl/Cmd+Z undoes it, so a wrong edit costs seconds, not minutes, if you catch it right away.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You want to raise the entire top rim of a square room's walls by the same amount in one move. Which approach scales best?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Eight separate clicks work but are slow, and it is easy to miss one and leave a dent.">Click each top edge one at a time</button></li>
+        <li><button type="button" data-correct="true" data-why="One loop selection grabs the whole connected rim, so a single move raises all of it evenly.">Use Select Edge Loop on the top rim</button></li>
+        <li><button type="button" data-correct="false" data-why="Shrink Selection reduces what is already selected; it does not extend a selection around a rim.">Select one edge then Shrink Selection</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2>Piecing walls together <span class="section-time">4 min</span></h2>
+    <p>Real rooms use several pieces. Two terms matter, and mixing them up is a classic trap:</p>
+    <ul>
+      <li><dfn>Merge Faces</dfn> (Face mode) combines selected faces <em>inside one mesh</em> into a single face.</li>
+      <li><dfn>Merge Objects</dfn> (Object mode) combines separate ProBuilder objects into one object. The docs use it to join a door shape to its frame, then weld them together (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/workflow-edit-tasks.html">Common editing tasks</a>).</li>
+    </ul>
+    <p>A practical pattern for an L-shaped corner: make one wall, duplicate it in Unity, rotate the copy 90 degrees, line up the ends, select both objects and use Merge Objects. Then in Vertex mode select the vertices that meet at the corner and use Weld Vertices (Vertex mode), which merges selected vertices within a set distance of each other (<a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/ref_actions.html">Action reference</a>).</p>
+    <p>Effect of merging: the result is one mesh, so the pieces move, scale and delete together and share one pivot, and you can no longer reposition a single piece on its own. Merge only pieces that will always stay together. To move or resize a selection before welding, use the normal Move, Rotate and Scale tools on the selected vertices, edges or faces.</p>
+    <p>Programming analogy: separate objects are two files; Merge Objects is concatenating them into one file; Weld Vertices is deduplicating entries that refer to the same point.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Merge" sounds like it should fix a visible seam between two wall objects. Merge Faces will not: it works only on faces within one mesh. The seam closes only after the pieces are one object and the vertices along the seam are welded.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You have two separate wall objects meeting at a corner with a hairline gap. In what order do you fix it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Merge Faces needs faces from the same mesh, so with two objects there is nothing it can act on.">Select both corner faces and Merge Faces</button></li>
+        <li><button type="button" data-correct="true" data-why="Combine into one object first, then weld the corner vertices so they become shared points.">Merge Objects, then Weld Vertices at the corner</button></li>
+        <li><button type="button" data-correct="false" data-why="Extruding adds more geometry but does not connect two separate objects.">Extrude one wall's end face until it overlaps</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example: a pillar on a floor slab</span>
+      <p>Goal: a flat square slab with a square pillar rising from its middle.</p>
+      <ol>
+        <li>Create a flat Cube from the procedural menu (you did this last lesson). Switch the Tool Context to ProBuilder and press <code>G</code> until Face mode is active.</li>
+        <li>Click the top face. It is the surface the pillar will grow from.</li>
+        <li>Hold <code>Shift</code> and use the Scale tool to shrink that face. This insets it, leaving a border (the slab) and a smaller face (the pillar's base).</li>
+        <li>With the inner face still selected, press <code>Ctrl/Cmd+E</code> and set Distance to the pillar's height. Extrude adds the four side faces for you.</li>
+        <li>Check from several angles: the border stayed flat, and the pillar's sides are solid.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Using the same tools, plan how you would build a wall with a window: a tall thin box, a rectangular window opening in the middle of its front face and back face that you can see through, with a closed sill. Step 1 is given: make a tall thin Cube and enter Face mode. Write the remaining steps in order, naming the mode and the action each time.</p>
+      <textarea data-response rows="5" placeholder="Type your attempt first"></textarea>
+      <button type="button" data-reveal disabled>Check my answer</button>
+      <div class="solution" hidden>
+        <ol>
+          <li>Tall thin Cube, Face mode (given).</li>
+          <li>Select the front and back faces together.</li>
+          <li>Shift+Scale to inset both, then adjust the inset to the window's size and height.</li>
+          <li>Press Backspace to delete the two inset faces. You can now see through.</li>
+          <li>Close the opening: select the edges around the hole on one side (Edge mode), Shift+Translate them across until they meet the other side, then select the meeting vertices (Vertex mode) and Weld Vertices.</li>
+          <li>Orbit around the wall to check there are no see-through gaps.</li>
+        </ol>
+        <p>If you wrote Merge Faces or Extrude for the hole, revisit the deletion step: a hole is a missing face, not an extrusion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice2">
+    <h2>Practice: an L-shaped corner <span class="section-time">3 min</span></h2>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>You have one finished wall piece. Plan how to make an L-shaped corner from it, naming each action and mode. Step 1 is given: duplicate the wall in Unity. Write the rest.</p>
+      <textarea data-response rows="4" placeholder="Type your attempt first"></textarea>
+      <button type="button" data-reveal disabled>Check my answer</button>
+      <div class="solution" hidden><ol>
+        <li>Duplicate the wall (given).</li>
+        <li>Rotate the copy 90 degrees and move it so the two ends meet at the corner.</li>
+        <li>Select both objects and use Merge Objects (Object mode), so they become one mesh.</li>
+        <li>In Vertex mode, select the vertices that meet at the corner and use Weld Vertices, raising the distance if nothing happens.</li>
+        <li>Orbit the corner to check there is no gap.</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Vertex, Edge and Face are three levels of the same mesh. Press <code>G</code> to cycle; pick the lowest level that does the job.</li>
+        <li>Extrude (<code>Ctrl/Cmd+E</code>) adds volume; Shift+Scale on a face insets it.</li>
+        <li>A hole is a deleted face (<code>Backspace</code>). Close the sides, then weld meeting vertices.</li>
+        <li>Merge Faces works within one mesh; Merge Objects joins separate objects; Weld Vertices fuses points.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain how you would turn one cube into a wall with a doorway, naming each mode and action.</p>
+      <textarea rows="3" placeholder="Type your explanation here" aria-label="Your explanation"></textarea>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/workflow-edit-tasks.html">ProBuilder 6.0: Common editing tasks</a>, the official recipes for holes, doors, towers and tunnels used in this lesson.</p>
+    <ul>
+      <li><a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/modes.html">ProBuilder 6.0: Edit modes</a>: contexts, modes and the <code>G</code> shortcut.</li>
+      <li><a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/Face_Extrude.html">Extrude Faces</a> and <a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/Edge_Extrude.html">Extrude Edges</a>: options and the Shift modifier.</li>
+      <li><a href="https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/ref_actions.html">Action reference</a>: every action and the modes it works in.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the Unity forums and the r/Unity3D subreddit are good places to share a screenshot of a room you built and ask how to clean up its geometry.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+  document.querySelectorAll("[data-response]").forEach(function (box) {
+    var area = box, wrap = box.parentNode;
+    var btn = wrap.querySelector("[data-reveal]"), sol = wrap.querySelector(".solution");
+    area.addEventListener("input", function () { btn.disabled = area.value.trim().length < 15; });
+    btn.addEventListener("click", function () { sol.hidden = false; });
+  });
+</script>
+</body>
+</html>

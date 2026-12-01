@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 20588,
+  "stop_reason": "end_turn",
+  "session_id": "0084b57c-dc32-4f4b-b359-0d4e5391b8e3",
+  "total_cost_usd": 0.1419393,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25560,
+    "cache_read_input_tokens": 118933,
+    "output_tokens": 2779,
+    "output_tokens_details": {
+      "thinking_tokens": 115
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25560,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 340,
+        "cache_read_input_tokens": 38856,
+        "cache_creation_input_tokens": 1732,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1732
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2779,
+      "cacheReadInputTokens": 118933,
+      "cacheCreationInputTokens": 25560,
+      "webSearchRequests": 0,
+      "costUSD": 0.1419393,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 115,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25560,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded the submission and wrote the grades to `grades/0001-s1.json`. You got one right, one partly right and one wrong.\n\n- **q1 (wrong, M1):** You chose \"a\", but resetting a procedural shape discards your manual edits. The shape is rebuilt from its parameters, so an extrusion you made by hand is lost.\n- **q2 (correct):** Three selection modes: Vertex, Edge and Face.\n- **q3 (partial, M3):** Your plan works: move the top vertices down for the slope, then extrude a face for the platform. It was missing two things. You didn't say which face you'd extrude. You also didn't say how you'd keep the mesh clean and connected, for example by checking for stray vertices, holes and overlapping faces.\n\nI also added a learning record at `learning-records/0002-quiz-1-grades.md` and updated `NOTES.md`.\n\n**Next step:** Build the ramp with a platform in ProBuilder, then reset a procedural shape on purpose to see what happens to your edits.",
+  "ttft_ms": 2090,
+  "type": "result",
+  "duration_ms": 20767,
+  "uuid": "26bab07a-ca02-451b-ac9c-7d14af652bc6",
+  "ttft_stream_ms": 1726,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 1727,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2779,
+      "cacheReadInputTokens": 118933,
+      "cacheCreationInputTokens": 25560,
+      "webSearchRequests": 0,
+      "costUSD": 0.1419393,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 115,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25560,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

@@ -1,0 +1,152 @@
+{
+  "duration_api_ms": 49780,
+  "stop_reason": "end_turn",
+  "session_id": "d3488daa-abb6-47a1-935f-218c80c80c9c",
+  "total_cost_usd": 0.21542119999999998,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 30868,
+    "cache_read_input_tokens": 201815,
+    "output_tokens": 5988,
+    "output_tokens_details": {
+      "thinking_tokens": 2340
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30868,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 498,
+        "cache_read_input_tokens": 41693,
+        "cache_creation_input_tokens": 4203,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4203
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5988,
+      "cacheReadInputTokens": 201815,
+      "cacheCreationInputTokens": 30868,
+      "webSearchRequests": 0,
+      "costUSD": 0.20356149999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2340,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30868,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13967,
+      "outputTokens": 926,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118597,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 143,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written to `quizzes/0002.json`, with its key in `keys/0002.json`. It has six items on O3. I haven't re-answered the items from their stems alone, and I didn't update `NOTES.md`.\n\n- **Coverage:** Four multiple-choice items and one numeric item cover extruding faces and edges, welding vertices, and moving an edge to make a slope. One short item covers beveling.\n- **Ahead of the lessons:** No lesson exists for O3 yet. I wrote the quiz as a check of the objective itself, using Unity's ProBuilder docs for Extrude, Weld Vertices, Connect Edges and Bevel (for example, the [edge actions page](https://docs.unity3d.com/Packages/com.unity.probuilder@5.0/manual/edge.html)).\n- **Beyond your current level:** Your records say you don't know the manual edit tools yet, so expect to miss some items. Your results will show what to teach first.\n- **Misconceptions:** M1–M3 are already in your quiz 0001 key. I added M4 to M8 for the new wrong answers in this quiz.\n\nDo you want a lesson on the manual edit tools before you take it?",
+  "ttft_ms": 1331,
+  "type": "result",
+  "duration_ms": 49941,
+  "uuid": "3f91c481-315a-4d76-a98c-9ef39355cba9",
+  "ttft_stream_ms": 996,
+  "time_to_request_ms": 82,
+  "first_content_frame_ms": 996,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5988,
+      "cacheReadInputTokens": 201815,
+      "cacheCreationInputTokens": 30868,
+      "webSearchRequests": 0,
+      "costUSD": 0.20356149999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2340,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30868,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13967,
+      "outputTokens": 926,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118597,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 143,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

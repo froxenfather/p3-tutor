@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Wrong. You picked (a), that resetting keeps your manual edits. It does not. A procedural shape is regenerated from its parameters (stair height, width, step count), so resetting rebuilds the mesh from those numbers and your extruded face is thrown away. Think of it like regenerating a procedurally built level from its seed: hand-placed changes made afterward are not in the seed, so they vanish. Once you edit manually, you are working on a plain mesh; if you want to keep the extrusion, do not reset. Check yourself: what would you do to keep both the tweaked parameters and your extrusion?"
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 3 (Vertex, Edge, Face). Do not stop at the count. Each mode targets a different element, and the same move behaves differently in each, for example dragging in Vertex mode moves a point while Face mode moves a whole polygon. Choosing the mode is half of the job in q3."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partly right. Vertex mode to drop the top vertices on one side makes a valid slope, and Face mode extrusion is the right tool for a platform. The gaps: 'extrude the other side' does not say which face (the vertical face at the raised end), which direction, or how it joins the slope. You also said nothing about keeping the mesh clean, which the question asked for. Name concrete checks: no disconnected or duplicated vertices, no overlapping faces, no holes, and the extruded face stays welded to the ramp. For example, extruding a face and then moving it without checking can leave stray vertices or a gap at the seam. Rewrite your answer as numbered steps with the mode used at each step and one integrity check at the end."
+    }
+  ],
+  "summary": "You know the three selection modes, and your ramp plan (lower vertices, extrude a face for the platform) is workable. Two things are not there yet. First, q1: resetting a procedural shape discards manual edits, so you currently treat the procedural and manual workflows as if they stack. Second, q3: you describe tools but not precision or mesh integrity, so you cannot yet show a clean, connected result. Next step: in Unity, make a ProBuilder cube, build the ramp and platform yourself, then write out each step with the mode used and what you checked for holes, duplicate vertices and overlaps. Then try the reset on a procedural stair after one manual extrusion, and see what happens."
+}

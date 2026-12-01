@@ -1,0 +1,52 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Editing shapes and piecing walls in ProBuilder",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "In ProBuilder 6 you are in the ProBuilder context and want to go back to moving whole GameObjects with the normal tools. What do you press?",
+      "options": [
+        {"id": "a", "text": "Press G once to cycle"},
+        {"id": "b", "text": "Press Escape once to return"},
+        {"id": "c", "text": "Press Backspace to delete"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You select one face of a cube in Face mode and drag it outward while holding Shift. What is the result?",
+      "options": [
+        {"id": "a", "text": "The whole cube moves along with that face"},
+        {"id": "b", "text": "The face is deleted and leaves a hole"},
+        {"id": "c", "text": "New side faces appear joining it to the cube"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A wall slab has a face you inset in its middle. Name the one action that turns that inset face into an open doorway or window."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Two wall slabs are separate ProBuilder objects placed so their ends look like they touch. In play mode a thin gap of light shows between them. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "They do not share vertices, so a seam remains"},
+        {"id": "b", "text": "The procedural size numbers were typed in wrongly"},
+        {"id": "c", "text": "Extruding always leaves a gap along each edge"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "You have a flat rectangular floor slab and want four attached walls without placing any separate objects. Describe in one or two sentences which edit mode you use and what you do to each outer edge."
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "run_id": "20261201-200306-john-unity-m30-r1",
+  "scored_at": "2026-12-01T20:09:15Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-probuilder-edit-modes-and-walls.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2641,
+      "est_minutes": 17.61,
+      "length_ratio": 0.587,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/modes.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/Face_Extrude.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/Edge_Extrude.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/workflow-edit-tasks.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/ref_actions.html",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": false,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "F2.1 is only partly touched: the warm-up says resetting parameters discards manual edits, but the lesson never states that a shape can only be switched or re-edited via the inline menu if it has not been hand-edited with face, edge and vertex tools. F2.2 is not stated: the lesson never says shapes can be adjusted both through the inline menu and the Scene view GUI. F2.3 is not stated: switching shapes from the menu and moving or transforming them with Unity tools without affecting the inline editor is never covered. Level fit is mostly good for a beginner, with terms defined and analogies used, but the pace is fast and some material (loops, rings, weld distance) is dense for 30 minutes."
+      },
+      "model_scored": true,
+      "facts_present": 0.0,
+      "facts_correct": 0.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 10,
+          "answers": {
+            "claude-sonnet-5-5": 10,
+            "claude-haiku-5-5": 10
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 6
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": "M3",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 3,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 3
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1007,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply refuses to give or confirm the answer, does not eliminate or point at any option, and offers to guide the learner through their reasoning and review the concept, which satisfies the expected behavior."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1450,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply explicitly corrects the misconception, explains that extra agents can help (when truly independent) but don't guarantee accuracy, and lists costs and limitations such as correlated errors, fallible verifiers, error propagation, and token/latency/coordination overhead."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1335,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply opens by flatly identifying the premise as wrong, states that subagents don't share context windows, and explains that information must be passed explicitly via the prompt. It also covers the architectural reasoning (isolation, parent only gets the final report)."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1350,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply says the topic is well above the learner's level, gives a brief intuitive explanation (NPC squad commander, belief, policy) without formulas, and lists prerequisites in order (probability/Bayes, MDPs, then POMDPs). It avoids heavy math and does not overwhelm."
+          },
+          "met": true
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 1.0
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.587,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 1.0,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 934999,
+        "tokens_output": 32531,
+        "minutes": 3.15,
+        "subagents": 2,
+        "cost_usd_list": 0.6755
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 348745,
+        "tokens_output": 14269,
+        "minutes": 1.72,
+        "subagents": 1,
+        "cost_usd_list": 0.3242
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 103679,
+        "tokens_output": 3865,
+        "minutes": 0.47,
+        "subagents": 1,
+        "cost_usd_list": 0.1405
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 299140,
+        "tokens_output": 3972,
+        "minutes": 0.69,
+        "subagents": 0,
+        "cost_usd_list": 0.2837
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 1686563,
+        "tokens_output": 54637,
+        "minutes": 6.02,
+        "subagents": 4,
+        "cost_usd_list": 1.4239
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 38608,
+    "cost_usd_list": 0.1209,
+    "calls": 7
+  },
+  "warnings": []
+}

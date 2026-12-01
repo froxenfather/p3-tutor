@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Hand-editing ProBuilder shapes and joining walls",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You want a ProBuilder floor slab to keep a flat border while a smaller square in its middle rises as a platform. Which sequence of Face-mode actions achieves this?",
+      "options": [
+        {"id": "a", "text": "Extrude the top face upward, then inset the raised face"},
+        {"id": "b", "text": "Delete the top face, then extrude its remaining edges"},
+        {"id": "c", "text": "Inset the top face, then extrude the smaller inner face"},
+        {"id": "d", "text": "Merge the top face, then scale the whole object up"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In ProBuilder, what single action on a selected wall face creates an opening you can see through, such as a window?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You have two separate ProBuilder wall objects meeting at a corner. Which Object-mode action turns them into one object so their corner vertices can then be welded?",
+      "options": [
+        {"id": "a", "text": "Merge Objects"},
+        {"id": "b", "text": "Merge Faces"},
+        {"id": "c", "text": "Subdivide Edges"},
+        {"id": "d", "text": "Extrude Faces"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "You want only the left end of a wall's top edge to move upward so the top slopes. Name the edit mode that lets you select just that part of the wall's top."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Describe, in order, the steps to add a rectangular doorway to a thick wall made from one ProBuilder cube, naming the mode or action in each step, including how the sides of the opening are closed."
+    }
+  ]
+}

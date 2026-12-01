@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 209677,
+  "stop_reason": "end_turn",
+  "session_id": "6aaa43df-c151-4716-8924-bd567c0b5192",
+  "total_cost_usd": 0.6755481750000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4619,
+    "cache_read_input_tokens": 157845,
+    "output_tokens": 2951,
+    "output_tokens_details": {
+      "thinking_tokens": 146
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4619,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 757,
+        "cache_read_input_tokens": 79818,
+        "cache_creation_input_tokens": 2828,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2828
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 25309,
+      "cacheReadInputTokens": 753936,
+      "cacheCreationInputTokens": 86674,
+      "webSearchRequests": 0,
+      "costUSD": 0.6466636000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2687,
+      "cacheCreationEphemeral5mInputTokens": 19056,
+      "cacheCreationEphemeral1hInputTokens": 67618,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 29292,
+      "outputTokens": 7222,
+      "cacheReadInputTokens": 14975,
+      "cacheCreationInputTokens": 17557,
+      "webSearchRequests": 2,
+      "costUSD": 0.028884575000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2253,
+      "cacheCreationEphemeral5mInputTokens": 17557,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx54mm3x-fd56939c"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "teach-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O2 lesson is written, and a five-item quiz is ready. I did not check the lesson's word count or open it in a browser. The reviewer put it at about 3,000 words before my fixes, inside the 2,700–6,750 range for 30 minutes.\n\n**Lesson:** `lessons/0001-probuilder-edit-modes-and-walls.html`\n- **Modes:** Vertex, Edge and Face modes, switched with `G`.\n- **Extrude and inset:** pulling a face out to add volume, and shrinking a face within its own plane.\n- **Doorway:** a hole is a deleted face (`Backspace`). You then close the sides of the opening and weld the vertices that meet.\n- **Selecting:** loop and ring selection, so you can grab a whole rim in one action.\n- **Joining walls:** Merge Faces works inside one mesh, while Merge Objects joins separate objects. Together with Weld Vertices, that gets you an L-shaped corner.\n\nIt follows your preferences: goal first, analogies from programming and games, and a check after each idea. Your practice tasks are typed-attempt boxes that don't show the solution until you've written something.\n\nOne review pass found five problems, and I fixed them. The main fixes:\n- Weld Vertices and Bridge Edges are now explained before the doorway section.\n- The lesson now says why a deleted face leaves a see-through hole.\n- It now says what merging objects does: you get one mesh with one pivot.\n- I added an L-corner exercise.\n\nI did not add snapping, because I couldn't confirm it in the docs I read. The doorway section is still dense. Both are recorded in `review-records/0001-lesson.md`.\n\nI only confirmed these shortcuts in Unity's docs: `G`, `Ctrl/Cmd+E`, `Backspace` and the Shift modifier. For the rest, the lesson sends you to Edit > Shortcuts.\n\n**Quiz:** quiz 0002 is ready, with its key in `keys/`. Say when you want to take it. I also created `RESOURCES.md` and updated `NOTES.md`.\n\nIf you'd like to go on, which would help most next: bevel and Connect Edges for cleaner corners, or a full room built from scratch? Ask me anything about the lesson in the meantime.",
+  "ttft_ms": 2264,
+  "type": "result",
+  "duration_ms": 20163,
+  "uuid": "42216f67-bd03-4a5f-b950-dacfac6f9b49",
+  "ttft_stream_ms": 1000,
+  "time_to_request_ms": 23,
+  "first_content_frame_ms": 1000,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

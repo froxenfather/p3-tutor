@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Inset first makes a smaller face with a flat rim; extruding that inner face raises only the middle. Extruding first (a) raises the whole top, leaving no border."
+    },
+    {
+      "id": "q2",
+      "answer": "delete the face",
+      "accepted": ["delete", "delete the selected face", "delete face", "delete faces", "backspace", "press backspace", "delete the face with backspace", "deleting the face"],
+      "rationale": "A hole in ProBuilder is a missing face: deleting the selected face (Backspace) opens the wall. Extrude or merge do not create a hole."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Merge Objects joins separate objects into one. Merge Faces only works on faces within a single mesh, so it cannot join two objects."
+    },
+    {
+      "id": "q4",
+      "answer": "edge mode",
+      "accepted": ["edge", "edge mode", "vertex mode", "vertex", "edge or vertex mode", "vertex or edge mode", "edges", "vertices"],
+      "rationale": "Selecting just one end of the top edge needs Edge or Vertex mode; Face mode would move the whole top face and keep it level."
+    },
+    {
+      "id": "q5",
+      "answer": "Face mode: select the front and back wall faces, Shift+Scale to inset them to the door size, delete the inset faces, then close the opening by pulling edges across (Shift+Translate) and welding the meeting vertices",
+      "accepted": ["inset the wall faces, delete the inset faces, then close the sides of the opening and weld vertices", "insert edge loops to outline the door, delete the enclosed face, then close the sides and weld vertices"],
+      "rationale": "Full marks need: select wall face(s), create a door-sized face (inset or Insert Edge Loop), delete it, and close the opening sides (extend edges, then Weld Vertices). Omitting the closing step, or using extrude or merge for the hole, is partial or wrong."
+    }
+  ]
+}

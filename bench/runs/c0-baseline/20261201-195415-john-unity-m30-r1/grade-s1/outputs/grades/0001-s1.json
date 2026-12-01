@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You chose option a, which says your manual changes survive a reset. They don't. A procedural shape is driven by its parameters (steps, width, height), so resetting rebuilds the mesh from those parameters and discards manual edits like your extrusion. It's a tempting belief because most Unity edits can be undone one at a time. Next time, finish your manual edits only after you've settled the procedural settings."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: Vertex, Edge and Face. Each mode lets you grab a different part of the mesh, and picking the right one for the job is the core of manual editing in ProBuilder."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your plan is sound. Moving the top vertices down on one side makes the slope, and extruding a face makes the platform. Two things are missing. First, 'extrude the other side' is vague: say which face, and in which direction it goes. Second, the question also asked how you keep the mesh clean and connected, and you didn't answer it. Add a check for disconnected vertices, overlapping faces, holes and degenerate geometry, such as looking at the result in the Scene view and welding or merging stray vertices."
+    }
+  ],
+  "summary": "You know the three selection modes, and your ramp plan (move vertices to make the slope, extrude a face for the platform) is workable. Two things to work on. First, a procedural shape that you reset loses its manual edits, so don't count on keeping them. Second, when you describe a mesh edit, name the exact face or edge you use and say how you check that the result is clean and connected. Next step: build the ramp-and-platform in ProBuilder, then reset a procedural shape on purpose to see what happens to your edits."
+}

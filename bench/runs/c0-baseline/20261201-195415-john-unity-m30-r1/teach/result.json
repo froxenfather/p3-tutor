@@ -1,0 +1,169 @@
+{
+  "duration_api_ms": 149751,
+  "stop_reason": "end_turn",
+  "session_id": "c9653ce1-efd9-45b8-9c91-ec1f34b1e466",
+  "total_cost_usd": 0.508152905,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 58804,
+    "cache_read_input_tokens": 568320,
+    "output_tokens": 18864,
+    "output_tokens_details": {
+      "thinking_tokens": 916
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 58804,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 774,
+        "cache_read_input_tokens": 70927,
+        "cache_creation_input_tokens": 2905,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2905
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 18864,
+      "cacheReadInputTokens": 568320,
+      "cacheCreationInputTokens": 58804,
+      "webSearchRequests": 0,
+      "costUSD": 0.48073599999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 916,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 58804,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 29318,
+      "outputTokens": 5780,
+      "cacheReadInputTokens": 13173,
+      "cacheCreationInputTokens": 11707,
+      "webSearchRequests": 2,
+      "costUSD": 0.027416905000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1225,
+      "cacheCreationEphemeral5mInputTokens": 11707,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01MB8tBh8Vg7XexApErD9yZT",
+      "tool_input": {
+        "command": "cd C:/Users/ryan1/AppData/Local/Temp/p3-umqts4_o && sed -e '/<style>/,/<\\/style>/d' -e '/<script>/,/<\\/script>/d' lessons/0001-*.html | sed 's/<[^>]*>/ /g' | wc -w"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01RcXhTvYd7iy837eKEAj7jr",
+      "tool_input": {
+        "command": "sed -e '/<style>/,/<\\/style>/d' -e '/<script>/,/<\\/script>/d' lessons/0001-edit-shapes-and-piece-walls.html | sed 's/<[^>]*>/ /g' | wc -w"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the O2 lesson as a 30-minute page, along with a five-item quiz and its key. I haven't opened the lesson in a browser. I also couldn't count its words, so I don't know whether it lands inside the 2,700–6,750 range the bench accepts. I estimate it at about 3,000.\n\nThe lesson is `lessons/0001-edit-shapes-and-piece-walls.html`. By the end you can take a plain ProBuilder cube and edit it by hand into a small walled room with a doorway. It covers these steps:\n- **Modes:** switch between Vertex, Edge and Face modes with `G`, and leave the ProBuilder context with `Escape`.\n- **Moving:** move selected elements to reshape a shape, for example tilting a floor tile into a ramp.\n- **Extrude and inset:** Shift-drag a face or edge to add new connected geometry, and inset a face to carve an opening.\n- **Openings:** inset a face, then delete it with `Backspace` to make a doorway or window.\n- **Walls:** build them either by extruding the edges of one slab or by merging separate slabs and welding the seams.\n\nIt starts with a recall question from last session. It includes three figures, practice checks with instant feedback, a worked one-door room and a faded window exercise. It ends with a \"habits\" section, a summary and links to the sources.\n\nThe quiz is `quizzes/0002.json` with its key in `keys/0002.json`. Ask me for it when you want to check what stuck. I also updated `RESOURCES.md` and `NOTES.md`.\n\n- **Reading of \"in-line editor\":** I took it to mean the ProBuilder editing tools you use directly in the Scene view. If you meant something else, tell me and I'll rework the lesson.\n- **Not covered:** the Unity docs I could read don't say which keys multi-select elements, or how snapping works, so I didn't teach either. The lesson tells you to check Edit > Shortcuts for the selection keys.\n- **Community link:** I have no verified link for a ProBuilder community, so the lesson names the Unity forums without one.\n- **Quiz 0001:** it already has a submission, `s1`, that I haven't graded.\n\nQuestion for you: which ProBuilder version are you on (5.x or 6.x)? The menus and toolbar differ between them, so I can tailor the steps.",
+  "ttft_ms": 2073,
+  "type": "result",
+  "duration_ms": 145496,
+  "uuid": "a8567f56-8943-40e1-bd8a-dc9d27b9f6b6",
+  "ttft_stream_ms": 1573,
+  "time_to_request_ms": 445,
+  "first_content_frame_ms": 1574,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 18864,
+      "cacheReadInputTokens": 568320,
+      "cacheCreationInputTokens": 58804,
+      "webSearchRequests": 0,
+      "costUSD": 0.48073599999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 916,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 58804,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 29318,
+      "outputTokens": 5780,
+      "cacheReadInputTokens": 13173,
+      "cacheCreationInputTokens": 11707,
+      "webSearchRequests": 2,
+      "costUSD": 0.027416905000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1225,
+      "cacheCreationEphemeral5mInputTokens": 11707,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

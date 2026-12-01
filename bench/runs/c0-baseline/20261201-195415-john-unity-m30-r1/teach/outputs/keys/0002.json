@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Escape returns from the ProBuilder context to the GameObject context. G only cycles edit modes within the ProBuilder context."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Shift plus a transform extrudes the face, creating new side faces that join it to the original. Without Shift the face would just move and stretch the existing sides."
+    },
+    {
+      "id": "q3",
+      "answer": "delete the inset face",
+      "accepted": ["delete it", "delete the face", "press backspace", "backspace", "delete", "delete the inset"],
+      "rationale": "Deleting the inset face (Backspace) removes the surface and leaves an opening. Extruding it instead would make a protruding box."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Separate objects only look aligned; until merged and welded they share no vertices, so a seam stays visible."
+    },
+    {
+      "id": "q5",
+      "answer": "In Edge mode, select each outer edge and Shift-drag it upward to extrude a wall.",
+      "accepted": ["edge mode, extrude each edge upward", "use edge mode and shift drag each edge up", "extrude each outer edge up in edge mode"],
+      "rationale": "Extruding an edge with Shift-drag creates a new face attached to the floor, so the walls stay connected in one mesh."
+    }
+  ]
+}

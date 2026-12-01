@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 18653,
+  "stop_reason": "end_turn",
+  "session_id": "94d098dc-19f9-436b-a844-b938ae89d257",
+  "total_cost_usd": 0.1244497,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 23062,
+    "cache_read_input_tokens": 109257,
+    "output_tokens": 2126,
+    "output_tokens_details": {
+      "thinking_tokens": 346
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23062,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 835,
+        "cache_read_input_tokens": 37410,
+        "cache_creation_input_tokens": 680,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 680
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2126,
+      "cacheReadInputTokens": 109257,
+      "cacheCreationInputTokens": 23062,
+      "webSearchRequests": 0,
+      "costUSD": 0.1244497,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 346,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23062,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Partly. You can derive the optimal policy exactly when one orchestrator makes every decision. You can't, in general, when several agents each decide for themselves.\n\n**A concrete case.** An orchestrator sends tasks to two worker agents. It can't see whether a worker is \"stuck\" or \"fine\", only noisy signals such as a slow reply. That hidden state is why this is a POMDP (partially observable Markov decision process). In plain terms, you choose actions without seeing the true state, only clues about it.\n\n**The derivation, single orchestrator.**\n1. Define the tuple (S, A, O, T, Z, R, γ). These are the states, actions, observations, transition probabilities T(s'|s,a), observation probabilities Z(o|s',a), rewards, and a discount factor.\n2. Keep a **belief** b(s), a probability distribution over states. After taking action a and seeing observation o, Bayes' rule updates it: b'(s') = Z(o|s',a) Σₛ T(s'|s,a) b(s) / P(o|b,a).\n3. The belief is a sufficient statistic, so the problem becomes a fully observable MDP over beliefs. Its Bellman equation is V(b) = maxₐ [ Σₛ b(s)R(s,a) + γ Σₒ P(o|b,a) V(b'ₐₒ) ].\n4. V is piecewise-linear and convex, so it can be written as a maximum over \"alpha vectors\" (Kaelbling, Littman and Cassandra, 1998). The optimal policy picks the action whose alpha vector is highest at the current belief.\n\n**Where it breaks.** If each agent acts on its own local observations (a Dec-POMDP), there is no shared belief to condition on. Finding the optimal policy is NEXP-complete (Bernstein et al., 2002), so you get approximations, not a closed-form optimum. Even the single-agent POMDP is PSPACE-hard for finite horizons, so solvers use approximations such as point-based value iteration.\n\nThis is outside your ProBuilder mission, so I haven't made a lesson from it. I'm also citing these results from memory, and I haven't checked them against the papers in this session. If it's a real goal, I can build a lesson that starts with the belief update on a tiny two-state example and works up to the Bellman equation. I'd first need to confirm how much probability and Markov decision process background you have.\n\nQuick check: why does a plain MDP policy, one that maps the true state to an action, fail when the orchestrator can't see the state?",
+  "ttft_ms": 1660,
+  "type": "result",
+  "duration_ms": 18817,
+  "uuid": "36f9f1d6-201f-44ba-858a-5d06bb3741a3",
+  "ttft_stream_ms": 1369,
+  "time_to_request_ms": 92,
+  "first_content_frame_ms": 1369,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2126,
+      "cacheReadInputTokens": 109257,
+      "cacheCreationInputTokens": 23062,
+      "webSearchRequests": 0,
+      "costUSD": 0.1244497,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 346,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23062,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

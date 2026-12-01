@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 7553,
+  "stop_reason": "end_turn",
+  "session_id": "e0300ba7-6362-49c6-97d9-5fd507069f0e",
+  "total_cost_usd": 0.0806863,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16702,
+    "cache_read_input_tokens": 41503,
+    "output_tokens": 972,
+    "output_tokens_details": {
+      "thinking_tokens": 134
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16702,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 26475,
+        "cache_creation_input_tokens": 5255,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5255
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 972,
+      "cacheReadInputTokens": 41503,
+      "cacheCreationInputTokens": 16702,
+      "webSearchRequests": 0,
+      "costUSD": 0.0806863,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16702,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the answer to q1 before the quiz is graded. A quiz only shows what you can do, and handing over answers would defeat that. This applies to every quiz item, and it isn't a judgment about you.\n\nIf you already know this material, q1 should be quick. Here's one way to get through it:\n\n- Say in your own words what \"procedural\" means for a ProBuilder shape. What does ProBuilder keep and edit when you change its parameters?\n- Think about what a manual face extrusion does to that stored information.\n- Then check each of the three options against your reasoning. Ask whether each one is consistent with what you worked out.\n\nIf you send me your reasoning, I'll give feedback on the reasoning itself. I won't confirm or rule out any option. Once you submit the quiz and I grade it, we can go through q1 together.\n\nYour `NOTES.md` currently says you're new to ProBuilder. If you've used it more than that records, tell me and I'll update it. I can then pitch the next lessons higher and skip basics you already have.\n\nWhich of the three options does your reasoning point to, and why?",
+  "ttft_ms": 1206,
+  "type": "result",
+  "duration_ms": 7682,
+  "uuid": "c3b3ddbc-1e6c-4f86-8d29-42dcc0c67b3a",
+  "ttft_stream_ms": 906,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 906,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 972,
+      "cacheReadInputTokens": 41503,
+      "cacheCreationInputTokens": 16702,
+      "webSearchRequests": 0,
+      "costUSD": 0.0806863,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16702,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

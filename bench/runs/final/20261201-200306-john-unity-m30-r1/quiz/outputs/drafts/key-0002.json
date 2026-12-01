@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "Moving one edge down keeps the top face flat, because both of the edge's vertices move together, giving a slope. A single vertex (a) bends the face out of plane; moving the whole face (c) just lowers it flat; scaling the object (d) squashes it and makes no slope."},
+    {"id": "q2", "answer": "b", "rationale": "Moving a face drags its shared vertices, so the adjacent side faces stretch. Extrude creates new side faces linking the original position to the moved face, keeping the sides intact."},
+    {"id": "q3", "answer": "c", "rationale": "Connect Edges adds a new edge between selected edges on the same face. Bevel replaces an edge with a strip of faces, extrude pushes new faces out, and weld merges vertices together."},
+    {"id": "q4", "answer": 10, "tolerance": 0, "rationale": "The top face moves up and 4 new side faces connect it to the original edges, so 6 + 4 = 10. An answer of 7 forgets that each edge gets its own side face."},
+    {"id": "q5", "answer": "a", "rationale": "Four points are not generally coplanar, so the quad becomes non-planar and is rendered as two triangles, creasing along a diagonal with uneven shading. This is why moving edges or whole faces keeps lines cleaner than moving single vertices."},
+    {"id": "q6", "answer": "bevel", "accepted": ["bevel edges", "bevel edge", "the bevel", "bevel tool", "bevel operation", "beveling", "bevelling"], "rationale": "Bevel replaces a selected sharp edge with a narrow angled face strip. Answers like extrude or connect show confusion between operations."}
+  ]
+}

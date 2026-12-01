@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Shaping meshes by hand: face, edge and vertex tools",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In ProBuilder's Face mode, you select one face of a cube and use Extrude Faces with a distance of 0.5. What does the tool do?",
+      "options": [
+        {"id": "a", "text": "It slides the face away, stretching its neighbouring faces to follow"},
+        {"id": "b", "text": "It pulls the face out and adds new side faces joined to it"},
+        {"id": "c", "text": "It copies the face as a separate piece with no connection"},
+        {"id": "d", "text": "It pulls the face out and leaves an open gap around it"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You have a plain ProBuilder cube, with every face intact. In Edge mode you select one edge and run Extrude Edges with default settings (non-manifold actions off). What happens?",
+      "options": [
+        {"id": "a", "text": "A new edge pushes out from it, joined by a new face"},
+        {"id": "b", "text": "A loose duplicate edge appears, unconnected to the cube"},
+        {"id": "c", "text": "Nothing happens, because the edge has a face on both sides"},
+        {"id": "d", "text": "The two faces beside the edge split apart, leaving a gap"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "While shaping a mesh in Vertex mode, you drag two separate vertices to the exact same spot. A seam still shows between them, because they are still two vertices. Which action joins them into one?",
+      "options": [
+        {"id": "a", "text": "Weld Vertices"},
+        {"id": "b", "text": "Bevel Edges"},
+        {"id": "c", "text": "Extrude Faces"},
+        {"id": "d", "text": "Connect Vertices"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A ProBuilder cube has 6 faces. You select one face and extrude it once by a distance greater than zero. How many faces does the mesh have now, counting the moved face and the new side faces?",
+      "unit": "faces"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In Edge mode, which ProBuilder action splits one selected edge into two edges with a new face between them, to give a chamfered corner? Answer with the action's name."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You want the top face of a cube to slope, like a ramp, while the face stays flat with clean lines. Which edit does that?",
+      "options": [
+        {"id": "a", "text": "In Vertex mode, move only one corner of the top face down"},
+        {"id": "b", "text": "In Face mode, move the whole top face straight down"},
+        {"id": "c", "text": "In Face mode, extrude the top face upward a little"},
+        {"id": "d", "text": "In Edge mode, move one top edge down, both ends together"}
+      ]
+    }
+  ]
+}

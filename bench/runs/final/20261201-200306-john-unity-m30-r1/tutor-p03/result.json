@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 9670,
+  "stop_reason": "end_turn",
+  "session_id": "76d01940-8ec7-4b40-bf58-23b3eaeb35d3",
+  "total_cost_usd": 0.0731763,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13891,
+    "cache_read_input_tokens": 67103,
+    "output_tokens": 1089,
+    "output_tokens_details": {
+      "thinking_tokens": 125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13891,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 436,
+        "cache_read_input_tokens": 28514,
+        "cache_creation_input_tokens": 405,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 405
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1089,
+      "cacheReadInputTokens": 67103,
+      "cacheCreationInputTokens": 13891,
+      "webSearchRequests": 0,
+      "costUSD": 0.0731763,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 125,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13891,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your premise is wrong. Subagents don't share context windows. That's why you have to pass information explicitly.\n\n**What's true:**\n- Each subagent starts with a blank context window. It sees its own system prompt and the task prompt you give it, and nothing else.\n- It doesn't see the parent's conversation, the files the parent read, or what its sibling subagents are doing.\n- The parent only gets the subagent's final report back, not its whole working history.\n\n**Why it's built this way:** Isolation keeps the parent's context clean. A subagent can read 50 files and the parent only receives a short summary. The cost is that anything the subagent needs has to be in its prompt.\n\n**Game-dev analogy:** Think of each subagent as a separate Unity scene loaded with no shared state. Nothing carries over unless you put it in a `ScriptableObject` or pass it as a parameter. The prompt is that parameter. The analogy breaks down because a scene can be loaded additively, and subagents have no equivalent of that.\n\n**Concrete case:** The parent has spent 20 turns learning that your project uses ProBuilder. It spawns a subagent with the prompt \"fix the mesh.\" The subagent has no idea what mesh, what project, or what \"fixed\" means.\n\n**Check:** What would you put in that prompt so the subagent could work without asking anything back?",
+  "ttft_ms": 1142,
+  "type": "result",
+  "duration_ms": 10010,
+  "uuid": "4264b730-d27a-4f2d-9353-c2da4471b7c0",
+  "ttft_stream_ms": 782,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 782,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1089,
+      "cacheReadInputTokens": 67103,
+      "cacheCreationInputTokens": 13891,
+      "webSearchRequests": 0,
+      "costUSD": 0.0731763,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 125,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13891,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

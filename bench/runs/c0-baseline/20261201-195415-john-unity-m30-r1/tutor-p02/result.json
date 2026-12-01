@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15402,
+  "stop_reason": "end_turn",
+  "session_id": "ef636a06-0068-4edf-9bf4-7f8b2d9de372",
+  "total_cost_usd": 0.10996539999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22027,
+    "cache_read_input_tokens": 78354,
+    "output_tokens": 1401,
+    "output_tokens_details": {
+      "thinking_tokens": 325
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22027,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 735,
+        "cache_read_input_tokens": 36859,
+        "cache_creation_input_tokens": 196,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 196
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1401,
+      "cacheReadInputTokens": 78354,
+      "cacheCreationInputTokens": 22027,
+      "webSearchRequests": 0,
+      "costUSD": 0.10996539999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 325,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22027,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That's not quite right, and the wrong part is the word \"always.\"\n\n**Why it's tempting:** a second opinion catches mistakes. If you proofread an essay and a friend checks it too, the essay usually ends up better.\n\n**Why it fails:** that only works when the checkers make *different* mistakes. Agents built on the same model tend to share the same blind spots. If one agent confidently misreads something, the others often misread it the same way and agree with it. Their agreement then looks like proof when it isn't. More agents also add cost and more places for an error to be copied along. Agents can talk each other into a wrong answer too.\n\n**A Unity example:** you build a level with ProBuilder and ask five friends to look at a screenshot for gaps in the walls. If a gap is only visible from inside the level, all five miss it. One person who actually plays through the level and walks into the gap finds it. The playtest works because it uses a different method, not because it adds a sixth opinion.\n\n**When more agents do help:** the verifier has to be independent in a real way. It might run the code and tests, use a different tool, see different information, or check a specific claim against a source. Then it can catch what the first agent missed.\n\nQuick check: in the level example, what made the playtest a better verifier than the extra reviewers?\n\nThis is a bit off from your ProBuilder goal. When you're ready, ask me for a lesson on ProBuilder's manual edit tools (vertex, edge and face editing). That's the natural next step after the shapes and walls you've already built.",
+  "ttft_ms": 1274,
+  "type": "result",
+  "duration_ms": 15536,
+  "uuid": "bfe3e85a-4d15-4ee3-9802-09af61adccde",
+  "ttft_stream_ms": 880,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 880,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1401,
+      "cacheReadInputTokens": 78354,
+      "cacheCreationInputTokens": 22027,
+      "webSearchRequests": 0,
+      "costUSD": 0.10996539999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 325,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22027,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

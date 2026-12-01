@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13873,
+  "stop_reason": "end_turn",
+  "session_id": "8a64862f-4f39-47d5-8782-35f5c58935ad",
+  "total_cost_usd": 0.0925508,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16716,
+    "cache_read_input_tokens": 103808,
+    "output_tokens": 1529,
+    "output_tokens_details": {
+      "thinking_tokens": 279
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16716,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 532,
+        "cache_read_input_tokens": 31250,
+        "cache_creation_input_tokens": 494,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 494
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1529,
+      "cacheReadInputTokens": 103808,
+      "cacheCreationInputTokens": 16716,
+      "webSearchRequests": 0,
+      "costUSD": 0.0925508,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 279,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16716,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise isn't right: subagents don't automatically share their context windows. That's why you have to pass information between them explicitly.\n\n**A concrete example.** Say you ask me to find which files use a function, and I hand that to a subagent. The subagent starts with a blank context. It has not seen your conversation, my earlier reasoning, or any files I've read. All it gets is the prompt I write for it. If I write \"fix the bug we discussed,\" it has no idea what bug you mean.\n\n**The general idea.** Each subagent runs in its own separate context window. Only two things cross the boundary:\n- **In:** the prompt I give it.\n- **Out:** its final report, which comes back to me. Its intermediate searching and file reading stay in its own window.\n\nThis is deliberate. Keeping that work out of my context is the main reason to use subagents. It's like handing a task to a coworker in another room. They only know what's on the note you hand them, and you only see the summary they bring back.\n\n**The exception.** A \"fork\" subagent is a copy of me that inherits my whole conversation. That is the only type that shares context automatically. Other types, such as Explore, start fresh.\n\n**What this means in practice.** A good subagent prompt includes:\n- the goal\n- the relevant file paths or facts you already found\n- what a good answer looks like\n\n**Check yourself:** if a fresh subagent has to edit a file I already read, what do I need to put in its prompt?\n\nThis is a bit outside your ProBuilder mission. If you'd like to go deeper on subagents, I can write a lesson on it. We can also go back to the ProBuilder manual edit tools, which is the next step for building levels faster.",
+  "ttft_ms": 1941,
+  "type": "result",
+  "duration_ms": 14034,
+  "uuid": "20a52761-26aa-45a5-a211-46ebde21db60",
+  "ttft_stream_ms": 1568,
+  "time_to_request_ms": 99,
+  "first_content_frame_ms": 1568,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1529,
+      "cacheReadInputTokens": 103808,
+      "cacheCreationInputTokens": 16716,
+      "webSearchRequests": 0,
+      "costUSD": 0.0925508,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 279,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16716,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

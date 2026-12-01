@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 102475,
+  "stop_reason": "end_turn",
+  "session_id": "8852231d-b6f2-4eda-bef3-9133e9840784",
+  "total_cost_usd": 0.3241951,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5312,
+    "cache_read_input_tokens": 87280,
+    "output_tokens": 3376,
+    "output_tokens_details": {
+      "thinking_tokens": 710
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5312,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 240,
+        "cache_read_input_tokens": 44587,
+        "cache_creation_input_tokens": 3418,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3418
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 14269,
+      "cacheReadInputTokens": 293391,
+      "cacheCreationInputTokens": 41061,
+      "webSearchRequests": 0,
+      "costUSD": 0.3241951,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4891,
+      "cacheCreationEphemeral5mInputTokens": 8084,
+      "cacheCreationEphemeral1hInputTokens": 32977,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx54oo6u-c753c10b"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 on O3 is ready: six questions on editing ProBuilder shapes with the face, edge and vertex tools to keep clean geometry. It's saved as `quizzes/0002.json`, with its key and a short review record alongside.\n\nIt's ahead of the lessons, because no lesson on O3 exists yet. It checks the objective directly, at a beginner level. The quiz-reviewer found problems and I fixed most of them.\n\nTwo reviewer suggestions I left alone. The key has no `distractors` maps, because I couldn't check existing misconception ids without reading old keys, so the rationales describe the common errors instead. The quiz also skips edge loops and deleting faces to fill holes, to stay at six questions.",
+  "ttft_ms": 6447,
+  "type": "result",
+  "duration_ms": 20497,
+  "uuid": "c11bc165-99e9-4f06-9114-609731e2b076",
+  "ttft_stream_ms": 654,
+  "time_to_request_ms": 23,
+  "first_content_frame_ms": 654,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

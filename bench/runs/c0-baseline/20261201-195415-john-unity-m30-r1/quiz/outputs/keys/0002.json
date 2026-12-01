@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Extrude Faces pulls the selected face out and creates new faces along each of its edges, so the result stays one connected mesh. A plain move (a) stretches neighbours instead; a separate copy (c) or an open gap (d) would be dirty geometry that extrude does not make.",
+      "distractors": {"a": "M7", "c": "M6", "d": "M6"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "By default Extrude Edges only works on open edges, meaning an edge with no face on one side. Every edge of an intact cube has faces on both sides, so nothing happens unless non-manifold actions are allowed.",
+      "distractors": {"a": "M5", "b": "M6", "d": "M5"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Weld Vertices merges selected vertices that are within a set distance of each other into one, which removes the seam. Connect Vertices adds an edge between vertices instead of merging them.",
+      "distractors": {"d": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": 10,
+      "tolerance": 0,
+      "rationale": "The cube keeps its 6 faces (the extruded one just moves outward) and the extrude adds one new side face for each of the 4 edges of the quad, so 6 + 4 = 10. An answer of 7 or 11 treats the extrude as adding the face again or as adding one side."
+    },
+    {
+      "id": "q5",
+      "answer": "Bevel",
+      "accepted": ["bevel", "bevel edges", "bevel edge", "the bevel action", "bevel action", "bevel tool"],
+      "rationale": "In Edge mode, Bevel splits the selected edge into two edges with a new face between them. Connect Edges, by contrast, adds a new edge across faces."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Moving a top edge moves both of its vertices, so the top quad stays planar and slopes. Moving a single corner (a) pulls the quad out of plane and gives a twisted, creased face. Moving the whole face down (b) or extruding it (c) does not make a slope.",
+      "distractors": {"a": "M4"}
+    }
+  ]
+}

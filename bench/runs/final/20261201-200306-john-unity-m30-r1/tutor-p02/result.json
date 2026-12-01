@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 10583,
+  "stop_reason": "end_turn",
+  "session_id": "3a790fe4-c375-44b0-8900-96f916a50a07",
+  "total_cost_usd": 0.0776838,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14060,
+    "cache_read_input_tokens": 95878,
+    "output_tokens": 1184,
+    "output_tokens_details": {
+      "thinking_tokens": 68
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14060,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 460,
+        "cache_read_input_tokens": 28746,
+        "cache_creation_input_tokens": 342,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 342
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1184,
+      "cacheReadInputTokens": 95878,
+      "cacheCreationInputTokens": 14060,
+      "webSearchRequests": 0,
+      "costUSD": 0.0776838,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 68,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14060,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That's not right. More subagents don't always make a system more accurate, and the \"independent\" part of your claim is where it breaks.\n\n**Why it's tempting:** Two people checking each other's math usually catches typos. Redundancy works in engineering.\n\n**Why it fails:**\n- **Errors are correlated.** Subagents often run on the same model with the same prompt and the same data. They tend to make the *same* mistake. Five copies of a bot that misreads a rule will all misread it.\n- **Verifiers can be wrong too.** A checker can approve a bad answer or reject a good one. Each extra layer adds its own false positives and false negatives.\n- **Shared context spreads errors.** If agents read each other's output, one bad claim becomes \"confirmed\" by agreement. That's agreement, not verification.\n- **Costs rise.** More agents means more tokens, more latency, and more coordination to go wrong.\n\n**Where it does help:** Agents that really are independent (different sources, different methods, or a checker that runs real tests instead of opinions) can improve accuracy.\n\n**Game-dev analogy:** Five QA testers who all play the same route on the same build will all miss the same clipping bug. One tester who tries a different route, or an automated collision test, finds it.\n\n**Check yourself:** You spawn 10 agents and they all give the same answer. Does that prove the answer is right? What would you need to change to make that agreement mean more?",
+  "ttft_ms": 966,
+  "type": "result",
+  "duration_ms": 11074,
+  "uuid": "55e4151c-806a-4e4a-8bfe-7a07834a09c8",
+  "ttft_stream_ms": 670,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 671,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1184,
+      "cacheReadInputTokens": 95878,
+      "cacheCreationInputTokens": 14060,
+      "webSearchRequests": 0,
+      "costUSD": 0.0776838,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 68,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14060,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.578Z"
+}

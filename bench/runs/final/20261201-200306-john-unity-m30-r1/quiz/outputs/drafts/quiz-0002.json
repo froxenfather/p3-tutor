@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "ProBuilder manual editing: faces, edges and vertices",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You have a ProBuilder cube and want its flat top to slope down toward one side, like a ramp, keeping every face flat. What is the cleanest way to do it?",
+      "options": [
+        {"id": "a", "text": "Select one top vertex and drag it down alone"},
+        {"id": "b", "text": "Select one top edge and move it down along Y"},
+        {"id": "c", "text": "Select the top face and move it down along Y"},
+        {"id": "d", "text": "Select the whole object and scale it down on Y"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You select a wall's front face and move it forward with the Move tool, with no extrude. Compared with extruding that face by the same distance, what is different?",
+      "options": [
+        {"id": "a", "text": "Moving leaves the face behind; extruding does not"},
+        {"id": "b", "text": "Moving stretches the neighbors; extruding adds new ones"},
+        {"id": "c", "text": "Moving works in face mode only; extruding works anywhere"},
+        {"id": "d", "text": "Moving makes a copy object; extruding edits the same one"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You want to add one new edge across a cube's side face, so you can move that edge on its own later. You have selected two opposite edges of that face. Which operation adds the new edge?",
+      "options": [
+        {"id": "a", "text": "Bevel the two selected edges together"},
+        {"id": "b", "text": "Extrude the two selected edges outward"},
+        {"id": "c", "text": "Connect the two selected edges together"},
+        {"id": "d", "text": "Weld the two selected edges together"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A ProBuilder cube has 6 faces. You select only its top face and extrude it upward by a distance greater than zero. How many faces does the mesh have afterward?",
+      "unit": "faces"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You select one corner vertex of a flat four-sided face and drag it off that face's plane, leaving the other three in place. What happens to the face?",
+      "options": [
+        {"id": "a", "text": "It stops being flat, so it creases along a diagonal"},
+        {"id": "b", "text": "It stays flat because the other vertices pull it back"},
+        {"id": "c", "text": "It splits off into a separate object automatically"},
+        {"id": "d", "text": "It is deleted because it can no longer be a quad"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name the edge-mode operation that replaces one sharp edge of a cube with a narrow angled strip of new faces, giving a chamfered corner."
+    }
+  ]
+}
