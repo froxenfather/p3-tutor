@@ -45,7 +45,9 @@ The quiz review loop earned its additional cost, while the teach review loop did
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+Hell no.
+The facts stayed at .83 and we STILL havent fixed the judgement from F3.4
+Furthermore it cost more and at its best was barely better at all
 
 ---
 
