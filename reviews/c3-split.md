@@ -54,9 +54,10 @@ Pissed the facts correct is stuck at .83. The new token cost is basically useles
 - Files: tutor/.claude/agents/lesson-researcher.md, tutor/.claude/agents/lesson-planner.md, tutor/.claude/agents/lesson-writer.md, tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/tutor/SKILL.md
 - Why: Your thoughts said the added token cost bought little beyond length, so handoffs are shorter, the researcher and writer read less, and the teach skill no longer rereads the lesson.
 
+
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261201-001920-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -66,32 +67,88 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+Factual correctness remains at 0.83, with F3.4 still
+missing. Splitting the teach job did not resolve the
+coverage issues from the previous configurations.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+The teaching structure remains decent, but the lesson
+is dense. I do not see enough improvement in the
+learning experience to justify splitting the teach job.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+The lesson still leaves out important details despite
+having additional specialized subagents. The same
+coverage issues persist.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+I found the split architecture largely unnecessary.
+The additional complexity does not appear to provide
+a meaningful improvement in lesson quality.
 
 ### Compared with the previous step
 
-TODO
+| Metric | c2-review | c3-split |
+|---|---|---|
+| Total tokens | 4.04M | 3.11M |
+| Teach tokens | 2.27M | 1.32M |
+| Total runtime (min) | 16.2 | 12.6 |
+| Facts correct | 0.83 | 0.83 |
+| Length ratio | 0.99 | 0.89 |
+| Tutor behavior met | 0.50 | 0.83 |
+| Quiz key agreement | 1.00 | 1.00 |
+| Grade verdict agreement | 1.00 | 1.00 |
+
+Although total cost decreased by approximately 23% compared
+with c2-review, this comparison does not account for the
+optimized single-writer loop introduced after that run.
+
+| Teach metric | c2 optimized | c3-split full run |
+|---|---|---|
+| Tokens | 1.06M | 1.32M |
+| Facts correct | 0.83 | 0.83 |
+| Length ratio | 0.85 | 0.89 |
+
+Compared with the optimized single-writer approach,
+splitting the teach job increased token consumption
+by approximately 25% without improving factual correctness.
+
+The two earlier c3 teach-only tests also consumed
+1.53M and 1.73M tokens, showing considerable variation
+between runs.
+
+While tutor behavior improved, I cannot attribute this
+improvement specifically to splitting the teach job.
+
+Overall, I do not think splitting the teach job earned
+its additional cost. The architecture became more
+complicated without a meaningful improvement in the
+lesson itself.
 
 ### What the next step should fix
 
-TODO
+- Reduce unnecessary subagent calls and complexity.
+- Return to a more efficient lesson generation process.
+- Improve factual coverage and lesson completeness.
+- Preserve the improvements in tutor behavior.
+- Make lessons less dense without sacrificing important
+  information.
+- Keep components that demonstrate meaningful improvements
+  rather than adding complexity for its own sake.
+
+For the final configuration, I want to prioritize
+efficiency and actual learning quality over architectural
+complexity. More agents do not necessarily make a
+better tutor, and these results suggest that splitting
+the teach job has not been worth the additional cost.
