@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { margin: 0 auto; max-width: 44rem; padding: 1.5rem 1rem; background: var(--bg); color: var(--text); font-family: Cambria, Georgia, serif; line-height: 1.45; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin: 1.2rem 0 0.3rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--rule); }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>. The model sees training plus this call's context. Your program does the keeping.</p>
+
+  <h2>Cost of one request</h2>
+  <p>For each call: input = everything sent. Add <em>all</em> calls' inputs and outputs, then multiply each total by its price.</p>
+
+  <h2>Managing context</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>Helps</th><th>Watch for</th></tr></thead>
+    <tbody>
+      <tr><td>Trim</td><td>Cost, speed, space</td><td>Early facts lost</td></tr>
+      <tr><td>Clear tool results</td><td>Cost, speed, space</td><td>May need to fetch again</td></tr>
+      <tr><td>Compact</td><td>Space; later calls cheaper</td><td>Extra call; lost detail; check break-even</td></tr>
+      <tr><td>Prompt caching</td><td>Cost and speed on repeated prefix</td><td>Frees no space; expires; write premium</td></tr>
+      <tr><td>Notes and records</td><td>Continuity across sessions</td><td>Stale, wrong or leaked data</td></tr>
+      <tr><td>Retrieval</td><td>Small context from large sources</td><td>Silent misses; re-index after edits</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Where does it live?</h2>
+  <ol>
+    <li>Model does not need it: program variable or storage.</li>
+    <li>Needed nearly every call: standing context, stable parts first.</li>
+    <li>Changes or is large: fetch when needed.</li>
+    <li>Must outlive the session: save, with owner and expiry.</li>
+  </ol>
+  <p>Safety and availability facts: official record, looked up fresh, enforced by code.</p>
+
+  <h2>Search</h2>
+  <p>Keyword (BM25): exact codes and part numbers. Meaning (embeddings): different wording. Hybrid: both, merged. Rerank: optional second pass.</p>
+</body>
+</html>

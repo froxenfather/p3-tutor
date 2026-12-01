@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+  body { margin: 0 auto; max-width: 44rem; padding: 1.5rem 1rem; background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.45; }
+  h2 { font-size: 1.1rem; margin: 1.2rem 0 0.3rem; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); padding: 0.35rem 0.5rem; }
+  a { color: var(--accent); }
+  @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } body { font-size: 10.5pt; padding: 0; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><strong>Rule:</strong> the model works from its training plus what is in this call's context. Anything else must be put there.</p>
+<h2>What fills the window</h2>
+<p>System prompt + tool definitions + messages + tool results and documents + the reply being written.<br>
+Room for new material = window &minus; everything claimed &minus; reply reserve.</p>
+<h2>Cost of one request</h2>
+<p>Input cost = (sum of <em>every call's</em> input tokens) &times; input price. Add output tokens &times; output price. Ignores caching.</p>
+<h2>Where information lives</h2>
+<table>
+<tr><th>Kind</th><th>Lasts</th><th>Reaches the model by</th></tr>
+<tr><td>Context</td><td>One call</td><td>It is the input</td></tr>
+<tr><td>History (short-term)</td><td>One session</td><td>Program re-sends it</td></tr>
+<tr><td>Notes or profile (long-term)</td><td>Across sessions</td><td>Program or tool loads it</td></tr>
+<tr><td>Manuals</td><td>Until replaced</td><td>Retrieval adds chunks</td></tr>
+</table>
+<h2>Shrinking history</h2>
+<table>
+<tr><th>Method</th><th>Does</th><th>Risk</th></tr>
+<tr><td>Trim</td><td>Drops old messages</td><td>Dropped facts are unseen</td></tr>
+<tr><td>Clear results</td><td>Swaps bulky output for a stub</td><td>May need to fetch again</td></tr>
+<tr><td>Compact</td><td>Summarizes, restarts</td><td>Summary omits a detail</td></tr>
+</table>
+<h2>Retrieval</h2>
+<p>Chunk &rarr; index &rarr; search &rarr; add top chunks &rarr; answer. Keyword search for exact codes; embeddings for paraphrases; hybrid for both. Label chunks with machine and section. Test that the right page is retrieved.</p>
+<h2>Deciding where something goes</h2>
+<p>Needed nearly every call: keep in context, short. Owned elsewhere or changes often: look it up. Large reference: retrieve. Needed later, no other owner: save a dated note. Otherwise: let it end.</p>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+</body>
+</html>

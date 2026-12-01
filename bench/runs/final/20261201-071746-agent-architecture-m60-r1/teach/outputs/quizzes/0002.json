@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one agent run, the first model call sends 1,500 input tokens. Each later call sends everything the call before it sent, plus 1,000 new tokens. Nothing is trimmed or cached. Over 6 model calls, how many input tokens are sent in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they are left-handed. On Tuesday, in a new session, the assistant has no idea. What is the most likely explanation?",
+      "options": [
+        {"id": "a", "text": "Today's context window was simply too small"},
+        {"id": "b", "text": "The program never saved and reloaded it"},
+        {"id": "c", "text": "The model has not trained overnight yet"},
+        {"id": "d", "text": "Prompt caching expired and erased the fact"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks, \"Why is smoke hanging around inside the machine?\" The relevant manual passage says only \"Weak extraction: inspect your exhaust filter.\" Which approach is most likely to find this passage?",
+      "options": [
+        {"id": "a", "text": "Exact keyword search on the student's words"},
+        {"id": "b", "text": "Reading only the manual's first few pages"},
+        {"id": "c", "text": "Embedding search that compares meaning of text"},
+        {"id": "d", "text": "Saved memories of this student's earlier visits"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A system prompt begins with the current time to the second, followed by 5,000 tokens of rules that never change. The service caches identical prompt prefixes. Which change most improves cache reuse?",
+      "options": [
+        {"id": "a", "text": "Move the changing time after the stable text"},
+        {"id": "b", "text": "Delete the stable rules and resend them later"},
+        {"id": "c", "text": "Use a model with a larger context window"},
+        {"id": "d", "text": "Summarize the stable rules afresh on every call"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "To save space, your program replaced an old manual excerpt in the history with a stub naming the manual and page. The student now asks about a detail from that page that appears nowhere else in the context. In one sentence, what should happen before the assistant answers?"
+    }
+  ]
+}

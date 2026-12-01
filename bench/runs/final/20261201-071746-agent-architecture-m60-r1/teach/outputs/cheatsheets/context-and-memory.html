@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--rule:#e4dfd4;--accent:#9a4517}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--rule:#36332e;--accent:#eaa77a}}
+body{background:var(--bg);color:var(--text);font-family:Cambria,Georgia,serif;line-height:1.45;max-width:44rem;margin:0 auto;padding:1.5rem 1rem}
+h1,h2{line-height:1.2}h2{font-size:1.15rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:.35rem}
+a{color:var(--accent)}
+@media print{:root{--bg:#fff;--text:#000;--accent:#000}}
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p>Full lesson: <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Rule zero: apart from training, the model uses only what is in this call's context window.</p>
+<h2>Where text lives</h2>
+<table>
+<tr><th>Place</th><th>Lasts</th><th>Gets into context by</th></tr>
+<tr><td>Context window</td><td>one call</td><td>your program builds it (output counts too)</td></tr>
+<tr><td>Message history (short-term)</td><td>one session</td><td>resent each call</td></tr>
+<tr><td>Long-term memory and notes</td><td>across sessions</td><td>loaded or read with a tool</td></tr>
+<tr><td>Manuals</td><td>until revised</td><td>retrieval</td></tr>
+<tr><td>Calendar, training records</td><td>owned by their systems</td><td>live tool call, never from memory</td></tr>
+</table>
+<h2>Retrieval checklist</h2>
+<ol>
+<li>Count tokens: could the whole thing fit, and what would it cost?</li>
+<li>Extract text; check tables; keep manual, version, section and page on each chunk.</li>
+<li>Keyword (exact strings), embeddings (meaning), hybrid (both).</li>
+<li>Send top-k; cite pages; admit when passages do not answer.</li>
+<li>Test on real questions; re-index revised manuals; add a reranker only if ranking fails.</li>
+</ol>
+<h2>Keeping it small and cheap</h2>
+<table>
+<tr><th>Move</th><th>Gain</th><th>Price</th></tr>
+<tr><td>Narrow tool results</td><td>less on every later call</td><td>may need another call</td></tr>
+<tr><td>Trim / clear old results</td><td>smaller calls</td><td>refetching; breaks cache from that point</td></tr>
+<tr><td>Compaction</td><td>room to continue</td><td>summary call; lost details</td></tr>
+<tr><td>Prompt caching (stable text first)</td><td>cheaper, quicker first words</td><td>write premium; expires; still fills window</td></tr>
+<tr><td>Step limit</td><td>caps runaway cost</td><td>may stop a hard task</td></tr>
+</table>
+<p>Token rule of thumb (English): about 4 characters each. Resent history makes total input grow roughly with the square of the step count.</p>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A model call sees only its training and its input; the remark was not sent and no tool can read it. The other options assume an account, the weights or the window size carry memory."
+    },
+    {
+      "id": "q2",
+      "answer": 5000,
+      "tolerance": 0,
+      "rationale": "Call 1 input is 1800 + 200 = 2000; call 2 input is 2000 + 50 + 950 = 3000; total 5000. An answer of 3000 counts only the last call."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The detail is no longer in context, but the manual is still in storage, so retrieve it again. Estimating or relying on recall invents a number."
+    },
+    {
+      "id": "q4",
+      "answer": "re-indexing the revised manual",
+      "accepted": ["re-indexing", "reindexing", "re-index the manual", "updating the index", "the index was not updated", "re-chunking and re-indexing the new manual"],
+      "rationale": "Search returns the chunks in the index, so a revised file must be chunked and indexed again, replacing the old chunks. Any wording that says the index was not rebuilt or updated is correct."
+    },
+    {
+      "id": "q5",
+      "answer": "Cached tokens still occupy the context window; caching only changes their cost and processing time.",
+      "accepted": ["cached tokens still count toward the window", "caching saves money and time but does not free any space"],
+      "rationale": "Caching reuses processing of a repeated prefix and removes nothing from the context. Preventing overflow needs trimming, clearing or compaction."
+    }
+  ]
+}

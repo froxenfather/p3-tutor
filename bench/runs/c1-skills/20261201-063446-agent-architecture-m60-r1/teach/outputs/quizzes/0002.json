@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant uses a stateless model API. On the fourth model call of one request, the model uses a detail from the first tool result. How did that detail reach it?",
+      "options": [
+        {"id": "a", "text": "The model kept that result inside itself after reading it earlier"},
+        {"id": "b", "text": "The API server linked this call to the model's earlier memory"},
+        {"id": "c", "text": "The program included that earlier result in this call's input again"},
+        {"id": "d", "text": "The tool sent that result straight to the model when needed"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes 4 model calls. The first call sends 1,200 input tokens. Each later call sends everything the previous call sent plus 500 more tokens. How many input tokens are sent in total across the 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they can only visit in the mornings. In one or two sentences, what must the system do so that a brand-new session on Friday can use this?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your retrieval step returns a passage saying \"Set the speed to 40 percent\", but the passage does not say which machine it is about. Which change to how the manuals are prepared addresses this most directly?",
+      "options": [
+        {"id": "a", "text": "Label each chunk with its machine and section before indexing"},
+        {"id": "b", "text": "Switch to a model whose context window is much larger"},
+        {"id": "c", "text": "Cut every manual into much smaller chunks before indexing them"},
+        {"id": "d", "text": "Ask the model to remember which machine each passage describes"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says: \"All our manuals fit in the context window, so let's send all of them on every model call.\" Give two distinct drawbacks of doing this compared with sending only the relevant passages."
+    }
+  ]
+}

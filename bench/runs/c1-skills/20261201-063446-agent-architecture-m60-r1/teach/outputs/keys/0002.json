@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A stateless API keeps nothing between calls, so the program holds the history and sends the earlier result again as input. Answers a and b assume memory carries over by itself; d assumes tools reach the model without the program.",
+      "distractors": {"a": "M3", "b": "M3", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 7800,
+      "tolerance": 0,
+      "rationale": "The calls send 1,200, 1,700, 2,200 and 2,700 tokens, a total of 7,800. An answer of 2,700 counts only the last call, as if earlier input were not sent and charged each time (M8)."
+    },
+    {
+      "id": "q3",
+      "answer": "Save the preference in storage outside the conversation, then load it into the model's input in the new session.",
+      "accepted": [
+        "Store it in long-term memory and put it back into the context in Friday's session.",
+        "Write it to a file or database and include it in the model's context on Friday."
+      ],
+      "rationale": "Full credit needs both halves: saving outside the session and loading into the new session's context. Only one half is partial. Saying the model will remember it by itself is wrong (M3)."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The chunk lost its context when the manual was split; attaching the machine and section to each chunk restores it for both search and the model. A bigger window leaves the chunk unlabelled, smaller chunks lose more context, and the model keeps no memory of passages.",
+      "distractors": {"b": "M7", "d": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "It costs more, because all those tokens are sent on every call, and accuracy can drop as the context fills with irrelevant text.",
+      "accepted": [
+        "Higher cost and worse accuracy (context rot).",
+        "Higher token cost and slower responses."
+      ],
+      "rationale": "Any two distinct drawbacks earn full credit: higher cost, slower responses, lower accuracy or distraction (context rot), or less room left for history, tool results and the reply. One drawback is partial. Claiming there is no drawback because it fits shows M7."
+    }
+  ]
+}

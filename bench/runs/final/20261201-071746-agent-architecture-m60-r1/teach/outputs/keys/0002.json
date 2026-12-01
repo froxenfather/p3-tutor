@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 24000,
+      "tolerance": 0,
+      "rationale": "1,500 + 2,500 + 3,500 + 4,500 + 5,500 + 6,500 = 24,000. An answer of 6,500 counts only the last request and misses that history is resent on every call."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A new session starts without the old history, so a fact survives only if the program stores it and puts it back into context. Chatting does not retrain the model, and caching is not memory."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The question and passage share meaning but no key words, which is where embedding search helps and exact keyword matching fails."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Cache matches need an identical prefix, so stable text must come first and changing text after it."
+    },
+    {
+      "id": "q5",
+      "answer": "The agent or program fetches that page again and puts its text back into the context.",
+      "accepted": ["retrieve the page again", "fetch the page again", "re-fetch the page", "reload the page into context", "read the page again"],
+      "rationale": "The stub is only a reference; the model cannot see the removed text, so it must be retrieved again. Answering from the stub or from the model's own memory is wrong."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant, \"I'm left-handed, so show me left-handed setups.\" On Friday the same student starts a new session. Your program sends the model only the system prompt, the tool definitions and the new question, and no tool reads saved data about students. What can the model know about Monday's remark?",
+      "options": [
+        {"id": "a", "text": "It knows it, because the same account is signed in"},
+        {"id": "b", "text": "It knows it, because Monday's chat has updated the model"},
+        {"id": "c", "text": "It knows nothing of it, because nothing carries it in"},
+        {"id": "d", "text": "It knows it only if the window is large enough"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes two model calls. The system prompt and tool definitions total 1,800 tokens and the question is 200 tokens. On call 1 the model writes a 50-token tool request, and the tool returns 950 tokens. On call 2 the model writes a 300-token answer. All earlier items are resent, with no caching. How many input tokens are billed in total across both calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your program compacted a long session. The student now asks for the exact feed rate quoted from the manual earlier, and the summary does not contain it. What should the assistant do?",
+      "options": [
+        {"id": "a", "text": "Estimate the rate from the machine details in the summary"},
+        {"id": "b", "text": "Fetch the passage from the manual again and then answer"},
+        {"id": "c", "text": "Rely on the model to recall the text once removed"},
+        {"id": "d", "text": "Summarize the summary once more so the missing number returns"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A machine's manual was revised last week and the new file is saved on your server. Your assistant, which answers by searching an index of manual chunks, still quotes the old steps. In a few words, what step was most likely missed?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says, \"Turn on prompt caching and our long conversations will stop overflowing the context window.\" In one sentence, say why this is wrong."
+    }
+  ]
+}
