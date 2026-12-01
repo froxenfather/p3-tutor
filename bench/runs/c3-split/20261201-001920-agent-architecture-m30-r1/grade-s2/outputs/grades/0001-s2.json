@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing an action, having it run and getting the result back is what makes an agent. A longer prompt or a bigger model changes what one call can do, not the structure of the system. Next: for the laser cutter, say aloud who does each step of that loop, the model or the program."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs only a request, the tool name plus arguments, and the program runs it. Think of a player pressing a button while the game engine carries out the move. Next: hold your q4 explanation up against this answer and find where they contradict each other."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong.\n- Flaw: \"it will eventually get there\" is tempting because retrying feels like progress, but 40 identical edits with the same failing test are a stuck while loop. Nothing shows step 41 will differ, and every extra model call costs money.\n- Fix: a step limit in the agent program stops the loop and reports what happened, so a person can step in.\n- Next: write the Python loop condition that enforces a 10-step limit, and decide what it reports on exit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partial.\n- Right: 4 model calls.\n- Wrong: your reason. The model does not run any tool, not even one per call. In each of the first three calls it only outputs a request; the program runs that tool and passes the result into the next call. The fourth call writes the answer.\n- Next: trace a run with two tool requests, label every step \"model\" or \"program\", and count the model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both halves: the result goes back into the model's input, and the reason is so it can decide what comes next, which may be another tool or the final answer. Your group chat analogy works as long as the program is the one posting the tool's reply and then calling the model again. Next: name who \"sends\" each message in that chat for one calendar check."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial: the name alone is not how it knows.\n- Right: the name is one clue.\n- Missing: the program gives the model each tool's name, a description of what it does and its parameters, and the model picks the one whose description fits the need. A function called check(item) could mean calendar, training or inventory.\n- Next: write the description and parameters for check_training_record so it cannot be confused with check_calendar."
+    }
+  ],
+  "summary": "You have the loop's shape: what makes an agent, what the model outputs when it wants a tool, and where the result goes. The main thing to fix is who does what: in q4 you said the model runs the tools, although your q2 answer says it only requests them. The program runs tools, and the program must also enforce when the loop stops (q3, which you missed). Next step: on paper, trace \"Book the laser cutter tomorrow at 3 pm\" using tools you name, mark each step \"model\" or \"program\", count the model calls, and say what stops the loop if the booking keeps failing."
+}

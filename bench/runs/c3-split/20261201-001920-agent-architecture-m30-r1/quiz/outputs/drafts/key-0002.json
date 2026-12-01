@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model supplies a label, but the code owns the control flow: every path and its steps were written in advance (routing). Calling it an agent because the model's output picks a branch (a) shows M9, that any model-driven branch or loop makes an agent. Judging by the presence of tools and model calls (c), or by who executes the tools (d), shows M7, that something other than who chooses the steps separates the two.",
+      "distractors": {"a": "M9", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "Design A makes 2 model calls per request. Design B makes 4: three tool requests and one final reply. The difference is 2 x 150 = 300. An answer of 150 usually leaves out the final reply call in B; 600 is B's total, not the difference. Counting B as one call shows M4, that the model runs the tools itself."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The steps are known and the order matters, so code should own it: the order is enforced every time and the model need not be called to choose each step. Preferring an agent for its flexibility (a) shows M8, that an agent is the better default; trusting a prompt to guarantee behavior (b) shows M10, that instructions enforce control flow; and (c) shows M7, since agents use tools too.",
+      "distractors": {"a": "M8", "b": "M10", "c": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "An agent: the model decides which tool runs next, based on the results so far.",
+      "accepted": [
+        "Agent, because the model decides which tool runs next.",
+        "It is an agent: the model chooses the next tool; the code only runs it and enforces the step limit.",
+        "agent, the model decides"
+      ],
+      "rationale": "The code provides the loop and the 8-step limit, but the model chooses each tool and when to give a final answer, so the sequence of steps is not fixed in advance. 'Agent' with no reason or a wrong reason is partial. 'Workflow' because code has the while loop and limit shows M9."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The steps cannot be listed in advance because each finding determines the next check, which is where model-directed control pays for its extra cost and unpredictability. The other jobs have known steps; choosing one of them shows M8, that an agent is the better choice even when the path is fixed.",
+      "distractors": {"b": "M8", "c": "M8", "d": "M8"}
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The code decides that drafting is followed by checking, what a failed check leads to and when to stop (an evaluator loop). A loop (a) or a model's verdict feeding a branch (b) does not hand the model the control flow (M9). A retry limit (d) does not settle it, because agents need step limits too (M11: a step limit turns an agent into a workflow).",
+      "distractors": {"a": "M9", "b": "M9", "d": "M11"}
+    }
+  ]
+}

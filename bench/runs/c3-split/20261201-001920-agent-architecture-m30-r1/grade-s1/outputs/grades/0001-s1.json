@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes an agent. The model picks an action, it gets run, and the result comes back, like a game loop where each turn reacts to the new state. A longer prompt or bigger model only changes what happens inside one turn. Next: say which part of your system runs the action in that loop, and which part only chooses it."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. You chose that the model opens the booking system itself, but the flaw is giving the model hands: it only produces output, here a request naming check_calendar with the laser cutter and tomorrow's date. Your program runs the function and passes the entries back, much as a game client asks to open a door and the server actually does it. Next: for a search_manuals tool, write the request the model might output, then label who executes it and what returns."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit ends a loop that is no longer making progress and reports back so a person can step in, like a max-iteration guard on a while loop. More context or a sterner prompt does not guarantee the loop ever exits. Next: name one other stopping rule your program could check that would catch this repetition before the limit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the answer is 4, not 1. You counted 1 because you had the model run all three tools inside one call. It does not run tools: each call ends with one tool request or the final answer, then your program runs the tool and calls the model again with the result. That gives call 1 (request check_calendar), call 2 (request search_manuals), call 3 (request check_training_record) and call 4 (final answer). Next: under the same one-tool-per-call rule, count the calls for a run with five tool requests."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half an answer. You have the what: the program sends the result back to the model. You left out the why, which the question asked for: the result becomes part of the model's next input, so on another call the model can choose its next step or write the final answer. Next: rewrite your answer as one sentence with 'so that' in it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model chooses from the tool names and descriptions it is given. Your second is wrong: the model does not remember on its own which tool it picked in earlier sessions. It knows what it learned in training plus what is in its current input, so past choices reach it only if your program saves them and puts them back in, like a game that loses progress unless it writes a save file. Next: describe what your program would have to store and send for a student's earlier booking to affect today's request."
+    }
+  ],
+  "summary": "You have the shape of the loop and why it needs a limit (q1, q3). The big flaw is who does what: in q2 and q4 you had the model operating the booking system and running tools. It only requests; your program executes, returns the result and calls the model again. Also drop the idea that it remembers earlier sessions by itself (q6), and give the why when a question asks for it (q5). Next step: trace \"Book the 3D printer for Friday\" call by call, using tools you name, and mark every step as MODEL or PROGRAM."
+}

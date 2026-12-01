@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model supplies a label, but the code owns the control flow: every path and its steps were written in advance (routing). Calling it an agent because the model's output picks a branch (a) shows M9, that any model-driven branch or loop makes a system an agent. Judging by the presence of tools (c), or by who runs them (d), shows M7, that tool use or tool execution is what separates workflows from agents.",
+      "distractors": {"a": "M9", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "Less predictability: the agent may skip, repeat or change steps that should always happen.",
+      "accepted": [
+        "less predictable",
+        "less predictability",
+        "unpredictability",
+        "it is less predictable",
+        "lower predictability",
+        "less consistent",
+        "it might skip the search",
+        "harder to test",
+        "harder to debug"
+      ],
+      "rationale": "The steps are already known, so handing the model control adds variation with no need for it: it may skip the search or take extra steps, errors can compound, and behavior is harder to test and debug. Any one of these is fully correct. Cost or speed alone is excluded by the stem. Saying the agent has no drawback because it is more capable shows M8, that an agent is the better choice even when code could define the path."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The steps are known and the order matters, so code should own it: the order is enforced every time and no model calls are spent choosing steps. Expecting an agent to be the cheaper, better choice (a) shows M8, that an agent is the better choice even when code could define the path; trusting a prompt to guarantee behavior (b) shows M10, that prompt instructions can enforce the order of steps; and separating the designs by what their tools can do (c) shows M7, that tool use is what separates workflows from agents.",
+      "distractors": {"a": "M8", "b": "M10", "c": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The steps cannot be listed in advance because each finding determines the next check, which is where model-directed control is worth its extra cost and unpredictability. The other jobs may be long, branching or need a model, but their paths can be written ahead; choosing one of them shows M8, that an agent is the better choice even when code could define the path.",
+      "distractors": {"b": "M8", "c": "M8", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "The code decides that drafting is followed by checking, what a failed check leads to and when to stop. A loop (a) or a model's verdict feeding a branch (b) does not hand the model the control flow (M9). A retry limit does not settle the type (d), because agents need step limits too; that option shows M11, that a step or retry limit makes a system a workflow.",
+      "distractors": {"a": "M9", "b": "M9", "d": "M11"}
+    },
+    {
+      "id": "q6",
+      "answer": "An agent: the model decides which tool runs next, based on the results so far.",
+      "accepted": [
+        "Agent, because the model decides which tool runs next.",
+        "It is an agent: the model chooses the next tool, and the code only runs it and enforces the step limit.",
+        "agent, the model decides"
+      ],
+      "rationale": "The code provides the loop and the 8-step limit, but the model chooses each tool and when to give a final answer, so the sequence of steps is not fixed in advance. 'Agent' with no reason or a wrong reason is partial. 'Workflow' is wrong: a loop written in code does not take the choice of steps away from the model, and giving the step limit as the reason shows M11 (a step limit makes a system a workflow)."
+    }
+  ]
+}

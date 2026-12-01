@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is built on a stateless model API. Last week a student said they only print with PLA, and today, in a new session, the assistant mentions it. What explains this?",
+      "options": [
+        {"id": "a", "text": "The model retained that chat and recalled it unaided"},
+        {"id": "b", "text": "Your application saved the fact and resent it today"},
+        {"id": "c", "text": "Prompt caching kept the fact stored across the week"},
+        {"id": "d", "text": "The context window stayed open since last week's chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "One request takes three model calls, with no caching, and each call resends everything before it. Call 1 sends 4,000 input tokens. A manual search then makes call 2 larger than call 1 by 6,000 tokens. A calendar check then makes call 3 larger than call 2 by 500 tokens, and call 3 gives the final answer. How many input tokens are sent in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A request fails because its input is longer than the context window. A teammate suggests turning on prompt caching. Will that fix it? Answer yes or no, and give the reason in one sentence."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant answers from retrieved manual chunks. A student asks how to change the vinyl cutter blade. The manual explains it, but the assistant says it has no instructions. What should you check first?",
+      "options": [
+        {"id": "a", "text": "Whether the model learned that manual during training"},
+        {"id": "b", "text": "Whether a longer system prompt would encourage it"},
+        {"id": "c", "text": "Whether that passage was retrieved and actually sent"},
+        {"id": "d", "text": "Whether a larger model would remember it better"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long chat is still well within the context window, yet the assistant misses a detail from near the start, even though that detail was sent. What is the name for this decline in recall as the context grows?"
+    }
+  ]
+}

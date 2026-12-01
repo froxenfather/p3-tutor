@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A stateless API keeps nothing between requests, so the program must have stored the fact and put it back into the context. The model does not recall it unaided, a cache only reuses a prefix for a short lifetime, and no window stays open between requests.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 24500,
+      "tolerance": 0,
+      "rationale": "The calls send 4,000, 10,000 and 10,500 tokens, which total 24,500. An answer of 10,500 counts only the last request and misses that every call is billed for what it resends."
+    },
+    {
+      "id": "q3",
+      "answer": "No, cached tokens still fill the context window.",
+      "accepted": [
+        "No, caching lowers the price but not the size of the request.",
+        "No, cached tokens still count toward the context window."
+      ],
+      "rationale": "Full credit needs 'no' and the reason that cached text is still part of the request and takes up window space; caching changes cost only. 'No' without a correct reason is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The model sees only what is sent, so first check whether search returned the passage and the program included it. Training, a longer prompt or a larger model do not put the missing passage into the context."
+    },
+    {
+      "id": "q5",
+      "answer": "context rot",
+      "accepted": ["context degradation", "it is context rot", "the context rot effect"],
+      "rationale": "Recall can drop as the number of tokens grows, even below the window limit. Truncation or compaction is wrong here because the stem says the detail was sent."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem; font-family: Georgia, serif; line-height: 1.5; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border-bottom: 1px solid currentColor; text-align: left; padding: 0.35rem; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Context and memory</h1>
+  <p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+  <table>
+    <thead><tr><th>Information</th><th>Home</th><th>Reaches the model</th></tr></thead>
+    <tbody>
+      <tr><td>Rules needed every time</td><td>System prompt</td><td>Every call</td></tr>
+      <tr><td>Current task</td><td>Message history</td><td>Resent each call; compact if long</td></tr>
+      <tr><td>Facts for later sessions</td><td>Notes or database</td><td>Loaded when relevant</td></tr>
+      <tr><td>Large manuals</td><td>Chunks with manual, section, page</td><td>Top matches only</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Window:</strong> token budget for input, thinking and output.</li>
+    <li><strong>Stateless:</strong> your program keeps and resends the history. Total input = sum over all calls.</li>
+    <li><strong>Caching:</strong> read 0.1x, 5-minute write 1.25x (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic pricing</a>). Needs an identical prefix. Frees no space.</li>
+    <li><strong>Context rot:</strong> recall drops as context grows.</li>
+    <li><strong>Compaction:</strong> lossy summary; keep decisions and open issues.</li>
+    <li><strong>Memory:</strong> store, then load.</li>
+    <li><strong>Retrieval:</strong> chunk, index, search (keyword and embeddings), load. If an answer is wrong, check what was retrieved.</li>
+  </ul>
+</main>
+</body>
+</html>

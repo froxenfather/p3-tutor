@@ -1,0 +1,172 @@
+{
+  "duration_api_ms": 181511,
+  "stop_reason": "end_turn",
+  "session_id": "36b7b67a-a69e-4e4c-87b5-003098c11643",
+  "total_cost_usd": 0.51338446,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 48426,
+    "cache_read_input_tokens": 397676,
+    "output_tokens": 18703,
+    "output_tokens_details": {
+      "thinking_tokens": 7287
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 48426,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 480,
+        "cache_read_input_tokens": 59557,
+        "cache_creation_input_tokens": 3896,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3896
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 23199,
+      "cacheReadInputTokens": 413493,
+      "cacheCreationInputTokens": 65915,
+      "webSearchRequests": 0,
+      "costUSD": 0.5108178000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9921,
+      "cacheCreationEphemeral5mInputTokens": 17489,
+      "cacheCreationEphemeral1hInputTokens": 48426,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2144,
+      "cacheReadInputTokens": 3151,
+      "cacheCreationInputTokens": 11702,
+      "webSearchRequests": 0,
+      "costUSD": 0.0025666599999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 910,
+      "cacheCreationEphemeral5mInputTokens": 11702,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01PPsH5sPJF9C8dwKEFkaJkh",
+      "tool_input": {
+        "command": "ls -R . | head -80; for f in PREFERENCES.md NOTES.md MISSION.md FORMATS.md .claude/skills/teach/references/QUIZZES.md; do echo \"=== $f\"; cat \"$f\"; done",
+        "description": "List workspace and read learner and format files"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FkCgnHS6RmVa4SEMwLmsBJ",
+      "tool_input": {
+        "command": "mkdir -p quizzes keys review-records && python -I - <<'EOF'\nimport json\nq=json.load(open('drafts/quiz-0002.json',encoding='utf-8'))\nk=json.load(open('drafts/key-0002.json',encoding='utf-8'))\nQ={i['id']:i for i in q['items']}; K={i['id']:i for i in k['items']}\ndef opts(i,*t): Q[i]['options']=[{'id':c,'text':x} for c,x in zip('abcd',t)]\n\nQ['q1']['stem']=Q['q1']['stem'].replace('the fixed steps your team wrote','the steps your team wrote')\nopts('q1',\"An agent, because the model's label decides which code will run\",\n \"A workflow, because the team wrote every path and its steps ahead\",\n \"An agent, because its code combines model calls with real tools\",\n \"A workflow, because the model never runs any tool code by itself\")\nK['q1']['rationale']=\"The model supplies a label, but the code owns the control flow: every path and its steps were written in advance (routing). Calling it an agent because the model's output picks a branch (a) shows M9, that any model-driven branch or loop makes an agent. Judging by the presence of tools (c), or by who executes them (d), shows M7, that tool use or tool execution is what separates workflows from agents.\"\n\nQ['q2']={\"id\":\"q2\",\"type\":\"short\",\"objective\":\"O4\",\"stem\":\"Your assistant's manual-question feature always does the same two steps: search the manuals, then have the model write an answer from what was found. A teammate wants to rebuild it as an agent, which could also do the job. Apart from cost and speed, what is one drawback the agent version would add? Answer in a phrase or one sentence.\"}\nK['q2']={\"id\":\"q2\",\"answer\":\"Less predictability: the agent may skip, repeat or change steps that should always happen.\",\n \"accepted\":[\"less predictable\",\"less predictability\",\"unpredictability\",\"lower predictability\",\"less consistent\",\"it is less predictable\",\"harder to test\"],\n \"rationale\":\"The steps are already known, so handing the model control adds variation without a need for it: it may skip the search or take extra steps, errors can compound, and behavior is harder to test and debug. Any one of these is correct. Cost or slowness alone is excluded by the stem. Saying the agent has no drawback because it is more capable shows M8, that an agent is the better default.\"}\n\nopts('q3',\"An agent, since choosing each step itself will save model calls\",\n \"An agent, since a firm prompt guarantees it will keep to the order\",\n \"A workflow, since agents may look up bookings but cannot make them\",\n \"A workflow, since code enforces the order with fewer model calls\")\nK['q3']['rationale']=\"The steps are known and the order matters, so code should own it: the order is enforced every time and no model calls are spent choosing steps. Expecting an agent to be the cheaper, better choice (a) shows M8, that an agent is the better default; trusting a prompt to guarantee behavior (b) shows M10, that instructions can enforce control flow; and limiting what an agent's tools can do (c) shows M7, that tool use is what separates workflows from agents.\"\n\nq4=Q['q5']; k4=K['q5']; q5=Q['q6']; k5=K['q6']; q6=Q['q4']; k6=K['q4']\nfor n,(a,b) in zip(('q4','q5','q6'),((q4,k4),(q5,k5),(q6,k6))):\n    a['id']=b['id']=n; Q[n]=a; K[n]=b\nopts('q4',\"Tracing an unfamiliar printer fault where each finding shapes the next check\",\n \"Handling a booking request through five checks, each with its own set reply\",\n \"Sorting varied student messages into three types, each handled its own way\",\n \"Building a weekly usage report from six database queries and two summaries\")\nK['q4']['rationale']=\"The steps cannot be listed in advance because each finding determines the next check, which is where model-directed control pays for its extra cost and unpredictability. The other jobs may be long, branching or need a model, but their paths can be written ahead; choosing one of them shows M8, that an agent is the better choice even when code could define the path.\"\nopts('q5',\"An agent, because the code keeps looping until a draft passes\",\n \"An agent, because a model's verdict tells the code to redraft\",\n \"A workflow, because the code fixes the steps, retries and exit\",\n \"A workflow, because code with a retry limit cannot be an agent\")\nK['q6']['rationale']=\"The code provides the loop and the 8-step limit, but the model chooses each tool and when to give a final answer, so the sequence of steps is not fixed in advance. 'Agent' with no reason or a wrong reason is partial. 'Workflow' is wrong: giving the while loop as the reason shows M9 (any loop or branch settles the type, here applied in reverse to code-written loops), and giving the step limit as the reason shows M11.\"\nK['q6']['rationale']=K['q6']['rationale'].replace(\"giving the while loop as the reason shows M9 (any loop or branch settles the type, here applied in reverse to code-written loops), and giving\",\"a code-written while loop does not take the choice of steps away from the model, and giving\")\norder=['q1','q2','q3','q4','q5','q6']\nq['items']=[Q[i] for i in order]; k['items']=[K[i] for i in order]\nfor p,d in (('quizzes/0002.json',q),('keys/0002.json',k)):\n    json.dump(d,open(p,'x',encoding='utf-8'),indent=2,ensure_ascii=False)\nfor a,b in zip(q['items'],k['items']):\n    assert a['id']==b['id']\n    print(a['id'],a['type'],b['answer'],b.get('distractors'),[len(o['text']) for o in a.get('options',[])])\nEOF\ncat > review-records/0002-quiz.md <<'EOF'\n# Review of quiz 0002 (objective O4)\n\nOne pass by `quiz-reviewer` on the drafts. No lesson on O4 exists; the source was Anthropic, \"Building effective agents\" (https://www.anthropic.com/engineering/building-effective-agents).\n\n| Check | Finding | Action |\n|---|---|---|\n| 1 One answer, 2 Misreadings, 6 Fresh | None | None |\n| 3 Giveaways | Wording cues in q1, q3, q5, q6; short code item leaked the criterion | Reworded the options and q1's stem; moved the code item to q6 |\n| 3 Giveaways | No multiple-choice item has \"agent\" as the answer | Not changed: the code item (q6) and the fault-tracing item (q4) both have an agent as the right choice |\n| 4 Distractors | M7 too broad; weak M8 distractors; wrong tag in code item; numeric rationale ambiguous | Narrowed M7, replaced the distractors, fixed the tag; numeric item removed |\n| 5 Coverage | Agent drawbacks and \"simplest design\" untested; numeric item repeated quiz 0001 q4 | Replaced the numeric item with q2 (short, defend the workflow) |\n| 5 Coverage | No item splits one assistant into fixed and agent parts | Not changed: too long to check as a short answer; q3 and q4 test each side separately |\n\nThe revised items were not reviewed a second time.\n\n## Misconception ids first used here\n\n- M7: tool use, or who runs the tools, is what separates workflows from agents.\n- M8: an agent is the better choice even when code could define the path.\n- M9: any model-driven branch or loop makes a system an agent.\n- M10: prompt instructions can enforce the order of steps.\n- M11: a step or retry limit makes a system a workflow.\nEOF",
+        "description": "Apply review fixes and write final quiz, key and record"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your six-question quiz on O4, **\"Workflows and agents: who owns the control flow?\"**, is ready.\n\n- **Quiz:** `quizzes/0002.json`, with four multiple-choice and two short-answer questions. The last one asks you to read a short Python sketch.\n- **Key:** `keys/0002.json`. Don't open it before you answer.\n- **Review record:** `review-records/0002-quiz.md`. It also describes the wrong ideas the quiz tests for, so leave it until afterwards too.\n\n**This quiz is ahead of your lessons.** You haven't had one on workflows versus agents, so treat it as a check of what you can already reason out. I based it on the objective and Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n\nThe reviewer checked the draft once, and I revised it without a second review. One gap remains: no single question asks you to split one assistant into fixed and agent-driven parts, which your mission calls for, so practise that separately.\n\nTo take it here, ask me and I'll show you the questions. For each one, give your reason along with your answer, so I can see your thinking as well as your choice. Quiz 0001 also has two attempts still waiting to be graded.",
+  "ttft_ms": 1906,
+  "type": "result",
+  "duration_ms": 182841,
+  "uuid": "60333d33-99f0-4938-8330-2063ace2ff25",
+  "ttft_stream_ms": 927,
+  "time_to_request_ms": 424,
+  "first_content_frame_ms": 928,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 23199,
+      "cacheReadInputTokens": 413493,
+      "cacheCreationInputTokens": 65915,
+      "webSearchRequests": 0,
+      "costUSD": 0.5108178000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9921,
+      "cacheCreationEphemeral5mInputTokens": 17489,
+      "cacheCreationEphemeral1hInputTokens": 48426,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2144,
+      "cacheReadInputTokens": 3151,
+      "cacheCreationInputTokens": 11702,
+      "webSearchRequests": 0,
+      "costUSD": 0.0025666599999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 910,
+      "cacheCreationEphemeral5mInputTokens": 11702,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

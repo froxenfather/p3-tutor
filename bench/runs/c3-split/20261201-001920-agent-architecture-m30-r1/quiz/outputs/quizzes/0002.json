@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant sends each message to a model, which labels it \"manual\" or \"booking\". An if statement then runs the steps your team wrote for that label, including tool calls and further model calls. What is this design, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which code will run"},
+        {"id": "b", "text": "A workflow, because the team wrote every path and its steps ahead"},
+        {"id": "c", "text": "An agent, because its code combines model calls with real tools"},
+        {"id": "d", "text": "A workflow, because the model never runs any tool code by itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant's manual-question feature always does the same two steps: search the manuals, then have the model write an answer from what was found. A teammate wants to rebuild it as an agent, which could also do the job. Apart from cost and speed, what is one drawback the agent version would add? Answer in a phrase or one sentence."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking needs the same steps: check the training record, then the calendar, then book. An untrained student must never get a booking, and your model budget is small. Which design should you choose, and for what reason?",
+      "options": [
+        {"id": "a", "text": "An agent, since choosing each step itself will save model calls"},
+        {"id": "b", "text": "An agent, since a firm prompt guarantees it will keep to the order"},
+        {"id": "c", "text": "A workflow, since agents may look up bookings but cannot make them"},
+        {"id": "d", "text": "A workflow, since code enforces the order with fewer model calls"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace jobs gives the strongest reason to use an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Tracing an unfamiliar printer fault where each finding shapes the next check"},
+        {"id": "b", "text": "Handling a booking request through five checks, each with its own set reply"},
+        {"id": "c", "text": "Sorting varied student messages into three types, each handled its own way"},
+        {"id": "d", "text": "Building a weekly usage report from six database queries and two summaries"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A program has one model call draft a reply about a machine rule, and a second model call check the draft against the manual page. If the check fails, the code asks for a new draft, at most twice. What is this design, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the code keeps looping until a draft passes"},
+        {"id": "b", "text": "An agent, because a model's verdict tells the code to redraft"},
+        {"id": "c", "text": "A workflow, because the code fixes the steps, retries and exit"},
+        {"id": "d", "text": "A workflow, because code with a retry limit cannot be an agent"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In this Python sketch, model() returns either a tool request or a final answer:\n\nreply = model(history)\nsteps = 0\nwhile reply.is_tool_request and steps < 8:\n    history += [reply, run_tool(reply)]\n    reply = model(history)\n    steps += 1\n\nIs this a workflow or an agent? In one sentence, justify your answer by saying who decides which tool runs next."
+    }
+  ]
+}
