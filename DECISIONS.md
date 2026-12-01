@@ -45,9 +45,7 @@ The quiz review loop earned its additional cost, while the teach review loop did
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-Hell no.
-The facts stayed at .83 and we STILL havent fixed the judgement from F3.4
-Furthermore it cost more and at its best was barely better at all
+Hell no. Pedagogy and overall lesson quality both dropped from 4/5 to 3/5, factual correctness remained at 0.83, and we still have not resolved F3.4. Although total token consumption decreased from 4.04M to 3.11M compared with `c2-review`, the split teach job cost 1.32M tokens compared with the optimized single-writer approach's 1.06M. I would not pay that additional cost again for a more complicated architecture that produced a worse learning experience.
 
 ---
 
