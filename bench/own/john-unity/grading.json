@@ -18,7 +18,7 @@
       {
         "id": "q3",
         "verdict": "partial",
-        "misconception": null,
+        "misconception": "M3",
         "why": "The learner demonstrates a basic understanding of manual geometry manipulation but does not fully explain how to use the appropriate selection tools to achieve the desired shape while maintaining clean geometry."
       }
     ]

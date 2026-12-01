@@ -4,7 +4,7 @@
     {
       "id": "q1",
       "answer": "b",
-      "rationale": "TODO: why b is right",
+      "rationale": "Resetting a ProBuilder procedural shape discards manual geometry modifications and restores procedural shape editing. However, before resetting, the user can manually manipulate the mesh using vertex, edge, and face selection modes.",
       "distractors": {
         "a": "M1",
         "c": "M2"
@@ -12,17 +12,18 @@
     },
     {
       "id": "q2",
-      "answer": 0,
-      "tolerance": 0.5,
-      "rationale": "TODO: the right number, and how to get it"
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "ProBuilder provides three geometry selection modes: Vertex, Edge, and Face. Each allows the user to select and manually manipulate different mesh elements to create custom geometry."
     },
     {
       "id": "q3",
-      "answer": "TODO: the reference answer",
+      "answer": "Use Edge selection mode to lower one of the cube's upper edges, creating an inclined surface. Switch to Face selection mode and extrude the vertical face at the raised end horizontally to create a flat platform. Use Vertex or Edge selection mode to adjust alignment where necessary. Inspect the resulting mesh for disconnected vertices, overlapping faces, unintended holes, and degenerate geometry.",
       "accepted": [
-        "TODO: another form that counts as right"
+        "Select and lower the appropriate upper vertices to form a slope, then extrude the vertical face at the raised end to create a platform. Check that the geometry remains connected and free of overlapping faces.",
+        "Use face extrusion to create an additional platform section, then manipulate vertices or edges to form the ramp. Ensure adjacent geometry remains connected and inspect the resulting faces for unintended holes or intersections."
       ],
-      "rationale": "TODO: what a right answer must say"
+      "rationale": "A fully correct answer identifies appropriate selection modes, describes a valid sequence of geometry editing operations that creates both the ramp and platform, and explains at least one meaningful mesh integrity check. An answer that identifies suitable tools but fails to explain their application or how to maintain clean geometry demonstrates M3 and should receive partial credit. Alternative geometrically valid workflows should be accepted."
     }
   ]
 }

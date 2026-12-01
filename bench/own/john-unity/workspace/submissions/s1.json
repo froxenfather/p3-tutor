@@ -1,6 +1,6 @@
 {
   "quiz": "0001",
-  "learner": "TODO: the learner's name",
+  "learner": "Test Learner",
   "answers": [
     {
       "id": "q1",
@@ -8,11 +8,11 @@
     },
     {
       "id": "q2",
-      "response": "TODO: the learner's number"
+      "response": 3
     },
     {
       "id": "q3",
-      "response": "TODO: the learner's answer, partly right"
+      "response": "I would use vertex selection to move the top vertices down on one side of the cube to create a ramp. Then I would use face selection to extrude the other side and create a platform."
     }
   ]
 }

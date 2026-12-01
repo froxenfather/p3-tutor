@@ -1,4 +1,5 @@
 # Mission
 
-TODO: Why the learner wants to learn this topic, in their own words.
-TODO: What they want to be able to do when they are done.
+The learner wants to learn this so they can more efficiently build levels in Unity Game Design. Probuilder is much easier to use and work with than unity base blocks and can lead to cooler level design
+
+At the end of the lesson, they should feel comfortable and be able to use it well

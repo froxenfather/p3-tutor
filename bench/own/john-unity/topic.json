@@ -43,13 +43,18 @@
   "misconceptions": [
     {
       "id": "M1",
-      "text": "Resetting the shape will do nothing and only make it editable again",
-      "correction": "Resetting clears all external modifications and turns it back into a recognizable probuilder shape that was hardcoded in"
+      "text": "Resetting the shape will do nothing and only make it editable again.",
+      "correction": "Resetting clears all manual geometry modifications and restores the original procedural ProBuilder shape."
     },
     {
       "id": "M2",
       "text": "You must start with a prebuilt shape.",
-      "correction": "You can start with any shape or draw your own! modfying it manually really lets you shape whatever you want"
+      "correction": "You can start with a predefined shape or draw your own. Manually modifying the geometry allows you to create custom shapes."
+    },
+    {
+      "id": "M3",
+      "text": "Manually moving geometry is enough to create a custom shape without considering selection modes or mesh topology.",
+      "correction": "Creating custom geometry requires choosing appropriate vertex, edge, and face selection modes and applying suitable editing operations. You should also ensure that the resulting mesh remains connected and free of unintended holes, overlapping faces, and degenerate geometry."
     }
   ]
 }

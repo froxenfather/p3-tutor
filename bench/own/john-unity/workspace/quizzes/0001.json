@@ -1,25 +1,25 @@
 {
   "id": "0001",
   "objective": "O1",
-  "title": "TODO: the quiz's title",
+  "title": "ProBuilder Final Quiz",
   "items": [
     {
       "id": "q1",
       "type": "mcq",
       "objective": "O1",
-      "stem": "TODO: a multiple-choice question",
+      "stem": "You create a procedural staircase in ProBuilder and manually extrude one of its faces. What happens if you reset the shape to modify its original procedural parameters?",
       "options": [
         {
           "id": "a",
-          "text": "TODO: a wrong option tied to M1"
+          "text": "Procedural editing is restored while all manual geometry modifications are preserved."
         },
         {
           "id": "b",
-          "text": "TODO: the right option"
+          "text": "Manual geometry modifications are discarded and procedural shape editing is restored."
         },
         {
           "id": "c",
-          "text": "TODO: a wrong option tied to M2"
+          "text": "Resetting is unnecessary because procedurally generated shapes cannot be manually modified."
         }
       ]
     },
@@ -27,14 +27,14 @@
       "id": "q2",
       "type": "numeric",
       "objective": "O1",
-      "stem": "TODO: a question with a number for its answer",
-      "unit": "TODO: the unit"
+      "stem": "How many distinct geometry selection modes does ProBuilder provide for directly manipulating vertices, edges, and faces, excluding Object mode?",
+      "unit": "selection modes"
     },
     {
       "id": "q3",
       "type": "short",
       "objective": "O1",
-      "stem": "TODO: a question with a short written answer"
+      "stem": "You have created a cube using ProBuilder and want to transform it into a ramp with a flat platform at its upper end. Describe which selection modes and geometry editing operations you would use. Explain how you would ensure that the resulting mesh remains clean and connected."
     }
   ]
 }
