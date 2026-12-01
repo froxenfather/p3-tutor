@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { margin: 0 auto; max-width: 44rem; padding: 1.5rem 1rem; background: var(--bg); color: var(--text); font-family: Cambria, Georgia, serif; line-height: 1.45; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.05rem; color: var(--accent); margin: 1.2rem 0 0.4rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } body { font-size: 10.5pt; padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory: cheat sheet</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">Lesson 1</a>.</p>
+
+  <h2>Core facts</h2>
+  <ul>
+    <li><strong>Context window:</strong> fixed token limit covering input <em>and</em> the reply (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">docs</a>).</li>
+    <li><strong>Stateless calls:</strong> your program keeps the history and resends it (<a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">docs</a>).</li>
+    <li><strong>Cost:</strong> add up input and output over <em>every</em> call. Next input = last input + what the model wrote + what was added.</li>
+  </ul>
+
+  <h2>Where does a piece of information go?</h2>
+  <table>
+    <tr><th>If it is...</th><th>Then...</th></tr>
+    <tr><td>Needed by every call (rules, tools)</td><td>Keep it in context; keep it tight</td></tr>
+    <tr><td>Useful only during this task</td><td>Session history; clear bulk once used</td></tr>
+    <tr><td>Owned by another system and changeable</td><td>Look it up fresh</td></tr>
+    <tr><td>Stable and useful next visit</td><td>Save with date and owner; load later</td></tr>
+    <tr><td>Long reference material</td><td>Retrieve the relevant chunks</td></tr>
+  </table>
+
+  <h2>Window filling up</h2>
+  <ul>
+    <li><strong>Trim:</strong> drop old turns (may lose early facts).</li>
+    <li><strong>Clear tool results:</strong> drop used bulk, keep a short trace.</li>
+    <li><strong>Compact:</strong> summarize history and continue from the summary.</li>
+    <li><strong>Notes:</strong> write outside the window, read back when needed.</li>
+  </ul>
+
+  <h2>Long-term memory</h2>
+  <ul>
+    <li>Decide → write → read → <strong>load into context</strong>.</li>
+    <li>Semantic = facts. Episodic = past events. Procedural = how to act.</li>
+    <li>Profile = one updated record. Collection = many searchable entries.</li>
+    <li>Hot path = save during chat. Background = save afterwards.</li>
+  </ul>
+
+  <h2>Retrieval</h2>
+  <ul>
+    <li>Chunk → index → search → load top-k.</li>
+    <li>Embeddings match meaning; BM25 matches words; hybrid merges both.</li>
+    <li>Keep each chunk's source and heading. Test whether the right passage arrives.</li>
+    <li>Under about 200,000 tokens, loading everything is an option; compare cost (<a href="https://www.anthropic.com/engineering/contextual-retrieval">source</a>).</li>
+  </ul>
+</body>
+</html>

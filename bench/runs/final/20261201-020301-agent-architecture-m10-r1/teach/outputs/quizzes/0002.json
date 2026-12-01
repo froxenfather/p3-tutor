@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they prefer evening bookings. On Friday they start a new session. The program saved nothing and sends only Friday's messages. What does the model know about the preference?",
+      "options": [
+        {"id": "a", "text": "It knows it, since the model stored it on Monday"},
+        {"id": "b", "text": "It knows nothing, since that text is not provided"},
+        {"id": "c", "text": "It knows it, if the context window is large enough"},
+        {"id": "d", "text": "It knows it, since one student is using it again"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes 3 model calls. The first sends 4,000 input tokens. Each later call sends everything the previous call sent plus 1,000 new tokens. With no caching or trimming, how many input tokens are sent in total across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long agent run is nearing its context limit. The team replaces the older history with a short summary and continues. In one sentence, what is the main risk to answer quality?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your manuals total far more text than the context window holds, and each question concerns only a page or two. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Send every manual with each call and let the model skip pages"},
+        {"id": "b", "text": "Summarize all manuals into one note and answer only from that"},
+        {"id": "c", "text": "Search stored manual passages and send only the relevant ones"},
+        {"id": "d", "text": "Send the manuals once at startup and rely on the model's recall"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Before booking the laser cutter, the assistant must know whether a student is trained. A note it wrote last month says yes, and the makerspace also keeps an official training database. Which should decide, and why?"
+    }
+  ]
+}

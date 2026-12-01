@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they prefer metric units. The program saves nothing from that session, and the model is not retrained. On Friday the student starts a new session and has not mentioned units yet. What does the model know about the preference?",
+      "options": [
+        {"id": "a", "text": "It remembers, because it heard it Monday"},
+        {"id": "b", "text": "It learned it automatically from Monday's chat"},
+        {"id": "c", "text": "Nothing, because no text carries it over"},
+        {"id": "d", "text": "It remembers once the student logs in"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your agent's instructions and tool definitions total 1,200 tokens and a student's question is 100 tokens. On the first call the model writes a 60-token tool request. The tool returns 800 tokens. On the second call the model writes a 150-token final answer. Every call resends everything before it, with no trimming or caching. How many input tokens are sent in total across both calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Students ask about printer error codes such as \"E-47\". Your manual search compares meaning using embeddings, and it often returns general troubleshooting passages instead of the passage that names the code. Which change targets this problem most directly?",
+      "options": [
+        {"id": "a", "text": "Add exact word matching alongside meaning search"},
+        {"id": "b", "text": "Add more earlier chat history to context"},
+        {"id": "c", "text": "Move to a model with larger window"},
+        {"id": "d", "text": "Summarize the session before every manual search"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one agent session where nothing is trimmed, the student types only one question, yet the tenth model call sends far more input tokens than the first. In one sentence, why?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Before booking the laser cutter, your assistant must know whether the student has completed laser training. Staff keep the training records in a database and update them when training is passed or expires. Which design is best?",
+      "options": [
+        {"id": "a", "text": "Reuse the status saved from last month's chat"},
+        {"id": "b", "text": "Look up the staff database at booking time"},
+        {"id": "c", "text": "Ask the model what it remembers about them"},
+        {"id": "d", "text": "Trust the student's statement typed into this chat"}
+      ]
+    }
+  ]
+}

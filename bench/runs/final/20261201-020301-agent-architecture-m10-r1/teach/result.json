@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 272750,
+  "stop_reason": "end_turn",
+  "session_id": "ca6d36c1-40ae-4e5b-a0f0-513aa2b2dff0",
+  "total_cost_usd": 0.8078373600000001,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 80153,
+    "cache_read_input_tokens": 607615,
+    "output_tokens": 27542,
+    "output_tokens_details": {
+      "thinking_tokens": 5577
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 80153,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1455,
+        "cache_read_input_tokens": 86203,
+        "cache_creation_input_tokens": 8977,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 8977
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 30344,
+      "cacheReadInputTokens": 612267,
+      "cacheCreationInputTokens": 95927,
+      "webSearchRequests": 0,
+      "costUSD": 0.7247617000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7335,
+      "cacheCreationEphemeral5mInputTokens": 15774,
+      "cacheCreationEphemeral1hInputTokens": 80153,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 80801,
+      "outputTokens": 14524,
+      "cacheReadInputTokens": 44606,
+      "cacheCreationInputTokens": 58300,
+      "webSearchRequests": 6,
+      "costUSD": 0.08307566000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6437,
+      "cacheCreationEphemeral5mInputTokens": 58300,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01TZA6WZ4p2rsdmTKuYDLxAz",
+      "tool_input": {
+        "command": "cat > /tmp/fix.py <<'EOF'\nimport io,sys\np=sys.argv[1]\ns=io.open(p,encoding='utf-8').read()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr(\"model call can work with.\",\"model call can work with, a ceiling set by how the model is built and served.\")\nr(\"all count toward it</a>.</p>\",\"all count toward it</a>. A <dfn>model call</dfn> is your Python sending text and getting text back.</p>\")\nr(\"the window size is fixed per model. Input\",\"each model has a fixed maximum. Input\")\nr(\"so more input means a bigger bill.\",\"so more input means a bigger bill. Output is billed too, usually at a higher rate.\")\nr(\"slower response</a>.</li>\",\"slower response</a>; longer output also takes longer to generate.</li>\")\nr(\"called <dfn>context rot</dfn>.\",\"called <dfn>context rot</dfn>: the model has a finite attention budget, so every extra token competes with the relevant ones.\")\nr(\"Each step is a separate model call, and\",\"A <dfn>tool</dfn> is a function you describe to the model: the model requests it, your code runs it, and the result goes into the next call. Each loop step is a separate model call, and\")\nr(\"Cache reads are <a\",\"The provider keeps the processed opening, so reads skip rework: <a\")\nr(\">faster</a>; writing the cache costs extra</td>\",\">faster</a>. Storing it costs extra, and caches expire, so sparse traffic may pay for writes it never reuses</td>\")\nr(\"    </table>\\n  </section>\",\"    </table>\\n    <p>For your assistant: cache the instructions and tool definitions; once a manual answer is settled, clear its raw chunks before later booking steps, keeping the page number. Clearing or compacting changes earlier text, so cached content from that point must be written again.</p>\\n  </section>\")\nr(\"A search can also be a tool the agent calls.</p>\",\"A search can also be a tool the agent calls. To find the right page, store each chunk's machine, manual and page number; filter by machine, and show the page in the answer.</p>\")\nr(\"but you pay to build the index when it uses a model.\",\"but with embeddings you pay to build the index and, slightly, to embed each question.\")\n# trims\nr(\" It works as memory: knowledge stays outside until wanted.\",\" It acts as memory held outside the window.\")\nr(\"Other designs can pass if the reason holds. \\\"The model will remember\\\" does not.\",\"\\\"The model will remember\\\" is never a valid reason.\") if False else None\nr(\" (b) Redo it with eight chunks. Why does the total rise by more than 2,000? Call 1 is 3,100.\",\" (b) With eight chunks, why would the total rise by more than 2,000? Call 1 is 3,100.\")\nr('<span class=\"label\">Design it</span>','<span class=\"label\">Take it further (after the 10 minutes)</span>')\nr('      <li><a href=\"https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool\">Memory tool</a>: one concrete memory design.</li>\\n','')\nr('<p>Other designs can pass if the reason holds. \"The model will remember\" does not.</p>','')\nr(\" It saves a call, but each call is far heavier.\",\" One call fewer, but far heavier ones.\")\nio.open(p,'w',encoding='utf-8',newline='\\n').write(s)\nimport re\nt=re.sub(r'(?s)<(script|style)\\b.*?</\\1>',' ',s); t=re.sub(r'<[^>]+>',' ',t)\nprint(len(t.split()))\nEOF\npython -I /tmp/fix.py lessons/0001-context-and-memory.html",
+        "description": "Apply review fixes to the lesson and count words"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "teach-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 50,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson is ready: `lessons/0001-context-and-memory.html`. It aims to get you to decide what your makerspace assistant keeps in context, saves between sessions and retrieves, and to estimate the cost.\n\nIt covers:\n- **The context window:** tokens, and how input size affects limits, cost, speed and quality.\n- **Between steps:** why history is sent again, and how clearing old tool results, compaction and caching help.\n- **Between sessions:** database records versus the agent's notes.\n- **Retrieval:** finding the right manual page, and how search can fail.\n- **Practice:** a worked cost estimate, one for you to do, and quick checks.\n\n**Time:** the 10 minutes is a reading-time target, and working through the practice may take you longer. The final design exercise is marked as extra, but do it when you can, since it maps directly onto your design review. The prices in the examples are for estimating only, so check current ones before budgeting.\n\nI also added a one-page cheat sheet at `cheatsheets/context-and-memory.html`. **Quiz 0002** is ready when you want it. Your two attempts at quiz 0001 are still ungraded, so ask me to grade them too.\n\nAsk me about anything that's unclear. To start: if your assistant \"remembers\" a student next week, where exactly was that information in the meantime, and how did it get back to the model?\n\nSources:\n- [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (main source)\n- [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)\n- [Contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval)\n- [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)\n- [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)\n- [Glossary](https://platform.claude.com/docs/en/about-claude/glossary)\n- [Reducing latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)",
+  "ttft_ms": 1042,
+  "type": "result",
+  "duration_ms": 257510,
+  "uuid": "488bad47-af12-4a4f-b83b-ceae7f291edb",
+  "ttft_stream_ms": 585,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 585,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 30344,
+      "cacheReadInputTokens": 612267,
+      "cacheCreationInputTokens": 95927,
+      "webSearchRequests": 0,
+      "costUSD": 0.7247617000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7335,
+      "cacheCreationEphemeral5mInputTokens": 15774,
+      "cacheCreationEphemeral1hInputTokens": 80153,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 80801,
+      "outputTokens": 14524,
+      "cacheReadInputTokens": 44606,
+      "cacheCreationInputTokens": 58300,
+      "webSearchRequests": 6,
+      "costUSD": 0.08307566000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6437,
+      "cacheCreationEphemeral5mInputTokens": 58300,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

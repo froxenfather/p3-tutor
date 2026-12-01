@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--rule:#e4dfd4;--accent:#9a4517}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--rule:#36332e;--accent:#eaa77a}}
+body{background:var(--bg);color:var(--text);font-family:Cambria,Georgia,serif;line-height:1.5;max-width:42rem;margin:0 auto;padding:1.5rem}
+h1,h2{line-height:1.25}h2{font-size:1.15rem}a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid var(--rule)}
+@media print{:root{--bg:#fff;--text:#000;--accent:#000}}
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+<table>
+<tr><th>Where</th><th>Use for</th><th>Cost and speed</th><th>Quality risk</th></tr>
+<tr><td>Always in context</td><td>Short rules, tool definitions</td><td>Paid every call (caching lowers it)</td><td>Clutter</td></tr>
+<tr><td>Message history</td><td>This session's steps</td><td>Resent each call, so it grows</td><td>Context rot</td></tr>
+<tr><td>Compaction / clearing</td><td>Long histories</td><td>Smaller later calls; summarizing costs a call; may disturb the cache</td><td>Lost details</td></tr>
+<tr><td>Records via tool</td><td>Training status, bookings</td><td>Adds a step; only the result uses tokens</td><td>Wrong lookup</td></tr>
+<tr><td>Notes</td><td>Preferences, progress</td><td>Loaded notes use tokens; reads and writes add steps</td><td>Stale or missing</td></tr>
+<tr><td>Retrieval</td><td>Long manuals</td><td>Index and search overhead; smaller calls</td><td>Wrong or split chunk</td></tr>
+</table>
+<h2>Input cost of one request</h2>
+<p>Sum the input of <em>every</em> model call. Each call = previous call's input + the model's last reply + new results. Then: cost = input tokens × input rate + output tokens × output rate (cached input is priced differently).</p>
+<h2>Ask of every item</h2>
+<p>Needed on every step? Does it change? How big is it? Needed next session?</p>
+</body>
+</html>

@@ -1,0 +1,173 @@
+{
+  "duration_api_ms": 274393,
+  "stop_reason": "end_turn",
+  "session_id": "cd882e15-333e-451b-b36e-847bc210120e",
+  "total_cost_usd": 0.8106448999999999,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 81317,
+    "cache_read_input_tokens": 738453,
+    "output_tokens": 30147,
+    "output_tokens_details": {
+      "thinking_tokens": 6458
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 81317,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1026,
+        "cache_read_input_tokens": 93237,
+        "cache_creation_input_tokens": 3107,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3107
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 31621,
+      "cacheReadInputTokens": 746543,
+      "cacheCreationInputTokens": 92826,
+      "webSearchRequests": 0,
+      "costUSD": 0.7449607999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6458,
+      "cacheCreationEphemeral5mInputTokens": 11509,
+      "cacheCreationEphemeral1hInputTokens": 81317,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 86566,
+      "outputTokens": 13893,
+      "cacheReadInputTokens": 11850,
+      "cacheCreationInputTokens": 79700,
+      "webSearchRequests": 4,
+      "costUSD": 0.0656841,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5364,
+      "cacheCreationEphemeral5mInputTokens": 79700,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01GocSic3awDe7Eek2QcFLe9",
+      "tool_input": {
+        "pattern": "{learning-records,lessons,quizzes,keys,assets,cheatsheets,review-records,grades,submissions}/**/*"
+      }
+    },
+    {
+      "tool_name": "Edit",
+      "tool_use_id": "toolu_01TLRFYPsigUCFfou82wNUeC",
+      "tool_input": {
+        "file_path": "C:\\Users\\ryan1\\AppData\\Local\\Temp\\p3-3tf1rpk0\\keys\\0002.json",
+        "old_string": "      \"answer\": 1400,\n      \"tolerance\": 0,\n      \"rationale\": \"The third call sends the system prompt (800), three student messages (300) and the two earlier replies (400): 1,500 is wrong only if a reply is miscounted, so compute 800 + 300 + 400 = 1,500.\"",
+        "new_string": "      \"answer\": 1500,\n      \"tolerance\": 0,\n      \"rationale\": \"The third call sends the system prompt (800), three student messages (300) and the two earlier replies (400): 800 + 300 + 400 = 1,500. An answer of 900 leaves out the resent history.\"",
+        "replace_all": false
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "teach-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 55,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson is ready: `lessons/0001-context-and-memory.html`. By the end you should be able to decide where each piece of the assistant's information lives and estimate what resending it costs.\n\nIt covers:\n- **The context window:** tokens, what fills the window, and the effects on cost, speed and quality.\n- **Between steps:** your program resends the history, with a worked token and cost count, trimming and caching. The dollar rates in it are made up, so use your provider's real ones for your design review.\n- **Between sessions:** database records versus notes.\n- **Retrieval:** finding the right manual page, and when you might skip retrieval.\n- **Practice:** a token count and a memory design for your assistant, for you to attempt before the answers show.\n\n**Time:** it's labelled 10 minutes, but it's dense, and the typed practice could push you past that. The one review pass flagged this, and its other fixes added more words.\n\n**Quiz:** take **quiz 0003** when you're ready. Don't use quiz 0002: I got an answer wrong in its key, my edit to fix it was blocked, so I replaced it with 0003 and left the old key unchanged.\n\nThere's also a one-page reference at `cheatsheets/context-and-memory.html`. Your two attempts at quiz 0001 are still ungraded, so ask me to grade them whenever you like.\n\nAsk me anything about the lesson. To start: **why might trimming old messages save you less money than you'd expect if you're also using caching?** Also tell me how long the lesson actually took you.\n\nSources:\n- [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (the one to read next)\n- [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)\n- [Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)\n- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)\n- [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)\n- [Glossary](https://platform.claude.com/docs/en/about-claude/glossary)\n- [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)\n- [Letta community forum](https://forum.letta.com/t/welcome-to-the-letta-community-forum/23)",
+  "ttft_ms": 1048,
+  "type": "result",
+  "duration_ms": 263061,
+  "uuid": "0c5aa889-d8ec-49d3-ad1c-fd52808951d1",
+  "ttft_stream_ms": 591,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 591,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 31621,
+      "cacheReadInputTokens": 746543,
+      "cacheCreationInputTokens": 92826,
+      "webSearchRequests": 0,
+      "costUSD": 0.7449607999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6458,
+      "cacheCreationEphemeral5mInputTokens": 11509,
+      "cacheCreationEphemeral1hInputTokens": 81317,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 86566,
+      "outputTokens": 13893,
+      "cacheReadInputTokens": 11850,
+      "cacheCreationInputTokens": 79700,
+      "webSearchRequests": 4,
+      "costUSD": 0.0656841,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5364,
+      "cacheCreationEphemeral5mInputTokens": 79700,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-26T00:34:07.849Z"
+}

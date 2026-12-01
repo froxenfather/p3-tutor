@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--rule:#e4dfd4;--accent:#9a4517}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--rule:#36332e;--accent:#eaa77a}}
+body{background:var(--bg);color:var(--text);font-family:Charter,Georgia,serif;max-width:40rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+a{color:var(--accent)}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;padding:.4rem}
+@media print{:root{--bg:#fff;--text:#000;--rule:#ccc;--accent:#000}}
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson and sources</a></p>
+<table>
+<tr><th>Where</th><th>Holds</th><th>Watch for</th></tr>
+<tr><td>Context window</td><td>Everything one model call works with</td><td>Limit, cost, delay, context rot</td></tr>
+<tr><td>History (between steps)</td><td>Requests and results your program resends</td><td>Input grows each call</td></tr>
+<tr><td>Persistent memory</td><td>Records and notes saved between sessions</td><td>Stale notes, privacy</td></tr>
+<tr><td>Retrieval index</td><td>Manual chunks fetched on demand</td><td>Missed or fragmentary chunks</td></tr>
+</table>
+<h2>Trimming</h2>
+<ul>
+<li><strong>Clear tool results:</strong> smaller input; raw detail gone.</li>
+<li><strong>Compaction:</strong> summary replaces history; costs a summary, may lose detail.</li>
+<li><strong>Caching:</strong> cheaper, faster reuse; writes cost extra, caches expire, window still used.</li>
+</ul>
+<h2>Cost estimate</h2>
+<p>Add up the input tokens of every call, then multiply by price per token. Add output tokens at their own price.</p>
+</body>
+</html>

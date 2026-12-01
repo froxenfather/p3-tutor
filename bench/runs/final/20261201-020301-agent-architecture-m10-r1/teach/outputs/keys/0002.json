@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Nothing was saved or sent, so the preference is not in Friday's context. Other picks assume the model or its window remembers across sessions."
+    },
+    {
+      "id": "q2",
+      "answer": 15000,
+      "tolerance": 0,
+      "rationale": "4,000 + 5,000 + 6,000 = 15,000. An answer of 6,000 counts only the last call and misses that history is sent again each time."
+    },
+    {
+      "id": "q3",
+      "answer": "The summary may drop a detail that is needed later.",
+      "accepted": ["losing important details", "important information may be lost", "the summary may omit something needed later"],
+      "rationale": "Compaction is lossy: whatever the summary leaves out or distorts is no longer in context."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Retrieval keeps the input small while supplying the needed pages. The others exceed the window, lose detail, or assume the model remembers earlier calls."
+    },
+    {
+      "id": "q5",
+      "answer": "The official training database, because it is the authoritative, current record and the note may be stale or wrong.",
+      "accepted": ["the database, because the note may be out of date", "the official database, since it is the source of truth"],
+      "rationale": "Safety-relevant facts come from the record that owns them; a month-old note can be outdated or mistaken. A full answer names the database and gives such a reason."
+    }
+  ]
+}

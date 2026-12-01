@@ -1,0 +1,50 @@
+{
+  "id": "0003",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they prefer metric units. On Friday they start a new session. What must have happened for the model to use that preference?",
+      "options": [
+        {"id": "a", "text": "The model absorbed it into its own training during Monday's chat"},
+        {"id": "b", "text": "The program saved it and put it into Friday's model input"},
+        {"id": "c", "text": "The context window stayed open on its own from Monday on"},
+        {"id": "d", "text": "The program saved it to a file the model never reads"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A chat has no tools, no caching and no trimming, and resends the full history on every call. The system prompt is 800 tokens, each student message is 100 tokens and each model reply is 200 tokens. How many input tokens does the third model call send?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant gives a wrong spindle speed. The log shows that retrieval supplied a passage from a different machine's manual, and the model repeated its number. Which fix targets the cause?",
+      "options": [
+        {"id": "a", "text": "Switch to a model with a much larger context window"},
+        {"id": "b", "text": "Cache the instructions so each call reuses their unchanged opening"},
+        {"id": "c", "text": "Filter the search by the machine the student is using"},
+        {"id": "d", "text": "Summarize all of the older messages before every single call"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long session was compacted into a summary, and the assistant has now lost an exact material thickness limit mentioned early on. In one sentence, what could the agent have done beforehand so that the exact value survived?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "With prompt caching, a 5,000-token set of instructions is read from the cache. How many of those tokens still occupy space in the context window? Answer with a number or a short phrase."
+    }
+  ]
+}

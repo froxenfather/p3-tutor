@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Nothing carries into a new session unless the program saves it and loads it back into the model's input. Chatting does not retrain the model."
+    },
+    {
+      "id": "q2",
+      "answer": 1400,
+      "tolerance": 0,
+      "rationale": "The third call sends the system prompt (800), three student messages (300) and the two earlier replies (400): 1,500 is wrong only if a reply is miscounted, so compute 800 + 300 + 400 = 1,500."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The error came from retrieving the wrong manual, so restricting search to the right machine fixes it. Window size, caching and compaction do not change which passage is retrieved."
+    },
+    {
+      "id": "q4",
+      "answer": "Write the exact value to a note outside the context and read it back",
+      "accepted": ["save it to a note", "save it in a note", "write it to memory", "store it outside the context window and reload it"],
+      "rationale": "Notes stored outside the window survive compaction. Keeping the value verbatim through the compaction step is also valid; relying on the summary or a bigger window alone does not guarantee it."
+    },
+    {
+      "id": "q5",
+      "answer": "5000",
+      "accepted": ["5,000", "all of them", "all", "all 5,000", "all 5000", "5000 tokens", "5,000 tokens"],
+      "rationale": "Caching changes price and speed, not whether tokens count toward the window."
+    }
+  ]
+}
