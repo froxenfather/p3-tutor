@@ -213,13 +213,11 @@ architecture rather than expanding it further.
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/3/2026
 
 **Topic:** john-unity
 
-TODO: Describe what I learned during the ProBuilder session,
-what worked well, what was frustrating, how the tutor handled
-my questions, and what I would change based on the experience.
+I learned a lot more about my own topics and most importatnly hotkeys that I did not know of before. The tutor was excellent and most importantly did not leak anything bad. Finally, I reinforced my already knowledge with new ideas on hwo to use ProBuilder!!
 
 ### Session 2
 
