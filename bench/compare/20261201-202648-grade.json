@@ -374,5 +374,137 @@
       "picked_at": "2026-12-01T20:28:44Z"
     }
   ],
-  "complete": true
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-04T03:08:10Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 21
+    },
+    "ties": 1,
+    "non_tie": 23,
+    "p_value": 6.6e-05,
+    "could_tell": {
+      "yes": 1,
+      "pairs": 24,
+      "share": 0.0417
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "Left. More details"
+        },
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "More Detail"
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 22,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          156676,
+          154909,
+          154384,
+          113125
+        ],
+        "output": [
+          3946,
+          3585,
+          3656,
+          3170
+        ],
+        "minutes": [
+          0.44,
+          0.44,
+          0.41,
+          0.36
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.171682,
+          0.169355,
+          0.16871,
+          0.151178
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          114524,
+          164884,
+          224562,
+          141220
+        ],
+        "output": [
+          6558,
+          6639,
+          7128,
+          6425
+        ],
+        "minutes": [
+          0.81,
+          0.83,
+          0.86,
+          0.8
+        ],
+        "subagents": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "cost": [
+          0.171702,
+          0.200297,
+          0.236642,
+          0.185218
+        ]
+      }
+    }
+  }
 }

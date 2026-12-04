@@ -44,5 +44,117 @@
       "picked_at": "2026-12-01T20:26:39Z"
     }
   ],
-  "complete": true
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-04T03:08:04Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 0
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 2,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "001",
+          "item": "quiz",
+          "reason": "shows misconceptions"
+        },
+        {
+          "pair_id": "002",
+          "item": "quiz",
+          "reason": "misconceptons as before"
+        }
+      ],
+      "final": [],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          156857,
+          154322
+        ],
+        "output": [
+          5977,
+          4777
+        ],
+        "minutes": [
+          0.74,
+          0.62
+        ],
+        "subagents": [
+          0,
+          0
+        ],
+        "cost": [
+          0.194326,
+          0.177544
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          300310,
+          391230
+        ],
+        "output": [
+          19951,
+          18936
+        ],
+        "minutes": [
+          2.35,
+          2.29
+        ],
+        "subagents": [
+          2,
+          2
+        ],
+        "cost": [
+          0.388608,
+          0.392632
+        ]
+      }
+    }
+  }
 }

@@ -44,5 +44,126 @@
       "picked_at": "2026-12-01T20:33:37Z"
     }
   ],
-  "complete": true
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-04T03:08:26Z",
+    "wins": {
+      "c1-skills": 1,
+      "final": 1
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 1,
+      "pairs": 2,
+      "share": 0.5
+    },
+    "reasons": {
+      "c1-skills": [
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "more diagrams and descriptions"
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "more descriptions and diagrams"
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c1-skills": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.74,
+          0.63
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.724,
+          0.722
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c1-skills": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          1076514,
+          953234
+        ],
+        "output": [
+          66017,
+          59268
+        ],
+        "minutes": [
+          5.61,
+          5.18
+        ],
+        "subagents": [
+          5,
+          3
+        ],
+        "cost": [
+          1.077356,
+          0.958565
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          1295328,
+          1712007
+        ],
+        "output": [
+          68617,
+          86423
+        ],
+        "minutes": [
+          6.36,
+          7.94
+        ],
+        "subagents": [
+          2,
+          5
+        ],
+        "cost": [
+          1.152655,
+          1.326786
+        ]
+      }
+    }
+  }
 }
