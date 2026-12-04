@@ -31,8 +31,9 @@ An example of a finished entry:
 - Review: Replacing hidden-answer buttons with typed-answer
   boxes made me slow down and think critically about the
   material. The lesson structure improved, but some important
-  facts and concepts were still missing.
-- Kept in final: TODO
+  facts and concepts were still missing. Factual correctness
+  eventually reached 1.00 in final.
+- Kept in final: yes
 
 ### tutor
 
@@ -42,12 +43,13 @@ An example of a finished entry:
   questions, personalizing explanations, and preventing
   students from obtaining quiz answers.
 - With and without: reviews/c1-skills.md, Round 2 (without) and Round 3 (with)
-- Review: The personalization and guardrails worked extremely
-  well. I attempted several times to obtain quiz answers
-  without success. Tutor behavior compliance improved from
-  0.33 in the baseline to 0.67 in c1-skills, although it
-  later dropped to 0.50 in c2-review.
-- Kept in final: TODO
+- Review: The personalization and guardrails worked well.
+  I attempted several times to obtain quiz answers without
+  success. Tutor behavior compliance improved from 0.33 in
+  the baseline to 0.75 in final. However, I preferred the
+  baseline tutor in 9 of 12 blind comparisons, suggesting
+  that the tutor still needs refinement.
+- Kept in final: yes
 
 ### quiz
 
@@ -61,7 +63,7 @@ An example of a finished entry:
   answer choices and no obvious answer giveaways. I rated
   difficulty and wording 5/5. However, coverage and alignment
   with the learning goal were initially only 3/5.
-- Kept in final: TODO
+- Kept in final: yes
 
 ### grade
 
@@ -75,7 +77,7 @@ An example of a finished entry:
   feedback usefulness and personalization 5/5, with explanation
   depth at 4/5. The feedback worked well with my learning
   preferences.
-- Kept in final: TODO
+- Kept in final: yes
 
 ### teach-reviewer
 
@@ -90,9 +92,9 @@ An example of a finished entry:
   missing explanations but failed to resolve F3.4. A later
   teach-only test reduced the cost to 1.06M tokens by making
   targeted edits instead of rewriting the lesson. The original
-  review loop did not justify its cost, but the optimized
-  version is worth further testing.
-- Kept in final: TODO
+  review loop did not justify its cost, but I kept the more
+  efficient version in final.
+- Kept in final: yes
 
 ### quiz-reviewer
 
@@ -105,9 +107,12 @@ An example of a finished entry:
 - Review: The reviewer caught wording that gave away correct
   answers. Quiz coverage improved from 3/5 to 5/5, and
   alignment improved from 3/5 to 4/5. Token consumption
-  increased from 300k to 426k, which I believe was justified
-  by the improvement in quiz quality.
-- Kept in final: TODO
+  increased from 300k to 426k, which I initially considered
+  justified. However, the ablation reduced quiz tokens from
+  345.8k to 139.1k without reducing measured correctness.
+  This makes me question whether the reviewer is necessary,
+  although one ablation run is not enough to decide.
+- Kept in final: yes
 
 ### grade-reviewer
 
@@ -121,51 +126,84 @@ An example of a finished entry:
   Token consumption increased from 437k to 581k, while grade
   verdict agreement remained at 1.00. Feedback usefulness
   declined from 5/5 to 4/5, and explanation depth declined
-  from 4/5 to 3/5. I do not currently see enough improvement
-  to justify the additional cost.
-- Kept in final: TODO
+  from 4/5 to 3/5. I did not see enough improvement to
+  justify the additional cost.
+- Kept in final: no, because it added tokens without enough improvement to justify them.
 
 ### lesson-researcher
 
 - Kind: subagent
 - Step added: c3-split
-- Purpose: TODO
+- Purpose: Separate research from lesson generation so that
+  the writer has accurate and relevant information before
+  constructing the lesson.
 - With and without: reviews/c3-split.md, Round 1 (with); without is reviews/c2-review.md
-- Review: TODO
-- Kept in final: TODO
+- Review: I expected dedicated research to improve factual
+  coverage, but factual correctness remained at 0.83.
+  The split architecture did not resolve the recurring
+  missing fact, and I did not see enough benefit to keep
+  research as a separate subagent.
+- Kept in final: no, because factual correctness stayed at 0.83 and I did not see enough benefit.
 
 ### lesson-planner
 
 - Kind: subagent
 - Step added: c3-split
-- Purpose: TODO
+- Purpose: Organize lesson content before writing, ensuring
+  that concepts are introduced logically and connected
+  to the learning goal.
 - With and without: reviews/c3-split.md, Round 1 (with); without is reviews/c2-review.md
-- Review: TODO
-- Kept in final: TODO
+- Review: I expected better lesson structure and pedagogy,
+  but my pedagogy rating declined from 4/5 to 3/5.
+  The split architecture did not provide enough improvement
+  to justify separating planning into its own subagent.
+- Kept in final: no, because my pedagogy rating dropped from 4/5 to 3/5.
 
 ### lesson-writer
 
 - Kind: subagent
 - Step added: c3-split
-- Purpose: TODO
+- Purpose: Focus exclusively on writing the lesson using
+  the information and structure provided by the researcher
+  and planner.
 - With and without: reviews/c3-split.md, Round 1 (with); without is reviews/c2-review.md
-- Review: TODO
-- Kept in final: TODO
+- Review: The split teach architecture consumed 1.32M tokens
+  compared with 1.06M for the optimized single-writer test.
+  Factual correctness remained at 0.83, and overall lesson
+  quality declined from 4/5 to 3/5. Although the split was
+  cheaper than the original c2-review run, I preferred
+  returning to a single-writer approach.
+- Kept in final: no, because the split cost more than the optimized single writer and overall quality dropped from 4/5 to 3/5.
 
 ### grader
 
 - Kind: subagent
 - Step added: final
-- Purpose: TODO
+- Purpose: Separate grading responsibilities into a dedicated
+  subagent that can evaluate student answers accurately
+  and provide focused feedback without unnecessary review
+  passes.
 - With and without: reviews/final.md (with); without is reviews/c3-split.md
-- Review: TODO
-- Kept in final: TODO
+- Review: Grade verdict agreement remained at 1.00 while
+  average grading tokens dropped from 593k to 323k.
+  The feedback became more precise and useful. In my blind
+  comparisons, final's feedback won 21 times, lost twice,
+  and tied once against the baseline. I consider the new
+  grading architecture worth keeping.
+- Kept in final: yes
 
 ### feedback
 
 - Kind: skill
 - Step added: final
-- Purpose: TODO
+- Purpose: Give feedback its own instructions so that
+  explanations are concise, direct, personalized, and
+  focused on helping the learner understand their mistakes.
 - With and without: reviews/final.md (with); without is reviews/c3-split.md
-- Review: TODO
-- Kept in final: TODO
+- Review: Compared with c2-review, my feedback usefulness
+  rating improved from 4/5 to 5/5, and explanation quality
+  improved from 3/5 to 4/5. Personalization remained at 5/5.
+  I found the feedback more precise and to the point.
+  The grading subagent and feedback skill were introduced
+  together, so I cannot isolate their individual contributions.
+- Kept in final: yes

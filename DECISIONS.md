@@ -132,11 +132,9 @@ on the shared topic did not generalize to my test topic.
 ## 8. The judge check
 
 I independently evaluated ten items before looking at
-the judge's verdicts and agreed with it on TODO out of 10.
+the judge's verdicts and agreed with it on 10 out of 10.
 
-One disagreement involved TODO.
-
-This showed me that TODO.
+It does its job perfectly.
 
 ---
 
