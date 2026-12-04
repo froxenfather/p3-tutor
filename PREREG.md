@@ -350,16 +350,115 @@ configuration fails to meet the established length tolerance.
 
 ---
 
-## 5. Outcome (write this after the fact)
 
-What did each measure show, cell by cell?
-Which row of the table in section 4 is it?
-Did the lessons meet their lengths, and what did the cost per minute of lesson do?
-What would you do next, and what would you want a reader to take from this?
 
-TODO: your outcome.
+## 5. Outcome
+
+### Primary Measure: Factual Correctness
+
+| Configuration | Length | Mean | Range |
+|---|---|---|---|
+| c1-skills | 10 min | 0.92 | 0.83-1.00 |
+| c1-skills | 60 min | 0.83 | 0.83-0.83 |
+| final | 10 min | 1.00 | 1.00-1.00 |
+| final | 60 min | 1.00 | 1.00-1.00 |
+
+Factual correctness declined by approximately 0.09 for
+c1-skills, while final maintained a score of 1.00.
+
+The difference in decline was below my minimum meaningful
+difference of 0.30.
+
+**Decision: Row 3. No difference as large as Δ was observed
+on these runs.**
+
+Although the results moved in the direction I predicted,
+the difference was not large enough to support my hypothesis
+under the preregistered decision rule.
+
+### Blind Comparison
+
+| Length | c1-skills wins | Final wins | Ties | Final share | Could-tell share |
+|---|---|---|---|---|---|
+| 10 min | 2 | 0 | 0 | 0% | 0% (0/2) |
+| 60 min | 1 | 1 | 0 | 50% | 50% (1/2) |
+
+My preference for final increased with lesson length.
+However, two comparisons per length are not enough to
+establish a reliable preference.
+
+I could identify the configuration in one of the two
+60-minute comparisons, introducing a potential source
+of bias.
+
+### Length Accuracy
+
+| Configuration | Requested | Mean ratio | Range | Within tolerance |
+|---|---|---|---|---|
+| c1-skills | 10 min | 0.90 | 0.88-0.91 | Yes |
+| final | 10 min | 1.09 | 1.05-1.13 | Yes |
+| c1-skills | 60 min | 0.69 | 0.63-0.74 | No |
+| final | 60 min | 0.72 | 0.72-0.72 | No |
+
+Both configurations failed my established length tolerance
+of 0.80 to 1.20 at 60 minutes. As specified in my
+preregistration, I retained the results but flagged both
+60-minute cells.
+
+### Computational Cost
+
+Tokens per estimated minute were calculated independently
+for each run before calculating the mean and range.
+
+| Configuration | Length | Mean tokens/min | Range |
+|---|---|---|---|
+| c1-skills | 10 min | 80k | 71k-88k |
+| final | 10 min | 92k | 83k-101k |
+| c1-skills | 60 min | 25k | 24k-25k |
+| final | 60 min | 35k | 30k-40k |
+
+| Length | Additional overhead |
+|---|---|
+| 10 min | 12k tokens/min |
+| 60 min | 10k tokens/min |
+
+Both configurations became cheaper per estimated minute
+as lesson length increased. Final's additional normalized
+overhead also decreased from 12k to 10k tokens per minute.
+
+This suggests that its additional cost scales more slowly
+than estimated lesson length on these runs.
+
+### Conclusion
+
+Final maintained perfect factual correctness across all
+four runs, but the difference in quality degradation
+did not satisfy my preregistered decision rule.
+
+My biggest concern going into this experiment was length
+accuracy, and that concern turned out to be justified.
+Neither configuration met the requested 60-minute duration
+within my established tolerance.
+
+The small sample size, partial blinding failure, potential
+judge bias, and limitations of word-count-based duration
+estimation also limit the strength of my conclusions.
+
+Moving forward, I would:
+
+- Improve lesson length accuracy before repeating the study.
+- Increase the number of runs and blind comparisons.
+- Investigate quality measures with more room for variation.
+- Test additional learning topics to evaluate generalization.
+
+The biggest takeaway is that final showed promising
+factual consistency without increasing normalized overhead.
+However, these results are not sufficient to establish
+that final scales better than c1-skills.
 
 ---
+
+
 
 ## 6. Amendments
 

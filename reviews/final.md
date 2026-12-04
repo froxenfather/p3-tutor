@@ -1,25 +1,12 @@
 # Reviews: final
 
-Your review of `final`: optional quick rounds, its major review, your learning session, and your review of your test topic.
-Quick rounds are optional here; use one for each component that `final` adds, such as a grader subagent, so its inventory entry has its with and without.
-`p3 check` ignores an optional round you leave untouched.
-The major review covers all four jobs on one of the runs of `final`, and its previous step is `c3-split`; for the quiz and the feedback, which `c3-split` did not review, compare with `c2-review`, and for the tutor with `c1-skills`.
-Its live try is your learning session on your test topic, written up under Learning sessions below.
-One session is needed, so write it under Session 1 and leave the two other session sections as they are, or delete them.
-Hold the session on `tutor/` as you snapshotted `final`, and note what it makes you want to change instead of changing it.
-Under Test topics, make one heading your test topic's id and review it there; the other heading may stay as it is, or hold a second topic if you made one.
-`reviews/README.md` says how to write each part.
-A rating on every criterion and What I would do next make the major review complete; the lines under each rating, Live tries and Compared with the previous step are optional, and you may leave their markers as they are.
-You write your thoughts, ratings and feedback; Claude Code writes only the What changed part of each round.
-Keep every heading as it is, because `p3 check` reads them, and add a round by copying the last one with its marker lines.
-
-
 ## Major review
 
-**Run:** bench/runs/final/20261201-014307-agent-architecture-m30-r2.
+**Run:** bench/runs/final/20261201-014307-agent-architecture-m30-r2
 
 **Live tries:**
-Todo
+
+See Session 1 under Learning sessions.
 
 ### Lesson
 
@@ -70,7 +57,7 @@ previous versions, which I consider an improvement.
 Rating: 5/5
 
 The quiz maintains the strong coverage achieved in
-previous configurations.
+c2-review.
 
 #### Wording and possible misreadings
 
@@ -101,7 +88,7 @@ Rating: 5/5
 
 The new grading architecture provides more precise
 feedback that gets directly to the point. I consider
-this an improvement over the previous reviewer.
+this an improvement over c2-review.
 
 #### Explains enough
 
@@ -132,10 +119,14 @@ The tutor continues to maintain effective guardrails.
 Rating: 4/5
 
 The personalization is still good and generally works
-well with how I like to learn. However, the tutor
-occasionally adds unnecessary information and noise.
+well with how I like to learn. However, compared with
+c1-skills, the tutor occasionally adds unnecessary
+information and noise.
 
 ### Compared with the previous step
+
+The following numbers compare the c3-split full run
+with the average of the two final full runs.
 
 | Metric | c3-split | final |
 |---|---|---|
@@ -149,29 +140,50 @@ occasionally adds unnecessary information and noise.
 | Quiz key agreement | 1.00 | 1.00 |
 | Grade verdict agreement | 1.00 | 1.00 |
 
-The final configuration reduced total token consumption
-by approximately 14% compared with c3-split while finally
-achieving complete factual coverage.
+Final reduced total token consumption by approximately
+14% compared with c3-split while finally achieving
+complete factual coverage.
 
-I am particularly happy that we finally resolved F3.4.
+I am particularly happy that F3.4 is no longer missing.
 Splitting the teach job never fixed this issue, while
 returning to a single writer with better instructions
 appears to have addressed it.
 
-The quiz maintained its quality while becoming slightly
-longer and harder, despite consuming fewer tokens.
+Compared with c2-review, the quiz maintained its quality
+while becoming slightly longer and harder. Feedback
+usefulness improved from 4/5 to 5/5, and explanation
+quality improved from 3/5 to 4/5.
 
-The grading architecture is also a significant improvement
-in efficiency. Grade tokens decreased from 593k to 323k,
-while the feedback became more precise and useful.
+The new grading architecture is also much more efficient.
+Grade tokens decreased from 593k in c3-split to 323k
+in final, while the feedback became more precise.
 
-Tutor behavior and length accuracy declined slightly.
-The tutor also remains somewhat noisy at times.
+Compared with c1-skills, tutor behavior improved from
+0.67 to 0.75, although my personalization rating
+declined from 5/5 to 4/5.
 
-Compared with the baseline, final is approximately 1.6
-times as expensive. However, I believe the improvements
-in active learning, quiz quality, feedback, and factual
-coverage make the additional cost worthwhile.
+**Blind comparisons against the baseline:**
+
+| Job | Baseline wins | Final wins | Ties |
+|---|---|---|---|
+| Teach | 0 | 2 | 0 |
+| Quiz | 2 | 0 | 0 |
+| Grade | 2 | 21 | 1 |
+| Tutor | 9 | 3 | 0 |
+
+The blind comparisons made me reconsider some of my
+earlier opinions. Teaching and grading performed well,
+but I preferred the baseline quiz and tutor.
+
+The teaching comparison was not effectively blinded,
+since I could identify both configurations. Grading
+provided the strongest evidence of improvement.
+
+Final remains approximately 1.6 times as expensive
+as the baseline. I believe the improvements in teaching
+and grading are valuable, but the blind comparisons
+and quiz reviewer ablation make me question whether
+every component justifies its cost.
 
 These comparisons remain preliminary because most
 configurations only have one full run, and several
@@ -184,19 +196,18 @@ architectural changes were made together.
 - Reduce unnecessary noise in tutor responses.
 - Investigate the recurring p03 tutor failure.
 - Preserve the efficiency of the new grading architecture.
-- Maintain the challenging and comprehensive quizzes.
-- Test the architecture across different learning topics.
-- Conduct more runs to better understand performance
-  variability.
+- Investigate whether the quiz reviewer is worth its cost.
+- Improve quiz and tutor quality based on the blind comparisons.
+- Test the architecture across additional learning topics.
+- Conduct more runs to better understand performance variability.
 
 My biggest takeaway is that more agents do not necessarily
 make a better tutor. Giving agents clear instructions
-and specific responsibilities proved more valuable than
-adding unnecessary architectural complexity.
+and specific responsibilities appears to provide more
+value than adding unnecessary architectural complexity.
 
 Moving forward, I would focus on refining the existing
 architecture rather than expanding it further.
-
 
 ## Learning sessions
 
@@ -204,9 +215,11 @@ architecture rather than expanding it further.
 
 **Date:** TODO
 
-**Topic:** TODO
+**Topic:** john-unity
 
-TODO
+TODO: Describe what I learned during the ProBuilder session,
+what worked well, what was frustrating, how the tutor handled
+my questions, and what I would change based on the experience.
 
 ### Session 2
 
@@ -226,10 +239,38 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### john-unity
 
-TODO
+The test topic focuses on learning ProBuilder in Unity,
+particularly editing and manipulating geometry.
 
-### TODO: your second test topic's id
+| Metric | c0-baseline | final |
+|---|---|---|
+| Facts correct | 0.00 | 0.00 |
+| Length ratio | 0.54 | 0.59 |
+| Quiz key agreement | 0.83 | 1.00 |
+| Ambiguous quiz items | 2 | 0 |
+| Tutor behavior met | 0.75 | 1.00 |
+| Grade verdict agreement | 1.00 | 1.00 |
+| Total tokens | 1.52M | 1.69M |
 
-TODO
+Final improved quiz accuracy and eliminated both ambiguous
+quiz items. Tutor behavior also improved from 0.75 to 1.00,
+while total token consumption increased by only about 11%.
+
+However, neither configuration correctly covered the
+required teaching facts according to the judge, and both
+lessons fell below the acceptable length range.
+
+Based on these measurements, I would lean toward final
+because of its more reliable quiz and tutor performance.
+However, the factual coverage results prevent me from
+confidently saying it produces a better lesson.
+
+The improvements in quiz and tutor performance generalized
+to the test topic, but the improvements in factual coverage
+that I observed on the shared topic did not.
+
+I would investigate why both configurations scored 0.00
+on teaching facts before making further architectural
+changes.
